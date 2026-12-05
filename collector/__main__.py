@@ -16,7 +16,7 @@ def main():
     modes.add_argument("--verify")
     modes.add_argument("--list",action="store_true")
     p.add_argument("--force",action="store_true")
-    p.add_argument("--private",action="store_true",help="private collection only: collect verified sources into local SQLite, never export or publish")
+    p.add_argument("--private",action="store_true",help="private collection only: collect verified sources into local SQLite and write a local snapshot, never git-publish")
     a=p.parse_args()
     if a.private and a.publish_repo: p.error("--private cannot be used with --publish-repo")
     logging.basicConfig(level=logging.INFO,format="%(asctime)s %(levelname)s %(message)s")

@@ -1,16 +1,19 @@
 """Export collected news to a single self-contained HTML file.
 
-Reads the local SQLite database (default ~/.ainews/news.sqlite3) or a
-feed snapshot JSON, and writes one HTML file with the data embedded as
-JSON and CSS/JS inlined. The output makes no network requests: open it
+Runs on the owner's local machine. Input is the local snapshot
+(~/.ainews/feed.json, written by the collector's private mode on the
+server and copied home with scp) when it exists; otherwise the local
+SQLite database (~/.ainews/news.sqlite3). Pass --snapshot or --db to
+choose explicitly. Writes one HTML file with the data embedded as JSON
+and CSS/JS inlined. The output makes no network requests: open it
 directly with file:// and it just works. It never collects, never
 publishes, and never touches the repository data/feed.json.
 
-Usage (on the server, then copy the HTML back to a local machine):
+Usage (locally, after copying the snapshot home):
 
+    python3 -m scripts.export_html --snapshot ~/ainews-feed.json --out ~/ainews.html
     python3 -m scripts.export_html --out ~/ainews.html
     python3 -m scripts.export_html --db /path/news.sqlite3 --out /path/out.html
-    python3 -m scripts.export_html --snapshot /path/feed.json --out /path/out.html
 """
 
 import argparse
@@ -279,20 +282,37 @@ def render_html(title, sources, items, generated_at):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description="Export local news to a single self-contained HTML file.")
-    p.add_argument("--db", type=Path, default=Path.home() / ".ainews" / "news.sqlite3")
-    p.add_argument("--snapshot", type=Path, help="read a feed.json snapshot instead of SQLite")
+    p.add_argument("--db", type=Path, default=None,
+                   help="read the SQLite database (used only when no snapshot is found)")
+    p.add_argument("--snapshot", type=Path, default=None,
+                   help="read a feed.json snapshot (preferred when it exists)")
     p.add_argument("--sources", type=Path, default=Path("sources"))
     p.add_argument("--out", type=Path, default=Path("ainews.html"))
     p.add_argument("--title", default="AINews · 本地资讯")
     p.add_argument("--limit", type=int, default=1000)
     a = p.parse_args(argv)
+    # Input priority, exactly one source: explicit --snapshot, explicit
+    # --db, then the default snapshot (~/.ainews/feed.json), then the
+    # default database (~/.ainews/news.sqlite3).
+    state_dir = Path.home() / ".ainews"
     if a.snapshot is not None:
-        sources, items = load_snapshot(a.snapshot)
-    else:
+        snapshot = a.snapshot
+        if not snapshot.exists():
+            p.error(f"snapshot not found: {snapshot}")
+        sources, items = load_snapshot(snapshot)
+    elif a.db is not None:
         if not a.db.exists():
             p.error(f"database not found: {a.db}")
         sources = load_sources(a.sources)
         items = load_db(a.db, a.limit)
+    elif (state_dir / "feed.json").exists():
+        sources, items = load_snapshot(state_dir / "feed.json")
+    else:
+        db = state_dir / "news.sqlite3"
+        if not db.exists():
+            p.error(f"no snapshot or database found in {state_dir}")
+        sources = load_sources(a.sources)
+        items = load_db(db, a.limit)
     generated_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(render_html(a.title, sources, items, generated_at), encoding="utf-8")

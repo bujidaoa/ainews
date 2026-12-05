@@ -171,7 +171,8 @@ console.log(JSON.stringify({chip:sections(),matches:ids["matches"].textContent})
         self.assertEqual(result["status"],"success")
         self.db.apply(result)
         self.assertEqual(len(self.db.read_items(self.s["id"])),1)
-        # Private scheduler stores locally and never writes a snapshot,
+        # Private scheduler stores locally, writes the local snapshot for
+        # the owner to copy home, and never performs a git publication,
         # even when a publish repo is configured.
         snapshot=self.root/"private-feed.json"
         publish_repo=self.root/"publish-repo"
@@ -182,8 +183,18 @@ console.log(JSON.stringify({chip:sections(),matches:ids["matches"].textContent})
             self.assertEqual(len(db2.read_items(self.s["id"])),1)
         finally:
             db2.close()
-        self.assertFalse(snapshot.exists())
+        self.assertTrue(snapshot.exists())
+        snap=json.loads(snapshot.read_text())
+        self.assertEqual(len(snap["items"]),1)
+        self.assertEqual(snap["items"][0]["title"],"Example & title")
         self.assertEqual(list(publish_repo.iterdir()),[])
+        # The private snapshot is a valid input for the HTML exporter.
+        from scripts.export_html import main as export_main
+        out=self.root/"private.html"
+        self.assertEqual(export_main(["--snapshot",str(snapshot),
+                                      "--sources",str(self.source_dir),
+                                      "--out",str(out)]),0)
+        self.assertIn("Example & title",out.read_text(encoding="utf-8"))
         # Public scheduler with the same restricted source collects nothing
         # and publishes nothing; behaviour is unchanged.
         snapshot2=self.root/"public-feed.json"

@@ -13,9 +13,11 @@ def atomic_json(path,data):
     try: os.replace(tmp,path)
     finally: tmp.unlink(missing_ok=True)
 
-def export(sources,storage,path):
+def export(sources,storage,path,private=False):
     sources.assert_unchanged()
-    enabled=sources.list_enabled()
+    # Private mode exports the same snapshot format, but only as a local
+    # file for the owner to copy home (scp); it is never git-published.
+    enabled=sources.list_collectable() if private else sources.list_enabled()
     if not enabled: return False
     public=[];items=[]
     for s in sorted(enabled,key=lambda x:x["id"]):

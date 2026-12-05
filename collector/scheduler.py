@@ -17,7 +17,8 @@ class Scheduler:
         self.last_publish=None
     def run_once(self,force=False):
         # Private mode collects verified sources regardless of publication
-        # status and never exports or publishes anything.
+        # status, writes the local snapshot for the owner to copy home,
+        # and never performs a git publication (sync).
         if self.private:
             sources=self.sources.list_collectable()
         else:
@@ -29,6 +30,10 @@ class Scheduler:
             log.info("%s %s %s",s["id"],r["status"],len(r["items"]) if r["status"]=="success" else r["error"]["code"])
         self.storage.prune((datetime.now(timezone.utc)-timedelta(days=30)).isoformat(timespec="seconds").replace("+00:00","Z"))
         if self.private:
+            try:
+                export(self.sources,self.storage,self.snapshot,private=True)
+            except (OSError,ValueError,RuntimeError) as e:
+                log.error("local snapshot failed: %s",type(e).__name__)
             return
         if self.last_publish is None or time.monotonic()-self.last_publish>=1800 or force:
             try:
