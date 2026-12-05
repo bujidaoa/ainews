@@ -3,7 +3,7 @@
   "name": "OpenAI News",
   "category": "official",
   "homepage": "https://openai.com/news/",
-  "enabled": false,
+  "enabled": true,
   "intervalSeconds": 1800,
   "acquisition": {
     "adapter": "rss",

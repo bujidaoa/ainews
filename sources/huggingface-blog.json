@@ -3,7 +3,7 @@
   "name": "Hugging Face Blog",
   "category": "official",
   "homepage": "https://huggingface.co/blog",
-  "enabled": false,
+  "enabled": true,
   "intervalSeconds": 1800,
   "acquisition": {
     "adapter": "rss",

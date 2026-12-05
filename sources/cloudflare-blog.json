@@ -3,7 +3,7 @@
   "name": "Cloudflare Blog",
   "category": "official",
   "homepage": "https://blog.cloudflare.com/",
-  "enabled": false,
+  "enabled": true,
   "intervalSeconds": 1800,
   "acquisition": {
     "adapter": "rss",

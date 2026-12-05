@@ -3,7 +3,7 @@
   "name": "GitHub Blog",
   "category": "official",
   "homepage": "https://github.blog/",
-  "enabled": false,
+  "enabled": true,
   "intervalSeconds": 1800,
   "acquisition": {
     "adapter": "rss",
