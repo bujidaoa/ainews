@@ -127,6 +127,9 @@ listEnabled() -> SourceConfig[]
 - list：返回通过结构验证的全部来源，包括未启用的候选来源。
 - get：按唯一 ID 获取通过结构验证的来源配置。
 - listEnabled：返回可进入常规采集的来源，即 enabled 为 true、verification.status 为 verified、publication.status 为 allowed 的配置。
+- listCollectable：返回可进入私人采集的来源，即 enabled 为 true、verification.status 为 verified，不看 publication.status。私人采集只把数据存本地 SQLite，永不发布；`publication` 的真实结论（unknown/restricted）保持原样，私人采集不等于获得公开许可。
+
+> 私人采集模式（2026-12-05，用户决定）：本项目现为私人自用新闻收集。启用一个来源进入私人采集，只要求采集本身已验证（verification=verified），不要求公开许可；公开模式仍要求 publication=allowed，且当前没有任何来源满足该条件。
 - Scheduler 只依赖来源 ID、启用资格及 intervalSeconds 等公共字段，不关心 RSS、JSON 或其他解析细节。
 - Collector 接收对应的来源配置，通过 acquisition.adapter 和 acquisition.endpoint 确定获取方式；适配器支持性及专用 options 校验由 Collector 负责。
 - Sources 不依赖 Scheduler 或 Collector 的实现；不需要跨进程通信。配置快照对调用方只读。
@@ -149,7 +152,7 @@ listEnabled() -> SourceConfig[]
 2. 新建独立 JSON 配置，默认 enabled=false。
 3. 专项验证获取能力和更新时效，确认公开聚合许可及限制。
 4. 记录验证依据；确认已有适配器支持并满足接入条件后，将 enabled 改为 true。
-5. 提交配置，待后台加载新配置后纳入常规采集。
+5. 提交配置，待后台加载新配置后纳入常规采集。进入私人采集只需验证通过（不要求公开许可）；进入公开采集仍要求 publication=allowed。
 
 停用来源时优先设置 enabled=false，保留原 ID；入口变更时更新原配置，避免破坏其他层对该来源的引用。历史资讯如何处理由数据层另行设计。
 
