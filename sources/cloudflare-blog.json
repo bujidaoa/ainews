@@ -12,11 +12,12 @@
   },
   "verification": {
     "status": "verified",
-    "checkedAt": "2026-12-05T06:33:31Z",
-    "note": "GitHub Actions Source Probe #47489529657 实际获取并解析 20 条，最近原始发布时间 2026-12-03T12:13:29Z。响应及更新时效满足初步接入验证。尚未在 Altare 复测。"
+    "checkedAt": "2026-12-05T06:55:01Z",
+    "note": "GitHub Actions Source Probe #47489529657 实际获取并解析 20 条，最近原始发布时间 2026-12-03T12:13:29Z。响应及更新时效满足初步接入验证。2026-12-05 本地复测成功（20 条，最新 2026-12-03T12:13:29Z）。尚未在 Altare 复测。"
   },
   "publication": {
-    "status": "unknown",
-    "evidence": null
+    "status": "restricted",
+    "evidence": "https://www.cloudflare.com/website-terms/",
+    "note": "2026-12-05 核查 Cloudflare Terms of Use（2025-08-01 生效）§6 所有权：网站素材为 Cloudflare 或其许可方财产，“Except as expressly authorized by Cloudflare you may not make use of the Materials”，未授予的权利全部保留；未找到允许公开聚合的明示授权。保持 enabled=false。"
   }
 }
