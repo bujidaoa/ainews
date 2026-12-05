@@ -12,12 +12,12 @@
   },
   "verification": {
     "status": "unverified",
-    "checkedAt": "2026-12-05T06:33:31Z",
-    "note": "GitHub Actions Source Probe #47489529657 实际获取并解析 20 条，最近原始发布时间 2026-08-24T15:32:15Z。成功解析但更新时效不足，暂不作为优先接入来源。尚未在 Altare 复测。"
+    "checkedAt": "2026-12-05T06:55:03Z",
+    "note": "GitHub Actions Source Probe #47489529657 实际获取并解析 20 条，最近原始发布时间 2026-08-24T15:32:15Z。成功解析但更新时效不足，暂不作为优先接入来源。2026-12-05 本地复测：仍为 20 条，最新仍是 2026-08-24T15:32:15Z（首页最新文章亦为 2026-08-24），已逾 3 个月未更新。尚未在 Altare 复测。"
   },
   "publication": {
     "status": "unknown",
     "evidence": null,
-    "note": "候选授权依据 https://hacks.mozilla.org/about/；需核对署名及例外条目后启用"
+    "note": "2026-12-05 核查：https://hacks.mozilla.org/about/ 页面无任何许可声明，此前“以 about 页为授权依据”的说法不成立；mozilla.org 的 CC BY-SA 3.0 说明（https://www.mozilla.org/en-CA/foundation/licensing/website-content/）针对 mozilla.org 文集，未核实是否覆盖 hacks.mozilla.org。许可未确认，且更新过旧，暂不优先启用。"
   }
 }
