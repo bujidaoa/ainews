@@ -1,0 +1,22 @@
+{
+  "id": "mozilla-hacks",
+  "name": "Mozilla Hacks",
+  "category": "official",
+  "homepage": "https://hacks.mozilla.org/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://hacks.mozilla.org/feed/",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null,
+    "note": "候选授权依据 https://hacks.mozilla.org/about/；需核对署名及例外条目后启用"
+  }
+}

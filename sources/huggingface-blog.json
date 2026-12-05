@@ -1,0 +1,21 @@
+{
+  "id": "huggingface-blog",
+  "name": "Hugging Face Blog",
+  "category": "official",
+  "homepage": "https://huggingface.co/blog",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://huggingface.co/blog/feed.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

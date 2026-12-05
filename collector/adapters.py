@@ -1,0 +1,117 @@
+import json, os, re, socket, time
+from urllib.request import Request,urlopen
+from urllib.error import HTTPError,URLError
+from urllib.parse import urljoin
+from xml.etree import ElementTree as ET
+from .model import news,now
+from .sources import is_url
+
+class CollectionError(Exception):
+    def __init__(self,code,message,retryable=False,retry_after=None):
+        super().__init__(message)
+        self.code=code;self.retryable=retryable;self.retry_after=retry_after
+
+def request(source):
+    a=source["acquisition"]; opts=a.get("options",{})
+    headers={"User-Agent":"AINews/0.1 (public technology feed aggregator)","Accept":"application/rss+xml, application/atom+xml, application/json, text/xml, */*"}
+    ref=opts.get("credentialRef")
+    if ref is not None:
+        if not isinstance(ref,str) or not re.fullmatch(r"[A-Z][A-Z0-9_]*",ref) or not os.environ.get(ref): raise CollectionError("INVALID_CONFIG","credential unavailable")
+        headers["Authorization"]="Bearer "+os.environ[ref]
+    # Do not forward authentication to a redirected host.
+    from urllib.request import build_opener,HTTPRedirectHandler
+    from urllib.parse import urlsplit
+    class Redirect(HTTPRedirectHandler):
+        def redirect_request(self,req,fp,code,msg,headers,newurl):
+            if not is_url(newurl): raise CollectionError("HTTP_ERROR","invalid redirect")
+            if ref and urlsplit(req.full_url).netloc!=urlsplit(newurl).netloc: raise CollectionError("HTTP_ERROR","authenticated cross-host redirect blocked")
+            return super().redirect_request(req,fp,code,msg,headers,newurl)
+    deadline=time.monotonic()+25
+    try:
+        with build_opener(Redirect()).open(Request(a["endpoint"],headers=headers),timeout=15) as r:
+            chunks=[];size=0
+            while True:
+                if time.monotonic()>deadline: raise CollectionError("TIMEOUT","request deadline exceeded",True)
+                part=r.read(65536)
+                if not part: break
+                size+=len(part)
+                if size>4*1024*1024: raise CollectionError("INVALID_DATA","response exceeds limit")
+                chunks.append(part)
+            return b"".join(chunks)
+    except HTTPError as e:
+        if e.code==429:
+            raw=e.headers.get("Retry-After","")
+            from .model import timestamp
+            from datetime import datetime,timezone
+            date=timestamp(raw)
+            seconds=int(raw) if raw.isdigit() else (max(0,int((datetime.fromisoformat(date.replace("Z","+00:00"))-datetime.now(timezone.utc)).total_seconds())) if date else None)
+            raise CollectionError("RATE_LIMITED","HTTP 429",True,seconds) from None
+        raise CollectionError("HTTP_ERROR",f"HTTP {e.code}",500<=e.code<600) from None
+    except (TimeoutError,socket.timeout):
+        raise CollectionError("TIMEOUT","network timeout",True) from None
+    except URLError:
+        raise CollectionError("NETWORK_ERROR","network request failed",True) from None
+
+def tag(e): return e.tag.rsplit("}",1)[-1]
+def children(e,name): return [x for x in e if tag(x)==name]
+def value(e,*names):
+    for n in names:
+        found=children(e,n)
+        if found:
+            return "".join(found[0].itertext()).strip()
+    return None
+
+def make_items(source, rows):
+    result=[]; warnings=[]; observed=now()
+    for index,(title,url,ext,date) in enumerate(rows):
+        try:
+            result.append(news(source["id"],title,urljoin(source["acquisition"]["endpoint"],url) if url else None,ext,date,observed))
+        except (TypeError,ValueError):
+            warnings.append(f"invalid item {index}")
+    if rows and not result: raise CollectionError("INVALID_DATA","no valid items in nonempty response")
+    return result,warnings[:20]
+
+class RSS:
+    id="rss"
+    def validate_options(self,source):
+        pass
+    def fetch(self,source,fetch):
+        raw=fetch(source)
+        if re.search(br"<!\s*(DOCTYPE|ENTITY)",raw,re.I): raise CollectionError("PARSE_ERROR","XML declarations disallowed")
+        try: root=ET.fromstring(raw)
+        except ET.ParseError: raise CollectionError("PARSE_ERROR","invalid XML") from None
+        if tag(root)=="rss":
+            channels=children(root,"channel")
+            if len(channels)!=1: raise CollectionError("PARSE_ERROR","missing RSS channel")
+            entries=children(channels[0],"item")
+        elif tag(root)=="feed": entries=children(root,"entry")
+        elif tag(root)=="RDF": entries=children(root,"item")
+        else: raise CollectionError("PARSE_ERROR","not a feed")
+        rows=[]
+        for e in entries:
+            links=children(e,"link")
+            link=next((x.get("href") or (x.text or "").strip() for x in links if x.get("rel","alternate")=="alternate" and (x.get("href") or (x.text or "").strip())),None)
+            rows.append((value(e,"title"),link,value(e,"guid","id"),value(e,"pubDate","published","date")))
+        return make_items(source,rows)
+
+def field(obj,path):
+    if path=="": return obj
+    for part in path.split("."):
+        if not isinstance(obj,dict): return None
+        obj=obj.get(part)
+    return obj
+
+class JSONAPI:
+    id="json-api"
+    def validate_options(self,source):
+        o=source["acquisition"].get("options",{})
+        m=o.get("mapping",{})
+        if not isinstance(m,dict) or not all(isinstance(m.get(k),str) and m[k] for k in ("title","url")) or not isinstance(o.get("itemsPath",""),str) or any(k in m and not isinstance(m[k],str) for k in ("externalId","publishedAt")): raise CollectionError("INVALID_CONFIG","invalid JSON mapping")
+    def fetch(self,source,fetch):
+        o=source["acquisition"].get("options",{}); m=o["mapping"]
+        try: data=json.loads(fetch(source))
+        except (ValueError,UnicodeError): raise CollectionError("PARSE_ERROR","invalid JSON") from None
+        entries=field(data,o.get("itemsPath",""))
+        if not isinstance(entries,list): raise CollectionError("PARSE_ERROR","JSON items not a list")
+        rows=[tuple(field(e,m[k]) if k in m else None for k in ("title","url","externalId","publishedAt")) for e in entries]
+        return make_items(source,rows)

@@ -1,0 +1,21 @@
+{
+  "id": "x-tech-trending",
+  "name": "X 科技热点（Tech Twitter 候选）",
+  "category": "social",
+  "homepage": "https://www.techtwitter.com/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "x-tech-trending",
+    "endpoint": "https://www.techtwitter.com/api/tweets/trending?limit=20",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

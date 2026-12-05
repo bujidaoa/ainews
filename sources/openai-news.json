@@ -1,0 +1,21 @@
+{
+  "id": "openai-news",
+  "name": "OpenAI News",
+  "category": "official",
+  "homepage": "https://openai.com/news/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://openai.com/news/rss.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}
