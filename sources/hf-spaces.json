@@ -1,0 +1,30 @@
+{
+  "id": "hf-spaces",
+  "name": "Hugging Face Spaces",
+  "category": "open-source",
+  "homepage": "https://huggingface.co/spaces",
+  "enabled": true,
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "json-api",
+    "endpoint": "https://huggingface.co/api/spaces?limit=20&sort=createdAt&direction=-1",
+    "options": {
+      "itemsPath": "",
+      "mapping": {
+        "title": "id",
+        "externalId": "id",
+        "publishedAt": "createdAt"
+      },
+      "urlTemplate": "https://huggingface.co/spaces/{id}"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:09:44Z",
+    "note": "2026-12-05 调研：公开 API 无需 key，20 条；无热度排序，首条多为 0 关注小应用，噪音待观察。2026-12-05 collector --verify 成功：20 条，最新原始发布时间 2026-12-05T08:07:06Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "hf-models-trending",
+  "name": "Hugging Face Models（热门）",
+  "category": "open-source",
+  "homepage": "https://huggingface.co/models",
+  "enabled": true,
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "json-api",
+    "endpoint": "https://huggingface.co/api/models?limit=20&sort=trendingScore&direction=-1",
+    "options": {
+      "itemsPath": "",
+      "mapping": {
+        "title": "modelId",
+        "externalId": "id",
+        "publishedAt": "createdAt"
+      },
+      "urlTemplate": "https://huggingface.co/{id}"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:09:43Z",
+    "note": "2026-12-05 调研：公开 API 无需 key，20 条；按 trendingScore 排序减少测试模型噪音；响应无 URL 字段，需 urlTemplate 拼链接。2026-12-05 collector --verify 成功：20 条，最新原始发布时间 2026-12-04T06:23:33Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

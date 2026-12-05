@@ -1,0 +1,22 @@
+{
+  "id": "linux-foundation-blog",
+  "name": "Linux Foundation Blog",
+  "category": "open-source",
+  "homepage": "https://www.linuxfoundation.org/blog",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.linuxfoundation.org/blog/rss.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:09:41Z",
+    "note": "2026-12-05 调研：官方 RSS（仅 /blog/rss.xml 可用），10 条，最新 2026-12-03。2026-12-05 collector --verify 成功：10 条，最新原始发布时间 2026-12-03T14:00:02Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "oss-insight",
+  "name": "OSS Insight",
+  "category": "open-source",
+  "homepage": "https://ossinsight.io/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://ossinsight.io/blog/rss.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 调研：已关停，api.ossinsight.io/v1/* 全部 410（2026-12-04 关停），官网只读存档，无 RSS、无可用 API。保持关闭，建议从候选清单移除。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

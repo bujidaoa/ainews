@@ -1,0 +1,30 @@
+{
+  "id": "hf-datasets",
+  "name": "Hugging Face Datasets",
+  "category": "open-source",
+  "homepage": "https://huggingface.co/datasets",
+  "enabled": true,
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "json-api",
+    "endpoint": "https://huggingface.co/api/datasets?limit=20&sort=createdAt&direction=-1",
+    "options": {
+      "itemsPath": "",
+      "mapping": {
+        "title": "id",
+        "externalId": "id",
+        "publishedAt": "createdAt"
+      },
+      "urlTemplate": "https://huggingface.co/datasets/{id}"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:09:45Z",
+    "note": "2026-12-05 调研：公开 API 无需 key，20 条；同 Spaces，噪音待观察。2026-12-05 collector --verify 成功：20 条，最新原始发布时间 2026-12-05T08:08:47Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

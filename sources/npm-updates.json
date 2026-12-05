@@ -1,0 +1,22 @@
+{
+  "id": "npm-updates",
+  "name": "npm（包更新）",
+  "category": "open-source",
+  "homepage": "https://www.npmjs.com/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.npmjs.com/rss",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 调研：无可用更新流。npmjs.com/rss 403，blog.npmjs.org/rss 404；replicate.npmjs.com/_changes 只有包名+seq、无标题/时间，需两步方案（发现包名→逐包查 registry）或只注册重点单包。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

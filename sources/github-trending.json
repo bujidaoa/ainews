@@ -1,0 +1,22 @@
+{
+  "id": "github-trending",
+  "name": "GitHub Trending",
+  "category": "open-source",
+  "homepage": "https://github.com/trending",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://github.com/trending?since=daily",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 调研：无官方 RSS/JSON；HTML 200 可取（约 11 个 Box-row，含 stars today），需新增 HTML 抓取适配器；RSSHub 路由未验证，仅备选。保持关闭。2026-12-05 collector --verify 失败（PARSE_ERROR）：与调研结论一致，保持关闭。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

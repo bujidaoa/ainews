@@ -1,0 +1,22 @@
+{
+  "id": "pypi-updates",
+  "name": "PyPI Updates",
+  "category": "open-source",
+  "homepage": "https://pypi.org/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://pypi.org/rss/updates.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:09:38Z",
+    "note": "2026-12-05 调研：官方 RSS，100 条，最新 2026-12-05。2026-12-05 collector --verify 成功：100 条，最新原始发布时间 2026-12-05T08:08:27Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

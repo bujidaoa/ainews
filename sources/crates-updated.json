@@ -1,0 +1,30 @@
+{
+  "id": "crates-updated",
+  "name": "Crates.io（刚更新）",
+  "category": "open-source",
+  "homepage": "https://crates.io/",
+  "enabled": true,
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "json-api",
+    "endpoint": "https://crates.io/api/v1/summary",
+    "options": {
+      "itemsPath": "just_updated",
+      "mapping": {
+        "title": "name",
+        "externalId": "id",
+        "publishedAt": "updated_at"
+      },
+      "urlTemplate": "https://crates.io/crates/{name}"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:09:47Z",
+    "note": "2026-12-05 调研：与 crates-new 同一端点，取 just_updated 数组，10 条。2026-12-05 collector --verify 成功：10 条，最新原始发布时间 2026-12-05T08:09:29Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}
