@@ -1,6 +1,6 @@
 # 07 — 数据发布与 GitHub 同步（Publisher）
 
-> 已停用（2026-12-05，用户决定）：本项目现为私人自用新闻收集，不公开发布。私人模式（`--private`）下调度器永不调用 Publisher：不导出快照、不做 Git 发布；仓库里的 `data/feed.json` 保持为空。以下内容仅记录公开模式的代码设计，现已停用；Pages 工作流已删除。
+> 已停用（2026-12-05，用户决定）：本项目现为私人自用新闻收集，不公开发布。私人模式（`--private`）下调度器只调用本地导出 `export(private=True)`，把快照写到状态目录（`~/.ainews/feed.json`）供主人 scp 拉回，永不调用 Git 发布 `sync`；仓库里的 `data/feed.json` 保持为空。以下内容仅记录公开模式的代码设计，现已停用；Pages 工作流已删除。
 
 依赖：[Storage](storage.md)、[Sources](sources.md)、[总体架构](architecture.md)。版本 v0.1。
 

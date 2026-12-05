@@ -36,6 +36,6 @@ X 热点配置依据 [Tech Twitter 公开接口文档](https://www.techtwitter.c
 公开聚合与 Pages 上线验收已取消（用户决定：不做前端、不上线）。剩余验收只针对私人采集：
 
 1. 在 Altare 运行 `python3 -m scripts.probe`，复测出站访问及数据时效。
-2. 在 Altare 运行 `python3 -m collector --private --once`，确认 5 个已启用来源入库、数据只存本地 `~/.ainews/news.sqlite3`，状态目录里不产生 feed.json。
+2. 在 Altare 运行 `python3 -m collector --private --once`，确认 5 个已启用来源入库，状态目录生成 `~/.ainews/feed.json`（供本地 scp 拉回），仓库 `data/feed.json` 保持为空。
 3. 启动 `python3 -m collector --private --loop` 长期循环，确认后台运行与 30 天保留期清理正常。
 4. 确认 `data/feed.json` 保持为空、Pages 未启用（`repos/bujidaoa/ainews/pages` 返回 404）、推送不产生 Deploy Pages 运行。

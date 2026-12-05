@@ -72,7 +72,7 @@ supports(adapterId: string) -> boolean
 - collect：执行一次指定来源的异步采集。每次调用对应一个来源，不包含跨来源批量调度、失败重试循环或数据落库。
 - supports：判断指定适配器是否已注册，不表示该来源可访问或参数合法。
 - normal：常规采集模式，仅接受 enabled=true、verification.status=verified、publication.status=allowed 的来源。
-- private：私人采集模式，仅接受 enabled=true、verification.status=verified 的来源，不看 publication.status。结果可入库（Storage 接受 normal 与 private 模式的结果），但调度器在私人模式下永不导出或发布；私人采集不等于获得公开许可。
+- private：私人采集模式，仅接受 enabled=true、verification.status=verified 的来源，不看 publication.status。结果可入库（Storage 接受 normal 与 private 模式的结果）；调度器在私人模式下只写本地快照（`export(private=True)`，供主人 scp 拉回），永不做 Git 发布；私人采集不等于获得公开许可。
 - verify：专项验证模式，允许未启用或未验证的候选来源进行独立测试，但不得绕过外部访问权限或服务条款；仅用于人工或验证工具检查，不接入正常存储与发布链路，也不自动修改来源配置。
 
 调用方使用 Sources 提供的只读配置快照。Collector 仍需检查常规采集资格，避免错误调用绕开 Sources.listEnabled() 的约束。
