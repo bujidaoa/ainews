@@ -4,7 +4,7 @@
 
 ## 目前状态
 
-第一版骨架：Sources、Collector、RSS/Atom、通用 JSON、SQLite、Scheduler、Publisher、静态网页及 Pages 工作流。候选来源全部禁用，需真实验证与授权确认后启用；X 专用适配器尚未实现。
+第一版骨架：Sources、Collector、RSS/Atom、通用 JSON、SQLite、Scheduler、Publisher、静态网页及 Pages 工作流。候选来源全部禁用，需真实验证与授权确认后启用；X 热点候选已按 Tech Twitter 公开接口文档配置通用 JSON 映射，尚未验证实际可用性和公开再发布许可。
 
 ## 快速开始（Linux / WSL / Altare）
 
@@ -66,4 +66,8 @@ verify 输出只用于核实来源及时间，不写数据库。确认来源的�
 - [前端](docs/web.md)
 - [运维](docs/operations.md)
 
-本项目不自动转载全文、不自动开启未验证来源，不使用付费 API。数据源接入测试、X 专用适配器、Altare 实际运行及 Pages 上线验收仍需完成。
+本项目不自动转载全文、不自动开启未验证来源，不使用付费 API。数据源接入测试、X 热点实际接入、Altare 实际运行及 Pages 上线验收仍需完成。
+
+## 来源连通性检查
+
+`python3 -m scripts.probe` 仅对候选 RSS/Atom 进行一次读取测试，输出状态、条目数和最新发布时间，不写库、不修改配置、不发布正文。也可以通过 Source Probe 工作流运行。X 热点候选须单独检查，默认不纳入批量探测。

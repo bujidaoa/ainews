@@ -6,16 +6,26 @@
   "enabled": false,
   "intervalSeconds": 1800,
   "acquisition": {
-    "adapter": "x-tech-trending",
+    "adapter": "json-api",
     "endpoint": "https://www.techtwitter.com/api/tweets/trending?limit=20",
-    "options": {}
+    "options": {
+      "itemsPath": "tweets",
+      "mapping": {
+        "title": "headline",
+        "url": "x_url",
+        "externalId": "x_post_id",
+        "publishedAt": "posted_at"
+      }
+    }
   },
   "verification": {
     "status": "unverified",
-    "checkedAt": null
+    "checkedAt": null,
+    "note": "按公开接口文档 https://www.techtwitter.com/llms-full.txt 配置字段；未实测接口响应。"
   },
   "publication": {
     "status": "unknown",
-    "evidence": null
+    "evidence": null,
+    "note": "公开文档明确限制批量导出；持续聚合与公开再发布需要确认许可，当前禁止常规采集。"
   }
 }

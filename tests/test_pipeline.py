@@ -18,12 +18,14 @@ class TestPipeline(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory()
         self.root=Path(self.tmp.name)
         self.s=source()
-        (self.root/"test-feed.json").write_text(json.dumps(self.s))
+        self.source_dir=self.root/"sources"
+        self.source_dir.mkdir()
+        (self.source_dir/"test-feed.json").write_text(json.dumps(self.s))
         self.db=Storage(self.root/"test.sqlite3")
     def tearDown(self):
         self.db.close();self.tmp.cleanup()
     def test_pipeline(self):
-        sources=Sources(self.root)
+        sources=Sources(self.source_dir)
         self.assertEqual(len(sources.list_enabled()),1)
         result=Collector(lambda s:RSS).collect(self.s)
         self.assertEqual(result["status"],"success")
@@ -52,8 +54,8 @@ class TestPipeline(unittest.TestCase):
         self.assertEqual(r["status"],"success")
         self.assertIsNone(r["items"][0]["publishedAt"])
     def test_invalid_and_due(self):
-        (self.root/"bad.json").write_text("{")
-        sources=Sources(self.root)
+        (self.source_dir/"bad.json").write_text("{")
+        sources=Sources(self.source_dir)
         self.assertTrue(sources.errors)
         self.assertEqual(len(sources.list_enabled()),1)
         with self.assertRaises(ValueError):export(sources,self.db,self.root/"feed.json")
@@ -72,8 +74,40 @@ class TestPipeline(unittest.TestCase):
         self.assertTrue((root/"dist/data/feed.json").exists())
 
     def test_stale_source_snapshot(self):
-        sources=Sources(self.root)
+        sources=Sources(self.source_dir)
         self.s["publication"]["status"]="restricted"
-        (self.root/"test-feed.json").write_text(json.dumps(self.s))
+        (self.source_dir/"test-feed.json").write_text(json.dumps(self.s))
         with self.assertRaises(ValueError):
             export(sources,self.db,self.root/"feed.json")
+
+    def test_git_delivery(self):
+        import subprocess
+        from collector.publisher import sync
+        def git(*args):
+            subprocess.run(["git",*map(str,args)],check=True,capture_output=True,text=True)
+        remote=self.root/"remote.git"
+        origin=self.root/"origin"
+        checkout=self.root/"publisher"
+        git("init","--bare","--initial-branch=main",remote)
+        git("init","--initial-branch=main",origin)
+        git("-C",origin,"config","user.name","Test")
+        git("-C",origin,"config","user.email","test@example.com")
+        (origin/"sources").mkdir()
+        (origin/"sources/test-feed.json").write_text(json.dumps(self.s))
+        git("-C",origin,"add",".")
+        git("-C",origin,"commit","-m","initial")
+        git("-C",origin,"remote","add","origin",remote)
+        git("-C",origin,"push","origin","main")
+        git("clone",remote,checkout)
+        git("-C",checkout,"config","user.name","Test")
+        git("-C",checkout,"config","user.email","test@example.com")
+        sources=Sources(self.source_dir)
+        self.db.apply(Collector(lambda s:RSS).collect(self.s))
+        snapshot=self.root/"public.json"
+        export(sources,self.db,snapshot)
+        sync(checkout,sources,snapshot)
+        first=subprocess.check_output(["git","--git-dir="+str(remote),"rev-parse","main"],text=True)
+        sync(checkout,sources,snapshot)
+        second=subprocess.check_output(["git","--git-dir="+str(remote),"rev-parse","main"],text=True)
+        self.assertEqual(first,second)
+        self.assertEqual(len(json.loads((checkout/"data/feed.json").read_text())["items"]),1)
