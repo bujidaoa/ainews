@@ -52,6 +52,38 @@ class TestPipeline(unittest.TestCase):
         r=Collector(lambda s:b'{"data":[{"title":"JSON","link":"https://example.com/json"}]}').collect(self.s)
         self.assertEqual(r["status"],"success")
         self.assertIsNone(r["items"][0]["publishedAt"])
+    def test_atom_updated_and_gzip(self):
+        # Atom entries often carry only <updated>; it must count as the
+        # published date (GitHub Releases and VS Code feeds have no
+        # <published> at all).
+        atom_updated = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>urn:two</id><title>Updated only</title><link href="https://example.com/updated"/><updated>2026-12-05T03:00:00Z</updated></entry></feed>"""
+        items = Collector(lambda s: atom_updated).collect(self.s)["items"]
+        self.assertEqual(items[0]["publishedAt"], "2026-12-05T03:00:00Z")
+        # Servers may answer gzip even when asked for identity (DeepMind did
+        # intermittently) or require gzip acceptance (AI HOT answered 406
+        # without it); request() must decompress transparently.
+        import gzip, threading
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        from collector.adapters import request as http_request
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                body = gzip.compress(RSS)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/rss+xml")
+                self.send_header("Content-Encoding", "gzip")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            def log_message(self, *a): pass
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        try:
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            src = dict(self.s)
+            src["acquisition"] = {"adapter": "rss", "endpoint": f"http://127.0.0.1:{server.server_address[1]}/feed.xml", "options": {}}
+            self.assertEqual(http_request(src), RSS)
+        finally:
+            server.shutdown()
+            server.server_close()
     def test_invalid_and_due(self):
         (self.source_dir/"bad.json").write_text("{")
         sources=Sources(self.source_dir)

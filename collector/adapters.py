@@ -1,4 +1,4 @@
-import json, os, re, socket, time
+import gzip, json, os, re, socket, time
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError,URLError
 from urllib.parse import urljoin
@@ -13,7 +13,7 @@ class CollectionError(Exception):
 
 def request(source):
     a=source["acquisition"]; opts=a.get("options",{})
-    headers={"User-Agent":"AINews/0.1 (public technology feed aggregator)","Accept":"application/rss+xml, application/atom+xml, application/json, text/xml, */*"}
+    headers={"User-Agent":"AINews/0.1 (public technology feed aggregator)","Accept":"application/rss+xml, application/atom+xml, application/json, text/xml, */*","Accept-Encoding":"gzip"}
     ref=opts.get("credentialRef")
     if ref is not None:
         if not isinstance(ref,str) or not re.fullmatch(r"[A-Z][A-Z0-9_]*",ref) or not os.environ.get(ref): raise CollectionError("INVALID_CONFIG","credential unavailable")
@@ -30,6 +30,7 @@ def request(source):
     deadline=time.monotonic()+25
     try:
         with build_opener(Redirect()).open(Request(a["endpoint"],headers=headers),timeout=15) as r:
+            encoding=(r.headers.get("Content-Encoding") or "").lower()
             chunks=[];size=0
             while True:
                 if time.monotonic()>deadline: raise CollectionError("TIMEOUT","request deadline exceeded",True)
@@ -38,7 +39,12 @@ def request(source):
                 size+=len(part)
                 if size>4*1024*1024: raise CollectionError("INVALID_DATA","response exceeds limit")
                 chunks.append(part)
-            return b"".join(chunks)
+            raw=b"".join(chunks)
+            if "gzip" in encoding:
+                try: raw=gzip.decompress(raw)
+                except (OSError,EOFError,ValueError): raise CollectionError("PARSE_ERROR","invalid gzip response") from None
+                if len(raw)>4*1024*1024: raise CollectionError("INVALID_DATA","response exceeds limit")
+            return raw
     except HTTPError as e:
         if e.code==429:
             raw=e.headers.get("Retry-After","")
@@ -92,7 +98,7 @@ class RSS:
         for e in entries:
             links=children(e,"link")
             link=next((x.get("href") or (x.text or "").strip() for x in links if x.get("rel","alternate")=="alternate" and (x.get("href") or (x.text or "").strip())),None)
-            rows.append((value(e,"title"),link,value(e,"guid","id"),value(e,"pubDate","published","date")))
+            rows.append((value(e,"title"),link,value(e,"guid","id"),value(e,"pubDate","published","updated","date")))
         return make_items(source,rows)
 
 def field(obj,path):
