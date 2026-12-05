@@ -1,0 +1,22 @@
+{
+  "id": "airbnb-engineering",
+  "name": "Airbnb Engineering",
+  "category": "big-tech-blog",
+  "homepage": "https://medium.com/airbnb-engineering",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://medium.com/feed/airbnb-engineering",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:10:00Z",
+    "note": "2026-12-05 调研：Medium 官方号 RSS，10 条，最新 2026-11-17。2026-12-05 collector --verify 成功：10 条，最新原始发布时间 2026-11-17T18:01:03Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

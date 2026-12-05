@@ -1,0 +1,22 @@
+{
+  "id": "android-developers",
+  "name": "Android Developers Blog",
+  "category": "big-tech-blog",
+  "homepage": "https://developer.android.com/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://developer.android.com/static/blog/atom.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:10:03Z",
+    "note": "2026-12-05 调研：官方 Atom（原 Blogger 地址 301 到此），20 条，最新 2026-12-04。2026-12-05 collector --verify 成功：20 条，最新原始发布时间 2026-12-04T00:00:00Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

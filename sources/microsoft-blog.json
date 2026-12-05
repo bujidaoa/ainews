@@ -1,0 +1,22 @@
+{
+  "id": "microsoft-blog",
+  "name": "Microsoft Blog",
+  "category": "big-tech-blog",
+  "homepage": "https://blogs.microsoft.com/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://blogs.microsoft.com/feed/",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:09:54Z",
+    "note": "2026-12-05 调研：官方 RSS，10 条，最新 2026-11-17；注意 news.microsoft.com/feed/ 是另一个已 stale 的 feed，不要用。2026-12-05 collector --verify 成功：10 条，最新原始发布时间 2026-11-17T18:36:03Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

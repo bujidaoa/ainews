@@ -1,0 +1,22 @@
+{
+  "id": "windows-insider",
+  "name": "Windows Insider Blog",
+  "category": "big-tech-blog",
+  "homepage": "https://blogs.windows.com/windows-insider/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://blogs.windows.com/windows-insider/feed/",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:10:04Z",
+    "note": "2026-12-05 调研：官方 Insider 专属 RSS，一次返回 300 条，最新 2026-12-04；每来源 50 条上限会截断。2026-12-05 collector --verify 成功：300 条，最新原始发布时间 2026-12-04T18:06:50Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

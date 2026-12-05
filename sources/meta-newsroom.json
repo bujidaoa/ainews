@@ -1,0 +1,22 @@
+{
+  "id": "meta-newsroom",
+  "name": "Meta Newsroom",
+  "category": "big-tech-blog",
+  "homepage": "https://about.meta.com/news/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://about.fb.com/news/feed/",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:09:56Z",
+    "note": "2026-12-05 调研：官方 RSS（about.meta.com/news/feed/ 302 到此），10 条，最新 2026-12-04。2026-12-05 collector --verify 成功：10 条，最新原始发布时间 2026-12-04T15:00:37Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

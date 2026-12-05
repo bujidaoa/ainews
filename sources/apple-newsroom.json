@@ -1,0 +1,22 @@
+{
+  "id": "apple-newsroom",
+  "name": "Apple Newsroom",
+  "category": "big-tech-blog",
+  "homepage": "https://www.apple.com/newsroom/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.apple.com/newsroom/rss-feed.rss",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:09:55Z",
+    "note": "2026-12-05 调研：官方 RSS 确实存在，20 条，最新 2026-12-03。2026-12-05 collector --verify 成功：20 条，最新原始发布时间 2026-12-03T13:59:23Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

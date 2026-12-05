@@ -1,0 +1,22 @@
+{
+  "id": "meta-engineering",
+  "name": "Meta Engineering",
+  "category": "big-tech-blog",
+  "homepage": "https://engineering.fb.com/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://engineering.fb.com/feed/",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:09:59Z",
+    "note": "2026-12-05 调研：官方 RSS，9 条，最新 2026-12-04；工程博客非 AI 专属但含 AI 内容。2026-12-05 collector --verify 成功：9 条，最新原始发布时间 2026-12-04T18:56:54Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "stripe-blog",
+  "name": "Stripe Blog",
+  "category": "big-tech-blog",
+  "homepage": "https://stripe.com/blog",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://stripe.com/blog/feed.rss",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:10:01Z",
+    "note": "2026-12-05 调研：官方 RSS，10 条，最新 2026-12-03；只有全站 feed，无工程专属（/blog/engineering/feed.rss 404，分类参数被忽略），含工程与非工程内容。2026-12-05 collector --verify 成功：10 条，最新原始发布时间 2026-12-03T00:00:00Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

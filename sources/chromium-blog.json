@@ -1,0 +1,22 @@
+{
+  "id": "chromium-blog",
+  "name": "Chromium Blog",
+  "category": "big-tech-blog",
+  "homepage": "https://blog.chromium.org/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://blog.chromium.org/feeds/posts/default",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 调研：官方 Atom 通，但最新文章停在 2026-03-31，约 8 个月无更新，疑似停更或已迁移至 Chrome Developers 博客。暂不启用，列入低频复查。2026-12-05 collector --verify 技术上成功：25 条，最新 2026-03-31T18:25:00Z。但最新停在 2026-03-31，约 8 个月无更新，暂不启用，列入低频复查。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

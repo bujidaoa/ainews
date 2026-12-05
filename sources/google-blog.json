@@ -1,0 +1,22 @@
+{
+  "id": "google-blog",
+  "name": "Google Blog",
+  "category": "big-tech-blog",
+  "homepage": "https://blog.google/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://blog.google/rss/",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:09:53Z",
+    "note": "2026-12-05 调研：官方全站 RSS，20 条，最新 2026-12-03；与已启用的 google-ai（AI 子 feed）不重复。2026-12-05 collector --verify 成功：20 条，最新原始发布时间 2026-12-03T18:30:00Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}
