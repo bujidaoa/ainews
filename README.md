@@ -34,7 +34,7 @@ verify 输出只用于核实来源及时间，不写数据库。确认来源的�
 
     apt-get update
     apt-get install -y python3 git ca-certificates
-    git clone https://github.com/itkdm/ainews.git ~/ainews
+    git clone https://github.com/bujidaoa/ainews.git ~/ainews
     cd ~/ainews
     python3 -m collector --list
     python3 -m collector --verify openai-news
@@ -52,7 +52,7 @@ verify 输出只用于核实来源及时间，不写数据库。确认来源的�
 
 ## GitHub Pages
 
-在仓库 Settings → Pages → Build and deployment → Source 选择 GitHub Actions。随后运行 Deploy Pages 工作流。预期地址 https://itkdm.github.io/ainews/ ，以真实部署结果为准。
+在仓库 Settings → Pages → Build and deployment → Source 选择 GitHub Actions。随后运行 Deploy Pages 工作流。预期地址 https://bujidaoa.github.io/ainews/ ，以真实部署结果为准。
 
 ## 分层设计
 
