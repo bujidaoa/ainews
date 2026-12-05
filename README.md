@@ -95,6 +95,8 @@ verify 输出只用于核实来源及时间，不写数据库。不要把任何�
 - [调度](docs/scheduler.md)
 - [发布](docs/publisher.md)（公开模式与 Git 发布，现已停用；私人模式只写本地快照）
 - [本地查看](docs/web.md)（`scripts/export_html.py` 单文件查看器）
+- [信息源地图](docs/source-map.md)（长期建设目标 900 个来源）
+- [接入进度](docs/source-coverage.md)（P0 第一批实测结果与下一批清单）
 - [运维](docs/operations.md)
 
 本项目不自动转载全文、不使用付费 API。Altare 实际运行仍需完成。

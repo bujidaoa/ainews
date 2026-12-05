@@ -1,5 +1,7 @@
 # 信息源验证记录
 
+> P0 第一批（2026-12-05）的完整接入进度见 [docs/source-coverage.md](source-coverage.md)。本文保留最初 6 个来源的验证与许可核查记录。
+
 - 日期：2026-12-05（UTC）
 - 执行环境：GitHub Actions ubuntu-latest，不是 Altare
 - [Source Probe #47489529657](https://github.com/itkdm/ainews/actions/runs/47489529657)
