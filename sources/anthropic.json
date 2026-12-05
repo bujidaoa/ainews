@@ -1,0 +1,22 @@
+{
+  "id": "anthropic",
+  "name": "Anthropic News",
+  "category": "ai-company",
+  "homepage": "https://www.anthropic.com/news",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://raw.githubusercontent.com/tedzards509/ai-blogs-rss/main/feeds/feed_anthropic_news.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T07:25:26Z",
+    "note": "2026-12-05 collector --verify 成功：278 条，最新原始发布时间 2026-12-02T00:00:00Z。注意：官方不提供 RSS（试过 /news/rss.xml、/rss.xml、/news/feed.xml 均为 404），本入口为第三方抓取生成的 RSS（GitHub tedzards509/ai-blogs-rss，非官方），更新至 2026-12-04，链接均指向 anthropic.com。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "databricks",
+  "name": "Databricks Blog",
+  "category": "ai-company",
+  "homepage": "https://www.databricks.com/blog",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.databricks.com/feed",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T07:25:26Z",
+    "note": "2026-12-05 collector --verify 成功：10 条，最新原始发布时间 2026-12-04T21:20:00Z。官方 RSS（博客首页链接声明）。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

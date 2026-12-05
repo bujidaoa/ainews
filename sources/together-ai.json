@@ -1,0 +1,22 @@
+{
+  "id": "together-ai",
+  "name": "Together AI Blog",
+  "category": "ai-company",
+  "homepage": "https://www.together.ai/blog",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.together.ai/blog/rss.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T07:25:26Z",
+    "note": "2026-12-05 collector --verify 成功：94 条有效，最新原始发布时间 2026-11-26T00:00:00Z；另有 6 条因字段缺失被跳过（invalid item 36/46/59/61/75/80）。官方 RSS（首页 application/rss+xml 声明）。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

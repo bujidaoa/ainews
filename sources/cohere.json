@@ -1,0 +1,22 @@
+{
+  "id": "cohere",
+  "name": "Cohere Blog",
+  "category": "ai-company",
+  "homepage": "https://cohere.com/blog",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://raw.githubusercontent.com/tedzards509/ai-blogs-rss/main/feeds/feed_cohere.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T07:25:26Z",
+    "note": "2026-12-05 collector --verify 成功：317 条，最新原始发布时间 2026-12-04T00:00:00Z。注意：官方不提供 RSS（试过 /blog/rss.xml、/blog/rss 返回 HTML 首页，/blog/feed.xml、/rss.xml、/blog/atom.xml 均为 404），本入口为第三方抓取生成的 RSS（GitHub tedzards509/ai-blogs-rss，非官方），更新至 2026-12-04，链接均指向 cohere.com。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

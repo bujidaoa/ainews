@@ -1,0 +1,22 @@
+{
+  "id": "ai21",
+  "name": "AI21 Labs Blog",
+  "category": "ai-company",
+  "homepage": "https://www.ai21.com/blog",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.ai21.com/blog/rss.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 collector --verify 失败：PARSE_ERROR（返回 HTML 而非 XML）。未找到可用入口：/blog/rss.xml（200 但为 HTML）、/rss.xml 404、/blog/feed.xml（200 HTML）、/blog/feed/（301 跳回首页 HTML）、/feed/（200 HTML）。下一步：研究其站内 JSON 接口或第三方生成源。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

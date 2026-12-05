@@ -1,0 +1,22 @@
+{
+  "id": "meta-ai",
+  "name": "Meta AI Blog",
+  "category": "ai-company",
+  "homepage": "https://ai.meta.com/blog/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://api.bestblogs.dev/feed/metaAIBlog",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 collector --verify 技术上返回 success（5 条），但该第三方生成源（bestblogs，非官方）已停更：最新真实条目 2026-07-27，仅 5 条，距今 19 周，故不启用。官方无 RSS：/blog/rss.xml、/blog/feed.xml、/rss.xml 均 400，RSSHub 路由 rsshub.app/meta/ai/blog 返回 403（Cloudflare 拦截）。下一步：研究 ai.meta.com 的站内 GraphQL 接口或仍在更新的第三方生成源。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

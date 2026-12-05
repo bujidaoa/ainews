@@ -1,0 +1,22 @@
+{
+  "id": "google-ai",
+  "name": "Google AI Blog",
+  "category": "ai-company",
+  "homepage": "https://blog.google/technology/ai/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://blog.google/technology/ai/rss/",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T07:25:26Z",
+    "note": "2026-12-05 collector --verify 成功：20 条，最新原始发布时间 2026-12-03T18:00:00Z。官方 RSS（首页声明）。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

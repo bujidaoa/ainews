@@ -1,0 +1,22 @@
+{
+  "id": "google-deepmind",
+  "name": "Google DeepMind Blog",
+  "category": "ai-company",
+  "homepage": "https://deepmind.google/blog/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://deepmind.google/blog/rss.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T07:25:26Z",
+    "note": "2026-12-05 collector --verify 成功：100 条，最新原始发布时间 2026-12-01T17:01:46Z。官方 RSS。注意：首次验证曾报 PARSE_ERROR（服务端偶发返回 gzip 压缩体，采集器不解压），重试后成功，源站偶发不稳定。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

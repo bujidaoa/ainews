@@ -1,0 +1,22 @@
+{
+  "id": "mistral",
+  "name": "Mistral AI News",
+  "category": "ai-company",
+  "homepage": "https://mistral.ai/news",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://mistral.ai/news/rss",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T07:25:26Z",
+    "note": "2026-12-05 collector --verify 成功：100 条，最新原始发布时间 2026-12-03T12:00:09Z。官方 RSS（首页 application/rss+xml 声明）。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

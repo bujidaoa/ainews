@@ -1,0 +1,22 @@
+{
+  "id": "sakana-ai",
+  "name": "Sakana AI Blog",
+  "category": "ai-company",
+  "homepage": "https://sakana.ai/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://sakana.ai/feed.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T07:25:26Z",
+    "note": "2026-12-05 collector --verify 成功：10 条，最新原始发布时间 2026-12-02T15:00:00Z。官方 Atom（Jekyll 生成）。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

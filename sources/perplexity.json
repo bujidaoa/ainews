@@ -1,0 +1,22 @@
+{
+  "id": "perplexity",
+  "name": "Perplexity Blog",
+  "category": "ai-company",
+  "homepage": "https://www.perplexity.ai/hub/blog",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.perplexity.ai/hub/blog/rss.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 collector --verify 失败：HTTP 404。未找到可用入口：试过 /hub/blog/rss.xml、/rss.xml、/hub/rss.xml、/hub/blog/feed 均为 404，首页无 RSS 声明；站为 Framer 搭建，公开资料亦称无 RSS。下一步：研究其站内 JSON 接口或第三方生成源。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

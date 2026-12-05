@@ -1,0 +1,22 @@
+{
+  "id": "xai",
+  "name": "xAI News",
+  "category": "ai-company",
+  "homepage": "https://x.ai/news",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_xainews.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 collector --verify 技术上返回 success（85 条），但该第三方生成源（GitHub Olshansk/rss-feeds，非官方）已停更：lastBuildDate 2026-10-10，最新条目 2026-09-28，距今约 10 周，故不启用。官方无 RSS：x.ai 首页 403、/news/rss.xml 404、/rss.xml 403、/feed/ 403。下一步：待官方出 RSS 或找仍在更新的第三方生成源。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

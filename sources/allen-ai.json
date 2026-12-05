@@ -1,0 +1,22 @@
+{
+  "id": "allen-ai",
+  "name": "Allen Institute for AI Blog",
+  "category": "ai-company",
+  "homepage": "https://allenai.org/blog",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://allenai.org/rss.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T07:25:26Z",
+    "note": "2026-12-05 collector --verify 成功：25 条，最新原始发布时间 2026-12-03T08:00:00Z。官方 RSS（首页 application/rss+xml 声明）。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

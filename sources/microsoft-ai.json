@@ -1,0 +1,22 @@
+{
+  "id": "microsoft-ai",
+  "name": "Microsoft AI",
+  "category": "ai-company",
+  "homepage": "https://microsoft.ai/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://microsoft.ai/feed",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 collector --verify 返回 success 但 0 条目：该 RSS 结构正常（WordPress 生成，lastBuildDate 2026-12-03），但 channel 内无任何 <item>，站点未将文章写入此 feed，故不启用。/rss.xml 404，blogs.microsoft.com/ai/feed/ 返回 410。下一步：研究 WordPress REST API（wp-json）作为 json-api 入口。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

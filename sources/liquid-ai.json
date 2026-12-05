@@ -1,0 +1,22 @@
+{
+  "id": "liquid-ai",
+  "name": "Liquid AI Blog",
+  "category": "ai-company",
+  "homepage": "https://www.liquid.ai/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.liquid.ai/blog/rss.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 collector --verify 失败：HTTP 404。未找到可用入口：试过 www.liquid.ai/rss.xml、/blog/rss.xml、liquid.ai/blog/rss.xml、liquid.ai/blog/rss、/news/rss.xml 均为 404，博客页无 RSS 声明；旧资料提到的 liquid.ai/blog/rss.xml 已失效。下一步：研究其站内 JSON 接口或第三方生成源。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

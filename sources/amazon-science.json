@@ -1,0 +1,22 @@
+{
+  "id": "amazon-science",
+  "name": "Amazon Science",
+  "category": "ai-company",
+  "homepage": "https://www.amazon.science/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.amazon.science/index.rss",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T07:25:26Z",
+    "note": "2026-12-05 collector --verify 成功：25 条，最新原始发布时间 2026-12-04T21:43:06Z。官方 RSS（首页 application/rss+xml 声明）。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

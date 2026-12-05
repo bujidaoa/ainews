@@ -1,0 +1,22 @@
+{
+  "id": "reka",
+  "name": "Reka AI News",
+  "category": "ai-company",
+  "homepage": "https://www.reka.ai/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.reka.ai/rss.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 collector --verify 失败：HTTP 404。未找到可用入口：试过 /rss.xml、/blog/rss.xml、/news/rss.xml、/feed.xml 均为 404；站为 Framer 搭建，无 RSS 声明。下一步：研究第三方生成源，或以其 Hugging Face 组织动态为补充。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}
