@@ -3,17 +3,27 @@
   "name": "机器之心",
   "category": "tech-media",
   "homepage": "https://www.jiqizhixin.com/",
-  "enabled": false,
+  "enabled": true,
   "intervalSeconds": 1800,
   "acquisition": {
-    "adapter": "rss",
-    "endpoint": "https://www.jiqizhixin.com/rss",
-    "options": {}
+    "adapter": "json-api",
+    "endpoint": "https://www.jiqizhixin.com/api/article_library/articles.json?sort=time&page=1&per=12",
+    "options": {
+      "itemsPath": "articles",
+      "mapping": {
+        "title": "title",
+        "externalId": "id",
+        "publishedAt": "publishedAt"
+      },
+      "urlTemplate": "https://www.jiqizhixin.com/articles/{slug}",
+      "dateFormat": "%Y/%m/%d %H:%M",
+      "dateTimezone": "+08:00"
+    }
   },
   "verification": {
-    "status": "unverified",
-    "checkedAt": null,
-    "note": "2026-12-05 调研：/rss 返回 200 但为 HTML 并跳到 /data-service；/feed 404；/api/v1/articles 仅 5 条占位数据（title-xxx 非真实文章）。下一步分析首页 JS 调用的真实文章列表接口。保持关闭。2026-12-05 collector --verify 失败（PARSE_ERROR）：与调研结论一致，保持关闭。"
+    "status": "verified",
+    "checkedAt": "2026-12-05T12:11:00Z",
+    "note": "2026-12-05 调研：/rss 返回 200 但为 HTML 并跳到 /data-service；/feed 404；/api/v1/articles 仅 5 条占位数据（title-xxx 非真实文章）。下一步分析首页 JS 调用的真实文章列表接口。保持关闭。2026-12-05 collector --verify 失败（PARSE_ERROR）：与调研结论一致，保持关闭。 Batch 3 (2026-12-05): Real list API works (20/page; page=2 identical to page=1, pagination broken, first page only). publishedAt is Beijing time without tz, via dateFormat+dateTimezone. Verify then enable. Batch 3 verify 2026-12-05: success, 20 items, latest 2026-12-04T15:47:00Z."
   },
   "publication": {
     "status": "unknown",

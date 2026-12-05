@@ -1,0 +1,24 @@
+{
+  "id": "openclaw-releases",
+  "name": "OpenClaw Releases",
+  "category": "open-source",
+  "homepage": "https://github.com/openclaw/openclaw/releases",
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://github.com/openclaw/openclaw/releases.atom",
+    "options": {
+      "excludeTitlePattern": "^release-publish/"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T12:11:10Z",
+    "note": "Batch 3 (2026-12-05): new; Atom 10 items, automated release-publish titles filtered via excludeTitlePattern. Verify then enable. Batch 3 verify 2026-12-05: success, 4 items, latest 2026-12-05T11:13:44Z."
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  },
+  "enabled": true
+}

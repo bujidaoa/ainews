@@ -3,17 +3,19 @@
   "name": "Artificial Analysis",
   "category": "model-eval",
   "homepage": "https://artificialanalysis.ai/",
-  "enabled": false,
-  "intervalSeconds": 1800,
+  "enabled": true,
+  "intervalSeconds": 3600,
   "acquisition": {
-    "adapter": "rss",
+    "adapter": "html-list",
     "endpoint": "https://artificialanalysis.ai/articles",
-    "options": {}
+    "options": {
+      "profile": "artificial-analysis"
+    }
   },
   "verification": {
-    "status": "unverified",
-    "checkedAt": null,
-    "note": "2026-12-05 调研：无 RSS（/rss.xml、/feed.xml、/blog/rss.xml 均 404）；现行 API /api/v2/language/models/free 需注册 key（无 key 401），旧端点 /api/v2/data/llms/models 已 410 退役；文章列表页 /articles 有 150 篇（sitemap 含 lastmod 但无标题），需 HTML 列表适配器。保持关闭。2026-12-05 collector --verify 失败（PARSE_ERROR）：与调研结论一致，保持关闭。"
+    "status": "verified",
+    "checkedAt": "2026-12-05T12:10:57Z",
+    "note": "2026-12-05 调研：无 RSS（/rss.xml、/feed.xml、/blog/rss.xml 均 404）；现行 API /api/v2/language/models/free 需注册 key（无 key 401），旧端点 /api/v2/data/llms/models 已 410 退役；文章列表页 /articles 有 150 篇（sitemap 含 lastmod 但无标题），需 HTML 列表适配器。保持关闭。2026-12-05 collector --verify 失败（PARSE_ERROR）：与调研结论一致，保持关闭。 Batch 3 (2026-12-05): html-list adapter (first 12 articles only, English dates). Model API still needs user-provided API key, not connected. Verify then enable. Batch 3 verify 2026-12-05: success, 12 items, latest 2026-12-02T00:00:00Z."
   },
   "publication": {
     "status": "unknown",

@@ -1,0 +1,25 @@
+{
+  "id": "npm-langchain",
+  "name": "npm: langchain",
+  "category": "open-source",
+  "homepage": "https://www.npmjs.com/package/langchain",
+  "intervalSeconds": 86400,
+  "acquisition": {
+    "adapter": "npm-package",
+    "endpoint": "https://registry.npmjs.org/langchain",
+    "options": {
+      "package": "langchain",
+      "accept": "application/vnd.npm.install-v1+json"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T12:11:12Z",
+    "note": "Batch 3 (2026-12-05): npm-package adapter tracks dist-tags.latest only (prerelease latest skipped); npm global update stream unusable (_changes has name only), switched to key single packages. Verify then enable. Full doc is 13.2 MB, over the collector 8 MB cap; uses the abbreviated (corgi) registry doc via Accept header (2.4 MB), which has dist-tags but no time, so publishedAt is empty. Batch 3 verify 2026-12-05: success, 1 items."
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  },
+  "enabled": true
+}

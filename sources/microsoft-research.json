@@ -1,0 +1,22 @@
+{
+  "id": "microsoft-research",
+  "name": "Microsoft Research",
+  "category": "ai-company",
+  "homepage": "https://www.microsoft.com/en-us/research",
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.microsoft.com/en-us/research/feed/",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T12:11:08Z",
+    "note": "Batch 3 (2026-12-05): new entry, /research/rss 301 to /research/feed/, 10 items (6 blog + 4 podcast); existing microsoft-ai feed still empty. Verify then enable. Batch 3 verify 2026-12-05: success, 10 items, latest 2026-11-30T17:00:54Z."
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  },
+  "enabled": true
+}

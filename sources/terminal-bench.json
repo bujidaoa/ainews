@@ -3,17 +3,19 @@
   "name": "Terminal-Bench",
   "category": "model-eval",
   "homepage": "https://www.tbench.ai/",
-  "enabled": false,
-  "intervalSeconds": 1800,
+  "enabled": true,
+  "intervalSeconds": 3600,
   "acquisition": {
-    "adapter": "rss",
+    "adapter": "html-list",
     "endpoint": "https://www.tbench.ai/news",
-    "options": {}
+    "options": {
+      "profile": "terminal-bench"
+    }
   },
   "verification": {
-    "status": "unverified",
-    "checkedAt": null,
-    "note": "2026-12-05 调研：无 RSS/API；博客列表页 /news 有 21 篇文章（标题+日期+链接齐全，最新 2026-11-09），需 HTML 列表适配器；榜单页数据在 RSC payload 内，只能快照监测。保持关闭。2026-12-05 collector --verify 失败（PARSE_ERROR）：与调研结论一致，保持关闭。"
+    "status": "verified",
+    "checkedAt": "2026-12-05T12:10:57Z",
+    "note": "2026-12-05 调研：无 RSS/API；博客列表页 /news 有 21 篇文章（标题+日期+链接齐全，最新 2026-11-09），需 HTML 列表适配器；榜单页数据在 RSC payload 内，只能快照监测。保持关闭。2026-12-05 collector --verify 失败（PARSE_ERROR）：与调研结论一致，保持关闭。 Batch 3 (2026-12-05): html-list adapter (<a href=/news/<slug>> + <h2> + <time dateTime>). Verify then enable. Batch 3 verify 2026-12-05: success, 20 items, latest 2026-11-09T00:00:00Z."
   },
   "publication": {
     "status": "unknown",

@@ -3,17 +3,19 @@
   "name": "GitHub Trending",
   "category": "open-source",
   "homepage": "https://github.com/trending",
-  "enabled": false,
-  "intervalSeconds": 1800,
+  "enabled": true,
+  "intervalSeconds": 86400,
   "acquisition": {
-    "adapter": "rss",
+    "adapter": "html-list",
     "endpoint": "https://github.com/trending?since=daily",
-    "options": {}
+    "options": {
+      "profile": "github-trending"
+    }
   },
   "verification": {
-    "status": "unverified",
-    "checkedAt": null,
-    "note": "2026-12-05 调研：无官方 RSS/JSON；HTML 200 可取（约 11 个 Box-row，含 stars today），需新增 HTML 抓取适配器；RSSHub 路由未验证，仅备选。保持关闭。2026-12-05 collector --verify 失败（PARSE_ERROR）：与调研结论一致，保持关闭。"
+    "status": "verified",
+    "checkedAt": "2026-12-05T12:10:54Z",
+    "note": "2026-12-05 调研：无官方 RSS/JSON；HTML 200 可取（约 11 个 Box-row，含 stars today），需新增 HTML 抓取适配器；RSSHub 路由未验证，仅备选。保持关闭。2026-12-05 collector --verify 失败（PARSE_ERROR）：与调研结论一致，保持关闭。 Batch 3 (2026-12-05): html-list adapter (Box-row parse, title has stars today, externalId=repo@UTC date, no publish time). Verify then enable. Batch 3 verify 2026-12-05: success, 14 items."
   },
   "publication": {
     "status": "unknown",

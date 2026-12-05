@@ -4,16 +4,25 @@
   "category": "model-eval",
   "homepage": "https://www.swebench.com/",
   "enabled": false,
-  "intervalSeconds": 1800,
+  "intervalSeconds": 86400,
   "acquisition": {
-    "adapter": "rss",
+    "adapter": "html-embedded-json",
     "endpoint": "https://www.swebench.com/",
-    "options": {}
+    "options": {
+      "scriptId": "leaderboard-data",
+      "flattenField": "results",
+      "titleTemplate": "{model_display} - {resolved}% ({name})",
+      "urlTemplate": "https://www.swebench.com/",
+      "mapping": {
+        "externalId": "folder",
+        "publishedAt": "date"
+      }
+    }
   },
   "verification": {
-    "status": "unverified",
-    "checkedAt": null,
-    "note": "2026-12-05 调研：无 RSS/API；榜单 JSON 嵌在首页 <script id=\"leaderboard-data\"> 内，行自带 date（Verified 最新 2026-02-26），需新增“HTML 内嵌 JSON”适配器。保持关闭。2026-12-05 collector --verify 失败（PARSE_ERROR）：与调研结论一致，保持关闭。"
+    "status": "verified",
+    "checkedAt": "2026-12-05T12:11:16Z",
+    "note": "2026-12-05 调研：无 RSS/API；榜单 JSON 嵌在首页 <script id=\"leaderboard-data\"> 内，行自带 date（Verified 最新 2026-02-26），需新增“HTML 内嵌 JSON”适配器。保持关闭。2026-12-05 collector --verify 失败（PARSE_ERROR）：与调研结论一致，保持关闭。 Batch 3 (2026-12-05): html-embedded-json adapter verified working, but leaderboard latest row is 2026-02-26 (~9 months stale), no per-row links; keep disabled. Batch 3 verify 2026-12-05: success, 323 items, latest 2026-02-26T00:00:00Z."
   },
   "publication": {
     "status": "unknown",

@@ -13,6 +13,17 @@ def timestamp(value):
         except (ValueError,OverflowError,OSError): return None
         return d.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
     if not isinstance(value,str) or not value.strip(): return None
+    # JSON APIs often send unix time as a digit string ("1796468098").
+    # 10 digits = seconds, 13 digits = milliseconds; anything shorter
+    # could be a plain date (e.g. 20261205) and must not be misread.
+    s=value.strip()
+    if re.fullmatch(r"\d{10}(\.\d+)?",s) or re.fullmatch(r"\d{13}",s):
+        try:
+            n=float(s)
+            if len(s.split(".")[0])==13: n/=1000
+            d=datetime.fromtimestamp(n,tz=timezone.utc)
+        except (ValueError,OverflowError,OSError): return None
+        return d.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
     try:
         try: d=datetime.fromisoformat(value.replace("Z","+00:00"))
         except ValueError: d=parsedate_to_datetime(value)

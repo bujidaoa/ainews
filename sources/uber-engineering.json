@@ -3,17 +3,20 @@
   "name": "Uber Engineering",
   "category": "big-tech-blog",
   "homepage": "https://eng.uber.com/",
-  "enabled": false,
-  "intervalSeconds": 1800,
+  "enabled": true,
+  "intervalSeconds": 3600,
   "acquisition": {
-    "adapter": "rss",
-    "endpoint": "https://eng.uber.com/feed",
-    "options": {}
+    "adapter": "html-list",
+    "endpoint": "https://eng.uber.com/",
+    "options": {
+      "profile": "uber-engineering",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    }
   },
   "verification": {
-    "status": "unverified",
-    "checkedAt": null,
-    "note": "2026-12-05 调研：无可用 RSS。eng.uber.com/feed 与 medium.com/feed/uber-engineering 均 404；uber.com/blog/engineering 相关路径均 406（换 UA 也一样）。eng.uber.com 首页本身可访问，下一步研究解析首页 HTML 或 RSSHub 路由。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。"
+    "status": "verified",
+    "checkedAt": "2026-12-05T12:10:56Z",
+    "note": "2026-12-05 调研：无可用 RSS。eng.uber.com/feed 与 medium.com/feed/uber-engineering 均 404；uber.com/blog/engineering 相关路径均 406（换 UA 也一样）。eng.uber.com 首页本身可访问，下一步研究解析首页 HTML 或 RSSHub 路由。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。 Batch 3 (2026-12-05): RSS all dead; html-list parses homepage 30 blog-cards (data-date day precision). Homepage is a curated snapshot, not a full archive. Verify then enable. Batch 3 verify 2026-12-05: success, 30 items, latest 2026-11-11T00:00:00Z."
   },
   "publication": {
     "status": "unknown",

@@ -3,17 +3,19 @@
   "name": "品玩",
   "category": "tech-media",
   "homepage": "https://www.pingwest.com/",
-  "enabled": false,
+  "enabled": true,
   "intervalSeconds": 1800,
   "acquisition": {
-    "adapter": "rss",
-    "endpoint": "https://www.pingwest.com/rss",
-    "options": {}
+    "adapter": "html-list",
+    "endpoint": "https://www.pingwest.com/api/state/list?page=1",
+    "options": {
+      "profile": "pingwest"
+    }
   },
   "verification": {
-    "status": "unverified",
-    "checkedAt": null,
-    "note": "2026-12-05 调研：/rss、/rss.xml 404；/feed 返回 200 但内容是站内 404 页；猜测的 /api/article/list 返回非法请求（需签名/特定请求头）。下一步分析首页 JS 的真实接口参数或 RSSHub 路由。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。"
+    "status": "verified",
+    "checkedAt": "2026-12-05T12:11:06Z",
+    "note": "2026-12-05 调研：/rss、/rss.xml 404；/feed 返回 200 但内容是站内 404 页；猜测的 /api/article/list 返回非法请求（需签名/特定请求头）。下一步分析首页 JS 的真实接口参数或 RSSHub 路由。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。 Batch 3 (2026-12-05): html-list parses data.list HTML fragments (section[data-t] unix seconds). Verify then enable. Batch 3 verify 2026-12-05: success, 31 items, latest 2026-12-05T04:04:44Z."
   },
   "publication": {
     "status": "unknown",

@@ -41,7 +41,10 @@ AA = b"""<html><body>
 </body></html>"""
 
 SEMAFOR = b"""<html><body><script>
-[{&quot;headline&quot;:[0,&quot;OpenAI revenue concerns drive market selloff&quot;],&quot;id&quot;:[0,&quot;1&quot;],&quot;slug&quot;:[0,&quot;/article/12/04/2026/openai-revenue-concerns-drive-market-selloff&quot;]},
+[{&quot;headline&quot;:[0,&quot;Semafor Technology&quot;],&quot;url&quot;:[0,&quot;https://www.semafor.com/vertical/tech&quot;]},
+{&quot;headline&quot;:[0,&quot;Semafor Tech: Cheat code&quot;],&quot;slug&quot;:[0,&quot;/newsletters/tech&quot;]},
+{&quot;headline&quot;:[0,&quot;OpenAI revenue concerns drive market selloff&quot;],&quot;id&quot;:[0,&quot;1&quot;],&quot;slug&quot;:[0,&quot;/article/12/04/2026/openai-revenue-concerns-drive-market-selloff&quot;]},
+{&quot;headline&quot;:[0,&quot;Amazon debuts free open-weight model&quot;],&quot;id&quot;:[0,&quot;2&quot;],&quot;slug&quot;:[0,&quot;/article/12/02/2026/amazon-debuts-free-open-weight-model&quot;]},
 {&quot;headline&quot;:[0,&quot;Amazon debuts free open-weight model&quot;],&quot;id&quot;:[0,&quot;2&quot;],&quot;slug&quot;:[0,&quot;/article/12/02/2026/amazon-debuts-free-open-weight-model&quot;]}]
 </script></body></html>"""
 
@@ -237,6 +240,23 @@ class TestBatch3(unittest.TestCase):
         self.assertEqual(r["status"], "success")
         self.assertEqual(r["items"][0]["publishedAt"], "2026-12-04T15:47:00Z")
         self.assertEqual(r["items"][0]["url"], "https://www.jiqizhixin.com/articles/2026-12-04-12")
+
+    def test_npm_no_time_field(self):
+        # Abbreviated (corgi) registry docs carry dist-tags but no time.
+        doc = json.dumps({"dist-tags": {"latest": "1.6.10"}, "modified": "2026-12-03T18:52:31Z"}).encode()
+        s = source("npm-package", "https://registry.npmjs.org/langchain", {"package": "langchain"})
+        r = self.collect(s, doc)
+        self.assertEqual(r["status"], "success")
+        self.assertEqual(len(r["items"]), 1)
+        self.assertEqual(r["items"][0]["title"], "langchain 1.6.10")
+        self.assertIsNone(r["items"][0]["publishedAt"])
+
+    def test_timestamp_digit_string(self):
+        # JSON APIs often send unix seconds as a string (huxiu dateline).
+        from collector.model import timestamp
+        self.assertEqual(timestamp("1796468098"), "2026-12-05T10:54:58Z")
+        self.assertEqual(timestamp("1796468098000"), "2026-12-05T10:54:58Z")
+        self.assertIsNone(timestamp("20261205"))  # plain date, not epoch
 
     def test_adapters_registered(self):
         c = Collector()

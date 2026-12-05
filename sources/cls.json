@@ -3,17 +3,19 @@
   "name": "财联社",
   "category": "tech-media",
   "homepage": "https://www.cls.cn/",
-  "enabled": false,
-  "intervalSeconds": 1800,
+  "enabled": true,
+  "intervalSeconds": 900,
   "acquisition": {
-    "adapter": "rss",
-    "endpoint": "https://www.cls.cn/rss",
-    "options": {}
+    "adapter": "cls-telegraph",
+    "endpoint": "https://www.cls.cn/api/cache",
+    "options": {
+      "name": "telegraph"
+    }
   },
   "verification": {
-    "status": "unverified",
-    "checkedAt": null,
-    "note": "2026-12-05 调研：/rss 404；猜测的电报接口与 /api/article/list 均 404。下一步分析首页 Next.js 数据/真实接口（与科创板日报同属 cls.cn 体系，可一起研究）。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。"
+    "status": "verified",
+    "checkedAt": "2026-12-05T12:11:07Z",
+    "note": "2026-12-05 调研：/rss 404；猜测的电报接口与 /api/article/list 均 404。下一步分析首页 Next.js 数据/真实接口（与科创板日报同属 cls.cn 体系，可一起研究）。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。 Batch 3 (2026-12-05): cls-telegraph adapter (sign algorithm verified from RSSHub source: sorted params -> SHA1 -> MD5; brief as title, URL built as /detail/{id}). Verify then enable. Batch 3 verify 2026-12-05: success, 20 items, latest 2026-12-05T11:53:54Z."
   },
   "publication": {
     "status": "unknown",

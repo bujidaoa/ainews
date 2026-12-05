@@ -1,0 +1,24 @@
+{
+  "id": "npm-anthropic-ai-sdk",
+  "name": "npm: @anthropic-ai/sdk",
+  "category": "open-source",
+  "homepage": "https://www.npmjs.com/package/@anthropic-ai/sdk",
+  "intervalSeconds": 86400,
+  "acquisition": {
+    "adapter": "npm-package",
+    "endpoint": "https://registry.npmjs.org/%40anthropic-ai%2Fsdk",
+    "options": {
+      "package": "@anthropic-ai/sdk"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T12:11:11Z",
+    "note": "Batch 3 (2026-12-05): npm-package adapter tracks dist-tags.latest only (prerelease latest skipped); npm global update stream unusable (_changes has name only), switched to key single packages. Verify then enable. Batch 3 verify 2026-12-05: success, 1 items, latest 2026-12-03T18:40:02Z."
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  },
+  "enabled": true
+}

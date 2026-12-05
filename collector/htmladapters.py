@@ -66,20 +66,27 @@ def _profile_aa(text, base):
     return rows
 
 def _profile_semafor(text, base):
+    # The page embeds serialized article objects with a "headline" field
+    # and, up to ~1KB later in the same object, a "slug" field. The page
+    # also carries non-article headlines (the vertical header, a
+    # newsletter card), so pairing is by nearest preceding headline,
+    # not by position: count equality does not hold on the live page.
     un = text.replace("&quot;", '"')
     slugs = re.findall(r'"slug":\[0,"(/article/\d{2}/\d{2}/\d{4}/[^"]+)"\]', un)
-    heads = re.findall(r'"headline":\[0,"([^"]+)"\]', un)
-    seen = []
-    for s in slugs:
-        if s not in seen:
-            seen.append(s)
-    if not seen or len(heads) != len(seen):
-        return []
+    heads = list(re.finditer(r'"headline":\[0,"((?:[^"\\]|\\.)*)"\]', un))
     rows = []
-    for slug, title in zip(seen, heads):
+    seen = set()
+    for slug in slugs:
+        if slug in seen:
+            continue
+        seen.add(slug)
+        pos = un.find('"slug":[0,"' + slug + '"')
+        prev = [h for h in heads if h.end() <= pos and pos - h.end() <= 5000]
+        if not prev:
+            continue
         m = re.match(r"/article/(\d{2})/(\d{2})/(\d{4})/", slug)
         date = f"{m.group(3)}-{m.group(1)}-{m.group(2)}T00:00:00Z" if m else None
-        rows.append((_clean(title), "https://www.semafor.com" + slug, slug, date))
+        rows.append((_clean(prev[-1].group(1)), "https://www.semafor.com" + slug, slug, date))
     return rows
 
 def _profile_pingwest(raw, base):
@@ -202,7 +209,9 @@ class NpmPackage:
     The registry document's time dict maps every version to its publish
     time; the item is the dist-tags.latest version only, so a new item
     appears exactly when the latest version changes. Prerelease latest
-    versions are skipped silently (nothing new to report).
+    versions are skipped silently (nothing new to report). Abbreviated
+    (corgi) docs have no time dict; the item is still emitted, with an
+    empty publishedAt, so the version itself is the signal.
     """
     id = "npm-package"
 
@@ -222,8 +231,6 @@ class NpmPackage:
         if not isinstance(latest, str) or "-" in latest:
             return [], []
         published = times.get(latest)
-        if not published:
-            return [], []
         return make_items(source, [(f"{pkg} {latest}",
                                     f"https://www.npmjs.com/package/{pkg}",
                                     f"{pkg}@{latest}", published)])

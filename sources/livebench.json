@@ -3,17 +3,17 @@
   "name": "LiveBench",
   "category": "model-eval",
   "homepage": "https://livebench.ai/",
-  "enabled": false,
-  "intervalSeconds": 1800,
+  "enabled": true,
+  "intervalSeconds": 86400,
   "acquisition": {
-    "adapter": "rss",
+    "adapter": "livebench",
     "endpoint": "https://livebench.ai/",
     "options": {}
   },
   "verification": {
-    "status": "unverified",
-    "checkedAt": null,
-    "note": "2026-12-05 调研：无 RSS/API；首页是 SPA 壳，榜单数据在 JS bundle 引用的 ./data/<release>/table.csv，真实 release 路径尚未定位（试的 6 个候选目录全部 404）。下一步从 JS 提取 releases 数组或等 GitHub API 限流恢复后列仓库目录。保持关闭。2026-12-05 collector --verify 失败（PARSE_ERROR）：与调研结论一致，保持关闭。"
+    "status": "verified",
+    "checkedAt": "2026-12-05T12:11:15Z",
+    "note": "2026-12-05 调研：无 RSS/API；首页是 SPA 壳，榜单数据在 JS bundle 引用的 ./data/<release>/table.csv，真实 release 路径尚未定位（试的 6 个候选目录全部 404）。下一步从 JS 提取 releases 数组或等 GitHub API 限流恢复后列仓库目录。保持关闭。2026-12-05 collector --verify 失败（PARSE_ERROR）：与调研结论一致，保持关闭。 Batch 3 (2026-12-05): livebench adapter (homepage -> JS bundle -> v1/v2 release lists, one snapshot item per release linking to that release table.csv). Verify then enable. Batch 3 verify 2026-12-05: success, 14 items, latest 2026-11-06T00:00:00Z."
   },
   "publication": {
     "status": "unknown",
