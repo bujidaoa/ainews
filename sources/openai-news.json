@@ -12,11 +12,12 @@
   },
   "verification": {
     "status": "verified",
-    "checkedAt": "2026-12-05T06:33:31Z",
-    "note": "GitHub Actions Source Probe #47489529657 实际获取并解析 1446 条，最近原始发布时间 2026-12-04T16:00:00Z。响应及更新时效满足初步接入验证。尚未在 Altare 复测。"
+    "checkedAt": "2026-12-05T06:54:59Z",
+    "note": "GitHub Actions Source Probe #47489529657 实际获取并解析 1446 条，最近原始发布时间 2026-12-04T16:00:00Z。响应及更新时效满足初步接入验证。2026-12-05 本地复测成功（1446 条，最新 2026-12-04T16:00:00Z）。尚未在 Altare 复测。"
   },
   "publication": {
     "status": "unknown",
-    "evidence": null
+    "evidence": null,
+    "note": "2026-12-05 核查 OpenAI Terms of Use（https://openai.com/policies/terms-of-use/，2026-01-01 生效）：未找到允许公开聚合标题+链接的授权；条款禁止“Automatically or programmatically extract data”，且无 RSS 转载例外。按保守策略保持 unknown、不启用。"
   }
 }

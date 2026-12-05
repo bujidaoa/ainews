@@ -20,6 +20,12 @@ OpenAI、Hugging Face、Cloudflare、GitHub 的采集验证状态更新为 verif
 
 X 热点配置依据 [Tech Twitter 公开接口文档](https://www.techtwitter.com/llms-full.txt)，使用 tweets 列表、headline、x_url、x_post_id 和 posted_at 映射。上游明确限制批量导出，公开聚合许可未确认；默认不进行批量探测或常规采集。
 
+## 公开聚合许可核查（2026-12-05，本地）
+
+说明：上文链接的 Actions 运行记录在 `itkdm/ainews`（同一批提交的原始仓库）；本仓库为 `bujidaoa/ainews`。以下核查在本地执行，每条结论以来源官网条款或公开文档为准，只聚合标题+链接、不转载全文；查不到明确许可的保持 `unknown`、不启用。
+
+- **openai-news**：`--verify` 成功，1446 条，最新 2026-12-04T16:00:00Z；临时 `--once` 入库验证通过（1446 条采集，30 天保留期后留存 84 条，快照每来源上限 50 条）。许可：`unknown`。OpenAI Terms of Use（https://openai.com/policies/terms-of-use/，2026-01-01 生效）未给出公开聚合授权，且禁止“Automatically or programmatically extract data”，无 RSS 转载例外。保持 `enabled=false`。
+
 ## 下一次验收
 
 1. 在 Altare 运行 python3 -m scripts.probe，复测出站访问及数据时效。
