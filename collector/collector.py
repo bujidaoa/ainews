@@ -1,11 +1,13 @@
 from .sources import eligible, collectable
 from .model import now
 from .adapters import RSS, JSONAPI, CollectionError, request
+from .xwatch import XWatch
 
 class Collector:
-    def __init__(self,fetch=request):
-        self.adapters={a.id:a for a in (RSS(),JSONAPI())}
+    def __init__(self,fetch=request,state_dir=None):
+        self.adapters={a.id:a for a in (RSS(),JSONAPI(),XWatch())}
         self.fetch=fetch
+        self.state_dir=state_dir
     def supports(self,adapter_id): return adapter_id in self.adapters
     def register(self,adapter):
         if adapter.id in self.adapters: raise ValueError("duplicate adapter")
@@ -19,6 +21,9 @@ class Collector:
             a=self.adapters.get(source["acquisition"]["adapter"])
             if a is None: raise CollectionError("ADAPTER_NOT_FOUND","adapter not registered")
             a.validate_options(source)
+            if mode!="verify" and getattr(a,"needs_state",False):
+                source=dict(source)
+                source["_state_dir"]=self.state_dir
             items,warnings=a.fetch(source,self.fetch)
             from .model import news
             for i in items:

@@ -22,7 +22,7 @@ def main():
     logging.basicConfig(level=logging.INFO,format="%(asctime)s %(levelname)s %(message)s")
     sources=Sources(a.sources)
     for e in sources.errors: logging.error("%s",e)
-    collector=Collector()
+    collector=Collector(state_dir=a.state)
     if a.list:
         for s in sources.list(): print(s["id"],s["enabled"],s["verification"]["status"],s["publication"]["status"])
         return int(bool(sources.errors))

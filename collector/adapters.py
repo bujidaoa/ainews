@@ -26,6 +26,9 @@ def request(source):
 def _request_once(source):
     a=source["acquisition"]; opts=a.get("options",{})
     headers={"User-Agent":"AINews/0.1 (public technology feed aggregator)","Accept":"application/rss+xml, application/atom+xml, application/json, text/xml, */*","Accept-Encoding":"gzip"}
+    ua=opts.get("userAgent")
+    if isinstance(ua,str) and ua.strip() and "\n" not in ua and "\r" not in ua:
+        headers["User-Agent"]=ua.strip()
     ref=opts.get("credentialRef")
     if ref is not None:
         if not isinstance(ref,str) or not re.fullmatch(r"[A-Z][A-Z0-9_]*",ref) or not os.environ.get(ref): raise CollectionError("INVALID_CONFIG","credential unavailable")
