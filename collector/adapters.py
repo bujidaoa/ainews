@@ -98,7 +98,10 @@ def make_items(source, rows):
 class RSS:
     id="rss"
     def validate_options(self,source):
-        pass
+        pat=source["acquisition"].get("options",{}).get("excludeTitlePattern")
+        if pat is not None:
+            try: re.compile(pat)
+            except re.error: raise CollectionError("INVALID_CONFIG","invalid excludeTitlePattern") from None
     def fetch(self,source,fetch):
         raw=fetch(source)
         if re.search(br"<!\s*(DOCTYPE|ENTITY)",raw,re.I): raise CollectionError("PARSE_ERROR","XML declarations disallowed")
@@ -114,10 +117,14 @@ class RSS:
         elif tag(root)=="RDF": entries=children(root,"item")
         else: raise CollectionError("PARSE_ERROR","not a feed")
         rows=[]
+        pat=source["acquisition"].get("options",{}).get("excludeTitlePattern")
+        rx=re.compile(pat) if pat else None
         for e in entries:
             links=children(e,"link")
             link=next((x.get("href") or (x.text or "").strip() for x in links if x.get("rel","alternate")=="alternate" and (x.get("href") or (x.text or "").strip())),None)
-            rows.append((value(e,"title"),link,value(e,"guid","id"),value(e,"pubDate","published","updated","date")))
+            title=value(e,"title")
+            if rx and title and rx.search(title): continue
+            rows.append((title,link,value(e,"guid","id"),value(e,"pubDate","published","updated","date")))
         return make_items(source,rows)
 
 def field(obj,path):
@@ -145,6 +152,30 @@ class JSONAPI:
         t=o.get("urlTemplate")
         if t is not None and (not isinstance(t,str) or not t.startswith("https://") or "{" not in t): raise CollectionError("INVALID_CONFIG","invalid urlTemplate")
         if not isinstance(m,dict) or not isinstance(m.get("title"),str) or not m["title"] or (t is None and (not isinstance(m.get("url"),str) or not m["url"])) or not isinstance(o.get("itemsPath",""),str) or any(k in m and not isinstance(m[k],str) for k in ("url","externalId","publishedAt")): raise CollectionError("INVALID_CONFIG","invalid JSON mapping")
+        fmt=o.get("dateFormat")
+        if fmt is not None and not isinstance(fmt,str): raise CollectionError("INVALID_CONFIG","invalid dateFormat")
+        tz=o.get("dateTimezone")
+        if tz is not None and (not isinstance(tz,str) or not re.fullmatch(r"[+-]\d{2}:\d{2}",tz)): raise CollectionError("INVALID_CONFIG","invalid dateTimezone")
+    @staticmethod
+    def format_date(value,options):
+        # String publishedAt values in a non-ISO layout, e.g. "2026/12/04 23:47":
+        # parse with strptime, attach the configured fixed offset, emit UTC ISO.
+        # Without a format, or when parsing fails, the value passes through
+        # unchanged and model.timestamp decides.
+        fmt=options.get("dateFormat")
+        if not fmt or not isinstance(value,str): return value
+        from datetime import datetime,timezone,timedelta
+        try: d=datetime.strptime(value.strip(),fmt)
+        except (ValueError,TypeError): return None
+        tz=options.get("dateTimezone")
+        if tz:
+            try:
+                sign=1 if tz[0]=="+" else -1
+                hh,mm=tz[1:].split(":")
+                d=d.replace(tzinfo=timezone(sign*timedelta(hours=int(hh),minutes=int(mm))))
+            except (ValueError,IndexError): return None
+        if d.tzinfo is None: return None
+        return d.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
     def fetch(self,source,fetch):
         o=source["acquisition"].get("options",{}); m=o["mapping"]
         template=o.get("urlTemplate")
@@ -155,5 +186,5 @@ class JSONAPI:
         rows=[]
         for e in entries:
             url=render_url(template,e) if template else (field(e,m["url"]) if "url" in m else None)
-            rows.append((field(e,m["title"]) if "title" in m else None,url,field(e,m["externalId"]) if "externalId" in m else None,field(e,m["publishedAt"]) if "publishedAt" in m else None))
+            rows.append((field(e,m["title"]) if "title" in m else None,url,field(e,m["externalId"]) if "externalId" in m else None,self.format_date(field(e,m["publishedAt"]),o) if "publishedAt" in m else None))
         return make_items(source,rows)

@@ -1,11 +1,12 @@
 from .sources import eligible, collectable
 from .model import now
 from .adapters import RSS, JSONAPI, CollectionError, request
+from .htmladapters import HtmlList, HtmlEmbeddedJson, NpmPackage, ClsTelegraph, LiveBench
 from .xwatch import XWatch
 
 class Collector:
     def __init__(self,fetch=request,state_dir=None):
-        self.adapters={a.id:a for a in (RSS(),JSONAPI(),XWatch())}
+        self.adapters={a.id:a for a in (RSS(),JSONAPI(),XWatch(),HtmlList(),HtmlEmbeddedJson(),NpmPackage(),ClsTelegraph(),LiveBench())}
         self.fetch=fetch
         self.state_dir=state_dir
     def supports(self,adapter_id): return adapter_id in self.adapters
