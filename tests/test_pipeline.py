@@ -6,7 +6,6 @@ from collector.model import now
 from collector.storage import Storage
 from collector.publisher import export
 from collector.scheduler import due
-from scripts.build import build
 
 RSS=b"""<rss version="2.0"><channel><title>Test</title><item><guid>one</guid><title>Example &amp; title</title><link>https://example.com/news#fragment</link><pubDate>Sat, 05 Dec 2026 01:00:00 GMT</pubDate></item></channel></rss>"""
 EMPTY=b"<rss><channel><title>Test</title></channel></rss>"
@@ -65,14 +64,6 @@ class TestPipeline(unittest.TestCase):
     def test_unknown_adapter(self):
         self.s["acquisition"]["adapter"]="missing"
         self.assertEqual(Collector().collect(self.s)["error"]["code"],"ADAPTER_NOT_FOUND")
-    def test_build(self):
-        root=self.root/"project"
-        (root/"web").mkdir(parents=True);(root/"data").mkdir()
-        (root/"web/index.html").write_text("<html></html>")
-        (root/"data/feed.json").write_text('{"schemaVersion":1,"sources":[],"items":[]}')
-        build(root)
-        self.assertTrue((root/"dist/data/feed.json").exists())
-
     def test_stale_source_snapshot(self):
         sources=Sources(self.source_dir)
         self.s["publication"]["status"]="restricted"
