@@ -12,7 +12,8 @@
   },
   "verification": {
     "status": "unverified",
-    "checkedAt": null
+    "checkedAt": "2026-12-05T06:33:31Z",
+    "note": "GitHub Actions Source Probe #47489529657 实际获取并解析 20 条，最近原始发布时间 2026-08-24T15:32:15Z。成功解析但更新时效不足，暂不作为优先接入来源。尚未在 Altare 复测。"
   },
   "publication": {
     "status": "unknown",

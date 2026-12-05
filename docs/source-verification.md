@@ -1,0 +1,29 @@
+# 信息源验证记录
+
+- 日期：2026-12-05（UTC）
+- 执行环境：GitHub Actions ubuntu-latest，不是 Altare
+- [Source Probe #47489529657](https://github.com/itkdm/ainews/actions/runs/47489529657)
+- 对应代码提交：7bd84f8
+
+| 来源 | RSS 解析 | 条目数 | 最近原始发布时间（UTC） | 常规采集 |
+| --- | --- | ---: | --- | --- |
+| cloudflare-blog | 成功 | 20 | 2026-12-03T12:13:29Z | 未启用 |
+| github-blog | 成功 | 10 | 2026-12-02T18:30:34Z | 未启用 |
+| huggingface-blog | 成功 | 928 | 2026-12-04T15:30:06Z | 未启用 |
+| mozilla-hacks | 成功 | 20 | 2026-08-24T15:32:15Z | 未启用 |
+| openai-news | 成功 | 1446 | 2026-12-04T16:00:00Z | 未启用 |
+| x-tech-trending | 尚未实测 | — | — | 未启用 |
+
+最新提交的 [CI](https://github.com/itkdm/ainews/actions/runs/47489529711) 八项测试通过，包含本地 Git 仓库端到端交付测试。该测试不代表真实 Altare SSH 或 GitHub 写入凭据已验证。
+
+OpenAI、Hugging Face、Cloudflare、GitHub 的采集验证状态更新为 verified；Mozilla Hacks 返回有效数据，但最新条目较旧，保留 unverified 状态待复核。所有来源仍保持 enabled=false，publication.status=unknown（公开再发布许可待确认）。
+
+X 热点配置依据 [Tech Twitter 公开接口文档](https://www.techtwitter.com/llms-full.txt)，使用 tweets 列表、headline、x_url、x_post_id 和 posted_at 映射。上游明确限制批量导出，公开聚合许可未确认；默认不进行批量探测或常规采集。
+
+## 下一次验收
+
+1. 在 Altare 运行 python3 -m scripts.probe，复测出站访问及数据时效。
+2. 对各来源明确标题、链接、时间等字段的公开展示许可，按配置契约逐个启用。
+3. 配置独立发布工作树与最小权限 Git 写入凭据，运行一次真实采集及 Git 推送。
+4. 仓库 Settings → Pages 中选择 GitHub Actions，再执行 Deploy Pages。此前 [部署运行](https://github.com/itkdm/ainews/actions/runs/47489529649) 已通过测试和构建，失败于 configure-pages（Pages 尚未启用）。
+5. 验证实际公开 URL 与后台循环运行。
