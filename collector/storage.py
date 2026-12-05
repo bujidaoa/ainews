@@ -19,7 +19,7 @@ class Storage:
         row=self.db.execute("SELECT * FROM states WHERE sourceId=?",(source_id,)).fetchone()
         return dict(row) if row else {}
     def apply(self,r):
-        if r["mode"]!="normal": raise ValueError("verify result cannot be stored")
+        if r["mode"] not in ("normal","private"): raise ValueError("verify result cannot be stored")
         s=self.get_state(r["sourceId"]); success=r["status"]=="success"; when=r["finishedAt"]
         after=None
         if not success and r["error"].get("retryAfterSeconds") is not None:

@@ -80,6 +80,46 @@ class TestPipeline(unittest.TestCase):
         with self.assertRaises(ValueError):
             export(sources,self.db,self.root/"feed.json")
 
+    def test_private_mode(self):
+        from collector.scheduler import Scheduler
+        # Restricted publication: never publicly eligible, but collectable privately.
+        self.s["publication"]={"status":"restricted","evidence":"synthetic test fixture"}
+        (self.source_dir/"test-feed.json").write_text(json.dumps(self.s))
+        sources=Sources(self.source_dir)
+        self.assertEqual(sources.list_enabled(),[])
+        self.assertEqual(len(sources.list_collectable()),1)
+        c=Collector(lambda s:RSS)
+        self.assertEqual(c.collect(self.s)["error"]["code"],"SOURCE_NOT_ELIGIBLE")
+        result=c.collect(self.s,"private")
+        self.assertEqual(result["status"],"success")
+        self.db.apply(result)
+        self.assertEqual(len(self.db.read_items(self.s["id"])),1)
+        # Private scheduler stores locally and never writes a snapshot,
+        # even when a publish repo is configured.
+        snapshot=self.root/"private-feed.json"
+        publish_repo=self.root/"publish-repo"
+        publish_repo.mkdir()
+        db2=Storage(self.root/"private.sqlite3")
+        try:
+            Scheduler(sources,Collector(lambda s:RSS),db2,snapshot,publish_repo,private=True).run_once()
+            self.assertEqual(len(db2.read_items(self.s["id"])),1)
+        finally:
+            db2.close()
+        self.assertFalse(snapshot.exists())
+        self.assertEqual(list(publish_repo.iterdir()),[])
+        # Public scheduler with the same restricted source collects nothing
+        # and publishes nothing; behaviour is unchanged.
+        snapshot2=self.root/"public-feed.json"
+        Scheduler(sources,Collector(lambda s:RSS),self.db,snapshot2,private=False).run_once()
+        self.assertFalse(snapshot2.exists())
+        self.assertEqual(len(self.db.read_items(self.s["id"])),1)
+        # Public scheduler with an allowed source still exports a snapshot.
+        self.s["publication"]={"status":"allowed","evidence":"synthetic test fixture"}
+        (self.source_dir/"test-feed.json").write_text(json.dumps(self.s))
+        sources2=Sources(self.source_dir)
+        Scheduler(sources2,Collector(lambda s:RSS),self.db,snapshot2,private=False).run_once(force=True)
+        self.assertTrue(snapshot2.exists())
+
     def test_git_delivery(self):
         import subprocess
         from collector.publisher import sync

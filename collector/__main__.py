@@ -16,7 +16,9 @@ def main():
     modes.add_argument("--verify")
     modes.add_argument("--list",action="store_true")
     p.add_argument("--force",action="store_true")
+    p.add_argument("--private",action="store_true",help="private collection only: collect verified sources into local SQLite, never export or publish")
     a=p.parse_args()
+    if a.private and a.publish_repo: p.error("--private cannot be used with --publish-repo")
     logging.basicConfig(level=logging.INFO,format="%(asctime)s %(levelname)s %(message)s")
     sources=Sources(a.sources)
     for e in sources.errors: logging.error("%s",e)
@@ -36,7 +38,7 @@ def main():
         except BlockingIOError: p.error("another collector instance holds this state directory")
         db=Storage(a.state/"news.sqlite3")
         try:
-            scheduler=Scheduler(sources,collector,db,a.state/"feed.json",a.publish_repo)
+            scheduler=Scheduler(sources,collector,db,a.state/"feed.json",a.publish_repo,private=a.private)
             if a.loop: scheduler.run_loop()
             else: scheduler.run_once(a.force)
         finally: db.close()

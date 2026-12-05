@@ -13,6 +13,12 @@ def is_url(value):
 def eligible(s):
     return s["enabled"] and s["verification"]["status"]=="verified" and s["publication"]["status"]=="allowed"
 
+def collectable(s):
+    # Private collection only: fetch must be verified; publication status is
+    # irrelevant because private results are never published. A restricted or
+    # unknown publication status is NOT an approval to publish.
+    return s["enabled"] and s["verification"]["status"]=="verified"
+
 def validate(s):
     if not isinstance(s,dict): raise ValueError("expected object")
     for k in ("id","name","category","homepage"):
@@ -66,3 +72,5 @@ class Sources:
         return copy.deepcopy(self._entries.get(key))
     def list_enabled(self):
         return [s for s in self.list() if eligible(s)]
+    def list_collectable(self):
+        return [s for s in self.list() if collectable(s)]

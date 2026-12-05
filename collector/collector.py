@@ -1,4 +1,4 @@
-from .sources import eligible
+from .sources import eligible, collectable
 from .model import now
 from .adapters import RSS, JSONAPI, CollectionError, request
 
@@ -13,8 +13,9 @@ class Collector:
     def collect(self,source,mode="normal"):
         base={"sourceId":source["id"],"mode":mode,"startedAt":now()}
         try:
-            if mode not in ("normal","verify"): raise CollectionError("INVALID_CONFIG","invalid mode")
+            if mode not in ("normal","verify","private"): raise CollectionError("INVALID_CONFIG","invalid mode")
             if mode=="normal" and not eligible(source): raise CollectionError("SOURCE_NOT_ELIGIBLE","source disabled or not cleared")
+            if mode=="private" and not collectable(source): raise CollectionError("SOURCE_NOT_ELIGIBLE","source disabled or not verified")
             a=self.adapters.get(source["acquisition"]["adapter"])
             if a is None: raise CollectionError("ADAPTER_NOT_FOUND","adapter not registered")
             a.validate_options(source)

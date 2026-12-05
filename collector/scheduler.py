@@ -11,16 +11,25 @@ def due(source,state,force=False):
     return force or not state.get("lastAttemptAt") or dt(state["lastAttemptAt"])+timedelta(seconds=source["intervalSeconds"])<=current
 
 class Scheduler:
-    def __init__(self,sources,collector,storage,snapshot,publish_repo=None):
+    def __init__(self,sources,collector,storage,snapshot,publish_repo=None,private=False):
         self.sources=sources;self.collector=collector;self.storage=storage;self.snapshot=snapshot;self.publish_repo=publish_repo
+        self.private=private
         self.last_publish=None
     def run_once(self,force=False):
-        for s in self.sources.list_enabled():
+        # Private mode collects verified sources regardless of publication
+        # status and never exports or publishes anything.
+        if self.private:
+            sources=self.sources.list_collectable()
+        else:
+            sources=self.sources.list_enabled()
+        for s in sources:
             if not due(s,self.storage.get_state(s["id"]),force): continue
-            r=self.collector.collect(s)
+            r=self.collector.collect(s,"private" if self.private else "normal")
             self.storage.apply(r)
             log.info("%s %s %s",s["id"],r["status"],len(r["items"]) if r["status"]=="success" else r["error"]["code"])
         self.storage.prune((datetime.now(timezone.utc)-timedelta(days=30)).isoformat(timespec="seconds").replace("+00:00","Z"))
+        if self.private:
+            return
         if self.last_publish is None or time.monotonic()-self.last_publish>=1800 or force:
             try:
                 if not self.sources.list_enabled(): log.warning("no eligible sources; publication skipped"); return
