@@ -106,13 +106,125 @@
 
 说明：30 天保留期 + 每来源 50 条上限会把长历史 feed 的旧条目清掉（例如 anthropic 278 条实测只留 4 条、cohere 317 条只留 8 条），这是保留期策略的正常结果，不是采集失败。
 
+## P0 第二批（2026-12-05）
+
+- 日期：2026-12-05（UTC）
+- 范围：开源生态、互联网公司博客、国内外科技媒体、模型评测、X 重点账号研究、AI 公司子入口拆分
+- 采集方式：私人自用（`--private`），只要求 `enabled=true` 且 `verification=verified`；`publication` 结论如实记录、不作为启用条件
+
+### 质量指标（2026-12-05 实测）
+
+| 指标 | 数值 |
+| --- | --- |
+| 本批尝试候选 | 72 个配置（49 启用 + 23 未启用） |
+| 本批已启用 | 49 个（68%） |
+| 注册来源总数 | 126 个 |
+| 已启用总数 | 79 个（63%） |
+| 全量私人实采 | 79 个来源中 78 成功，仅 baidu-ai 一次 NETWORK_ERROR（百度侧偶发，下轮重试）；快照 1296 条（2026-12-05 08:17 UTC，临时状态目录） |
+| 测试 | 12 项全过（含新增 urlTemplate + Unix 时间戳 + 容错 UTF-8 测试） |
+
+分批启用率：开源生态 11/14、互联网公司博客 11/14、科技媒体海外 10/13、科技媒体国内 12/18、模型评测 4/10、AI 公司子入口 3/3（google-ai-developers、minimax-updates、deepseek-updates）。
+
+说明：地图 P0 长期目标按子入口计约 740 个；本批后已启用 79 个，相对地图 P0 目标的覆盖率约 79/740 ≈ 11%（第一批结束时约 4%）。
+
+### 开源生态（11/14 启用）
+
+| 来源 | 入口 | 实测条目数 | 最新原始发布时间（UTC） | 状态 |
+| --- | --- | ---: | --- | --- |
+| pypi-updates | pypi.org/rss/updates.xml（官方 RSS） | 100 | 2026-12-05 | 已启用 |
+| cncf-blog | cncf.io/blog/feed/（官方 RSS） | 10 | 2026-12-04 | 已启用 |
+| linux-foundation-blog | linuxfoundation.org/blog/rss.xml（官方 RSS） | 10 | 2026-12-03 | 已启用 |
+| docker-blog | docker.com/feed/（官方 RSS） | 10 | 2026-12-04 | 已启用 |
+| hf-models-trending | huggingface.co/api/models（trendingScore 排序，公开 API） | 20 | 2026-12-04 | 已启用 |
+| hf-spaces | huggingface.co/api/spaces（公开 API） | 20 | 2026-12-05 | 已启用 |
+| hf-datasets | huggingface.co/api/datasets（公开 API） | 20 | 2026-12-05 | 已启用 |
+| crates-new | crates.io/api/v1/summary（new_crates） | 10 | 2026-12-05 | 已启用 |
+| crates-updated | crates.io/api/v1/summary（just_updated） | 10 | 2026-12-05 | 已启用 |
+| apache-news | news.apache.org/feed（官方 RSS） | 10 | — | 未启用：沙箱问题，见下 |
+| github-search-new-repos | api.github.com/search/repositories（公开 API） | 10 | — | 未启用：沙箱问题，见下 |
+| github-trending | github.com/trending（无官方 RSS/JSON） | — | — | 未启用：需 HTML 抓取适配器 |
+| oss-insight | 已关停 | — | — | 未启用：API 2026-12-04 关停（410），建议移出候选 |
+| npm-updates | 无可用更新流 | — | — | 未启用：需两步方案或只注册重点单包 |
+
+HF 三个 API 响应无 URL 字段，采集器新增 `urlTemplate` 选项拼链接；HF 按创建时间排序的首条多为 0 关注测试模型，Models 改用 trendingScore 排序，Spaces/Datasets 噪音待观察。Crates.io `/api/v1/crates` 的 sort 参数实测无效，改用 `/api/v1/summary`。
+
+### 互联网公司博客（11/14 启用）
+
+| 来源 | 入口 | 实测条目数 | 最新原始发布时间（UTC） | 状态 |
+| --- | --- | ---: | --- | --- |
+| google-blog | blog.google/rss/（官方，全站） | 20 | 2026-12-03 | 已启用，与 google-ai（AI 子 feed）不重复 |
+| microsoft-blog | blogs.microsoft.com/feed/（官方） | 10 | 2026-11-17 | 已启用 |
+| apple-newsroom | apple.com/newsroom/rss-feed.rss（官方） | 20 | 2026-12-03 | 已启用 |
+| meta-newsroom | about.fb.com/news/feed/（官方） | 10 | 2026-12-04 | 已启用 |
+| amazon-news | aboutamazon.com/rss/feed.rss（官方） | 10 | 2026-12-04 | 已启用 |
+| netflix-techblog | netflixtechblog.com/feed（Medium 官方号） | 10 | 2026-11-30 | 已启用 |
+| meta-engineering | engineering.fb.com/feed/（官方） | 9 | 2026-12-04 | 已启用 |
+| airbnb-engineering | medium.com/feed/airbnb-engineering（Medium 官方号） | 10 | 2026-11-17 | 已启用 |
+| stripe-blog | stripe.com/blog/feed.rss（官方，全站） | 10 | 2026-12-03 | 已启用，无工程专属 feed |
+| android-developers | developer.android.com/static/blog/atom.xml（官方） | 20 | 2026-12-04 | 已启用 |
+| windows-insider | blogs.windows.com/windows-insider/feed/（官方） | 300 | 2026-12-04 | 已启用，一次返回 300 条、每来源 50 条上限截断 |
+| uber-engineering | 无可用 RSS（多路径 404/406） | — | — | 未启用：下一步解析 eng.uber.com 首页 HTML 或 RSSHub 路由 |
+| chromium-blog | blog.chromium.org/feeds/posts/default（官方 Atom） | 25 | 2026-03-31 | 未启用：约 8 个月无更新，疑似停更/迁移 |
+| chrome-developers | developer.chrome.com/feed.xml（官方） | 10 | 2026-10-07 | 未启用：feed 滞后约 2 个月，需研究替代入口 |
+
+### 科技新闻媒体（海外 10/13、国内 12/18 启用）
+
+海外已启用：TechCrunch（20，2026-12-05）、The Verge（10，2026-12-05）、WIRED（50，2026-12-05）、Ars Technica（20，2026-12-04）、MIT Technology Review（10，2026-12-04）、The Register（50，2026-12-04）、404 Media（15，2026-12-04）、IEEE Spectrum（30，2026-12-04）、Axios（100，2026-12-05，全站 feed 非科技专属）、CNBC Tech（30，2026-12-05）。
+海外未启用：VentureBeat（主 feed 429，分类 feed 停在 2026-08-27，存疑）、Semafor（多路径 404，无 RSS 声明）、Reuters Tech（401，DataDome 拦截）。
+
+国内已启用：量子位（10，2026-12-04）、新智元（15，2026-12-05）、智东西（20，2026-12-05）、雷锋网（20，2026-12-05，与 AI 科技评论同一入口）、InfoQ 中文（20，2026-12-05，pubDate 时区标注疑似有误）、IT之家（60，2026-12-05）、钛媒体（18，2026-12-05）、极客公园（30，2026-12-05）、爱范儿（20，2026-12-05）、少数派（10，2026-12-04）、Solidot（20，2026-12-05）、开源中国（50，2026-12-04）。
+国内未启用：机器之心（RSS 返回 HTML/占位 JSON）、36氪（JS 反爬验证页）、虎嗅（404/403）、品玩（接口需签名）、财联社（接口 404）、科创板日报（接口 404）；下一步分析首页 JS 的真实列表接口或 RSSHub 路由。
+
+### 模型评测（4/10 启用）
+
+| 来源 | 入口 | 实测条目数 | 最新原始发布时间（UTC） | 状态 |
+| --- | --- | ---: | --- | --- |
+| arc-prize | arcprize.org/feed.xml（官方 Atom） | 39 | 2026-12-04 | 已启用（博客/公告 feed，排行榜本身需快照监测） |
+| epoch-ai | epoch.ai/atom.xml（官方 Atom） | 50 | 2026-12-03 | 已启用 |
+| metr | metr.org/feed.xml（官方 RSS） | 107 | 2026-12-01 | 已启用（feed 约 4.8MB，采集器响应上限已调到 8MB） |
+| openrouter-models | openrouter.ai/api/v1/models（公开 API，无 key） | 472 | 2026-12-04 | 已启用（`created` 为 unix 秒，详情页链接格式已核实为 openrouter.ai/&lt;id&gt;） |
+| artificial-analysis | 无 RSS；API 需注册 key | — | — | 未启用：现行 API /api/v2/language/models/free 需 key；文章列表需 HTML 适配器 |
+| terminal-bench | /news 列表页 21 篇 | — | — | 未启用：需 HTML 列表适配器；榜单只能快照监测 |
+| swe-bench | 首页内嵌 leaderboard-data JSON | — | — | 未启用：需“HTML 内嵌 JSON”适配器 |
+| openrouter-rankings | Data API 需 key | — | — | 未启用：任意有效 OpenRouter key 即可；接通后也是按日快照型 |
+| lmarena | 官网无 API/RSS；官方数据只有 parquet | — | — | 未启用：只能快照监测（需解决 parquet 解析） |
+| livebench | 数据文件路径未定位 | — | — | 未启用：需从 JS 提取 releases 数组定位 ./data/&lt;release&gt;/ 路径 |
+
+### X 重点账号（本批 0 启用，研究结论）
+
+不依赖用户个人凭据、不付费，目前没有可用的单账号时间线方式：TechTwitter 公开接口无单账号端点（`/api/tweets/user` 等路径 403，`llms-full.txt` 写明其他路径 401/404）；RSSHub 路由存在但公开实例不可用（302/Cloudflare 403），且需自托管 + 用户 X 登录 token；X 官方 API 自 2026 年 2 月起新用户按量付费（约 $0.005/读，200 账号/天约 $300/月）；Nitter 已死、xcancel 451、fxtwitter 无时间线端点。现有 X 覆盖仍为 TechTwitter 热点流。下一步三选一：接受现状；用户提供 X 小号 auth_token 自托管 RSSHub；付费走官方按量 API。需用户决策。
+
+### AI 公司子入口拆分（3/3 启用）
+
+- google-ai-developers：blog.google/technology/developers/rss/（官方，20 条，最新 2026-12-03，含 Gemini API 内容）。
+- minimax-updates：第三方生成源（与 anthropic/cohere 同一生成库），19 条，最新 2026-12-04（MiniMax M4），新鲜。
+- deepseek-updates：第三方生成源，25 条，最新 2026-11-13（约 3 周前）。
+- 未拆：OpenAI API Changelog（feed 存在但停更 7 个月）、OpenAI Research（404）、Anthropic Engineering/Research（官方无 RSS）、DeepMind Research（404）、Mistral（无可拆子入口）、Meta AI Blog（官方 404、第三方停更 4 个月）。
+- 中国公司 GitHub Releases 基本无效（DeepSeek/智谱/阶跃/MiniMax/月之暗面/百川等 releases.atom 多为 0 条或 2025 年旧版），不走这条路。
+
+### 本批修的适配器缺口
+
+1. **JSON `urlTemplate`**：HF Models/Spaces/Datasets、Crates.io 摘要、OpenRouter Models 的响应里没有可直接用的文章 URL，只有 id/name；`json-api` 适配器新增 `options.urlTemplate`（如 `https://huggingface.co/{id}`），按条目字段拼链接，缺字段的行跳过并记警告（有测试覆盖）。
+2. **Unix 时间戳**：OpenRouter Models 的 `created` 是 unix 秒；`model.timestamp` 现接受 int/float 秒数（有测试覆盖）。
+3. **响应上限 4MB → 8MB**：METR feed 约 4.8MB，原上限会直接拒掉；仍为有界读取（有测试覆盖的仍是原有解析逻辑）。
+4. **网络错误归类与重试**：`request()` 现将 `http.client.HTTPException`（IncompleteRead、RemoteDisconnected 等）归为可重试的 NETWORK_ERROR，并对网络/超时错误做最多 3 次重试（退避 1s/2s）。
+5. **容错 UTF-8 解析**：新智元 feed 含损坏的 UTF-8 字节序列导致 XML 解析失败；RSS 适配器解析失败后改用 errors="replace" 解码重试一次，坏字节替换为 U+FFFD（有测试覆盖）。
+
+### 沙箱网络问题（apache-news、github-search-new-repos 未启用原因）
+
+本沙箱出口走认证代理，urllib 请求 news.apache.org 时被截断（IncompleteRead，约 455 字节后断开），curl 同一地址 200/107KB 正常；api.github.com 同样 urllib 连接被重置，加 token 也无效。属沙箱网络环境问题（直接出口被禁，只能走代理），不是端点问题：两个端点经 curl 验证均为有效。两源保持关闭，待在 Altare（直接出口）上复核后再启用。采集器已加的 3 次重试在该环境下未能绕过此截断。
+
+### 全量实采快照（2026-12-05 08:17 UTC，临时状态目录）
+
+79 个已启用来源中 78 成功，仅 baidu-ai 一次 NETWORK_ERROR（百度侧偶发，下轮重试）。快照 1296 条；新来源快照数示例：axios 50、ithome 50、oschina 50、pypi-updates 50、the-register 50、wired 50、openrouter-models 50、cnbc-tech 30、geekpark 30、google-blog 20、hf-datasets 20、hf-spaces 20、techcrunch 20、google-ai-developers 16、xinzhiyuan 15、apple-newsroom 14、android-developers 12、arc-prize 1（30 天窗口内仅 1 条）、deepseek-updates 1、aider 0、roocode-releases 0（两源长期停更，快照为 0 属正常）。
+
 ## 下一批清单（剩余 P0）
 
-- **开源生态**：GitHub Trending、GitHub Search 新项目发现、重点项目 Releases、OSS Insight、Hugging Face Models/Spaces/Datasets、PyPI、npm、Crates.io、Docker Hub、CNCF、Apache、Linux Foundation
-- **互联网公司与技术博客**：Google Blog、Microsoft Blog、Apple Newsroom、Meta Newsroom、Amazon News、Netflix TechBlog、Meta Engineering、Uber Engineering、Airbnb Engineering、Stripe Engineering、Chrome Developers、Chromium Blog、Android Developers、Windows Insider
-- **科技新闻媒体（海外）**：TechCrunch、The Verge、WIRED、Ars Technica、VentureBeat、MIT Technology Review、The Register、404 Media、IEEE Spectrum、Semafor、Axios、Reuters、CNBC（Bloomberg、FT、WSJ、NYT、The Information 有付费墙，先收公开标题）
-- **科技新闻媒体（国内）**：机器之心、量子位、新智元、智东西、AI 科技评论、InfoQ 中文、IT之家、36氪、虎嗅、钛媒体、雷峰网、极客公园、品玩、爱范儿、少数派、Solidot、开源中国、财联社、科创板日报
-- **模型评测**：Artificial Analysis、Arena、OpenRouter Rankings/Models、SWE-bench、Terminal-Bench、ARC Prize、Epoch AI、METR、LiveBench（多为榜单快照，需另设计采集方式）
-- **社交媒体 X 重点账号**：地图目标 200 个账号，需先研究账号时间线的获取方式（Tech Twitter 热点已有；单账号时间线需登录/付费 API 或第三方镜像）
-- **AI 公司子入口拆分**：Anthropic Research/Engineering、OpenAI Research/API Changelog、DeepMind Research、Google AI Developers 等（每家 1 个主入口已接，子入口按需拆）
-- **待复查**：第三方生成源（anthropic、cohere）的可用性；microsoft-ai 的 wp-json 入口；baidu-ai 的 pubTime 时区（publishedAt 目前为 null）；aider、roocode 若长期停更可考虑停用。
+- **开源生态收尾**：GitHub Trending（需 HTML 抓取适配器）、npm（两步方案或重点单包）、Docker Hub 单镜像标签（需逐镜像注册）、重点项目 Releases（按需逐个加）
+- **互联网公司博客收尾**：Uber Engineering（解析首页 HTML 或 RSSHub）、Chrome Developers（feed 滞后，研究替代入口）、Chromium Blog（低频复查是否恢复更新）
+- **科技新闻媒体收尾**：VentureBeat（换 IP/延时重测）、Semafor（Sanity 后端/API 或 RSSHub）、Reuters（浏览器环境或 Google News 替代）、机器之心/36氪/虎嗅/品玩/财联社/科创板日报（分析首页 JS 真实接口或 RSSHub 路由）
+- **模型评测收尾**：HTML 列表适配器（Terminal-Bench /news、Artificial Analysis /articles）、HTML 内嵌 JSON 适配器（SWE-bench）、Artificial Analysis 与 OpenRouter Rankings 的 key（需用户提供）、LMArena/LiveBench 快照监测方案（parquet 解析、数据路径定位）
+- **社交媒体 X 重点账号**：三选一待用户决策（接受现状 / 提供 X 小号 auth_token 自托管 RSSHub / 付费官方按量 API）
+- **AI 公司子入口继续拆**：OpenAI Research、Anthropic 子入口等暂无 feed 的，定期复查官方是否新增 RSS；中国公司继续按地图研究微信公众号、官方 X、开放平台
+- **待复查**：第三方生成源（anthropic、cohere、minimax、deepseek）的可用性；microsoft-ai 的 wp-json 入口；baidu-ai 的 pubTime 时区（publishedAt 目前为 null）；aider、roocode 若长期停更可考虑停用；apache-news、github-search-new-repos 在 Altare 上复核
+- **P1 方向**：云计算与基础设施、编程语言与框架、AI 应用、技术社区、学术研究、科技商业、网络与 AI 安全、政策与监管（见地图）
