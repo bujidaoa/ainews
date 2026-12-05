@@ -64,6 +64,92 @@ class TestPipeline(unittest.TestCase):
     def test_unknown_adapter(self):
         self.s["acquisition"]["adapter"]="missing"
         self.assertEqual(Collector().collect(self.s)["error"]["code"],"ADAPTER_NOT_FOUND")
+    def test_export_html(self):
+        import re, shutil, subprocess
+        from datetime import datetime, timedelta, timezone
+        from email.utils import formatdate
+        from scripts.export_html import main as export_main
+        # Two sources, one item today, one yesterday, one five days ago.
+        now_utc = datetime.now(timezone.utc)
+        def rss(items):
+            body = "".join(
+                f'<item><guid>{gid}</guid><title>{title}</title>'
+                f'<link>https://example.com/{gid}</link>'
+                f'<pubDate>{formatdate(dt.timestamp(), usegmt=True)}</pubDate></item>'
+                for gid, title, dt in items
+            )
+            return f"<rss version=\"2.0\"><channel><title>Test</title>{body}</channel></rss>".encode()
+        s2 = dict(self.s)
+        s2.update(id="test-social", name="Social", category="social",
+                  homepage="https://social.example.com",
+                  acquisition={"adapter": "rss", "endpoint": "https://social.example.com/feed", "options": {}})
+        s2["publication"] = {"status": "restricted", "evidence": "synthetic test fixture"}
+        (self.source_dir / "test-social.json").write_text(json.dumps(s2))
+        feeds = {
+            self.s["id"]: rss([("one", "Today news", now_utc - timedelta(hours=2)),
+                               ("two", "Old news", now_utc - timedelta(days=5))]),
+            "test-social": rss([("three", "Yesterday news", now_utc - timedelta(days=1))]),
+        }
+        for sid, payload in feeds.items():
+            cfg = self.s if sid == self.s["id"] else s2
+            result = Collector(lambda s, p=payload: p).collect(cfg, "private")
+            self.assertEqual(result["status"], "success")
+            self.db.apply(result)
+        self.assertEqual(len(self.db.read_items(self.s["id"])), 2)
+        out = self.root / "ainews.html"
+        self.assertEqual(export_main(["--db", str(self.root / "test.sqlite3"),
+                                      "--sources", str(self.source_dir), "--out", str(out)]), 0)
+        html_text = out.read_text(encoding="utf-8")
+        # Self-contained: no network fetch, no external resources.
+        self.assertNotIn("fetch(", html_text)
+        self.assertNotIn("<link", html_text)
+        self.assertNotIn(" src=", html_text)
+        self.assertIn("Today news", html_text)
+        self.assertIn("application/json", html_text)
+        with self.assertRaises(SystemExit):
+            export_main(["--db", str(self.root / "missing.sqlite3"), "--out", str(out)])
+        if not shutil.which("node"):
+            self.skipTest("node not available for render check")
+        harness = self.root / "harness.js"
+        harness.write_text("""
+const fs=require("fs");
+const html=fs.readFileSync(process.argv[2],"utf8");
+const json=html.match(/<script type="application\\/json" id="feed-data">([\\s\\S]*?)<\\/script>/)[1];
+const js=html.match(/<script>([\\s\\S]*?)<\\/script>/)[1];
+function el(tag){return {tag:tag,children:[],textContent:"",className:"",value:"",type:"",
+  append:function(){for(const c of arguments)this.children.push(c)},
+  replaceChildren:function(){this.children=[]},
+  addEventListener:function(n,f){this._l=this._l||{};this._l[n]=f},
+  setAttribute:function(){}};}
+const ids={};
+global.document={getElementById:function(id){return ids[id]||(ids[id]=el("div"))},
+  createElement:function(tag){return el(tag)}};
+ids["feed-data"]=el("div");
+ids["feed-data"].textContent=json;
+eval(js);
+function sections(){return ids["feed"].children.map(function(s){
+  return {label:s.children[0].textContent,count:s.children[1].children.length}});}
+console.log(JSON.stringify({initial:sections(),matches:ids["matches"].textContent}));
+ids["search"].value="yesterday";
+ids["search"]._l["input"]();
+console.log(JSON.stringify({search:sections(),matches:ids["matches"].textContent}));
+ids["search"].value="";
+ids["search"]._l["input"]();
+const chips=ids["chips"].children;
+chips[1]._l["click"]();
+console.log(JSON.stringify({chip:sections(),matches:ids["matches"].textContent}));
+""")
+        r = subprocess.run(["node", str(harness), str(out)], check=True,
+                           capture_output=True, text=True)
+        lines = [json.loads(x) for x in r.stdout.strip().splitlines()]
+        self.assertEqual(lines[0]["initial"],
+                         [{"label": "今天", "count": 1},
+                          {"label": "昨天", "count": 1},
+                          {"label": "更早", "count": 1}])
+        self.assertEqual(lines[1]["search"], [{"label": "昨天", "count": 1}])
+        self.assertEqual(lines[2]["chip"], [{"label": "今天", "count": 1},
+                                            {"label": "更早", "count": 1}])
+
     def test_stale_source_snapshot(self):
         sources=Sources(self.source_dir)
         self.s["publication"]["status"]="restricted"
