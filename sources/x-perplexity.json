@@ -1,0 +1,24 @@
+{
+  "id": "x-perplexity",
+  "name": "Perplexity on X",
+  "category": "social",
+  "homepage": "https://x.com/perplexity_ai",
+  "enabled": true,
+  "intervalSeconds": 300,
+  "acquisition": {
+    "adapter": "x-watch",
+    "endpoint": "https://x.com/perplexity_ai",
+    "options": {
+      "handle": "perplexity_ai"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T10:49:57Z",
+    "note": "2026-12-05 x-watch 探针实测：FxTwitter 14 条、公开主页 5 条；Syndication 429（本沙箱出口 IP 限流）。首次采集 24h 内 0 条：24h 内新帖均为转发（Publera、perplexitydevs），按规则过滤，属正常。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "x-openai",
+  "name": "OpenAI on X",
+  "category": "social",
+  "homepage": "https://x.com/OpenAI",
+  "enabled": true,
+  "intervalSeconds": 300,
+  "acquisition": {
+    "adapter": "x-watch",
+    "endpoint": "https://x.com/OpenAI",
+    "options": {
+      "handle": "OpenAI"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T10:49:57Z",
+    "note": "2026-12-05 x-watch 探针实测：FxTwitter 返回 17 条、最新 2026-12-03T20:00:00Z（Frontier for All），公开主页 5 条、置顶 Dots 帖已识别；Syndication 429（本沙箱出口 IP 限流）。注意 FxTwitter 对本账号时通时断（当日早些时候多次 404），主备切换已覆盖。首次采集 24h 内 0 条（最新帖已超 24h），属正常。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

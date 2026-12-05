@@ -1,0 +1,24 @@
+{
+  "id": "x-chatgpt",
+  "name": "ChatGPT on X",
+  "category": "social",
+  "homepage": "https://x.com/ChatGPT",
+  "enabled": true,
+  "intervalSeconds": 300,
+  "acquisition": {
+    "adapter": "x-watch",
+    "endpoint": "https://x.com/ChatGPT",
+    "options": {
+      "handle": "ChatGPT"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T10:49:57Z",
+    "note": "2026-12-05 x-watch 探针实测：FxTwitter 20 条、公开主页 5 条，最新均为 2026-12-04T18:30:00Z；Syndication 429（本沙箱出口 IP 限流）。首次采集 24h 内 1 条。注意：原 @ChatGPTapp 已不存在（见 x-chatgptapp），本账号为其现用 handle。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

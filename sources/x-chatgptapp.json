@@ -1,0 +1,24 @@
+{
+  "id": "x-chatgptapp",
+  "name": "ChatGPTapp on X",
+  "category": "social",
+  "homepage": "https://x.com/ChatGPTapp",
+  "enabled": false,
+  "intervalSeconds": 300,
+  "acquisition": {
+    "adapter": "x-watch",
+    "endpoint": "https://x.com/ChatGPTapp",
+    "options": {
+      "handle": "ChatGPTapp"
+    }
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 x-watch 探针实测：FxTwitter 404、公开主页 HTTP 404（User Profile Not Found）、Syndication 429；三级全失败。另有独立来源证实 @ChatGPTapp 已不存在（twitterapi.io：returns 'user not found'），ChatGPT 官方账号现为 @ChatGPT（已启用 x-chatgpt）。保持关闭。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

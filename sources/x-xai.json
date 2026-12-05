@@ -1,0 +1,24 @@
+{
+  "id": "x-xai",
+  "name": "xAI on X",
+  "category": "social",
+  "homepage": "https://x.com/xAI",
+  "enabled": true,
+  "intervalSeconds": 300,
+  "acquisition": {
+    "adapter": "x-watch",
+    "endpoint": "https://x.com/xAI",
+    "options": {
+      "handle": "xAI"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T10:49:57Z",
+    "note": "2026-12-05 x-watch 探针实测：FxTwitter HTTP 500，公开主页 4 条、最新 2026-12-04T18:06:00Z；Syndication 429（本沙箱出口 IP 限流）。首次采集 24h 内 1 条。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

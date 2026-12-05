@@ -1,0 +1,24 @@
+{
+  "id": "x-mistralai",
+  "name": "Mistral AI on X",
+  "category": "social",
+  "homepage": "https://x.com/MistralAI",
+  "enabled": true,
+  "intervalSeconds": 300,
+  "acquisition": {
+    "adapter": "x-watch",
+    "endpoint": "https://x.com/MistralAI",
+    "options": {
+      "handle": "MistralAI"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T10:49:57Z",
+    "note": "2026-12-05 x-watch 探针实测：FxTwitter 18 条、公开主页 5 条，最新均为 2026-12-04T16:00:00Z（Clipstral）；Syndication 429（本沙箱出口 IP 限流）。首次采集 24h 内 1 条。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}
