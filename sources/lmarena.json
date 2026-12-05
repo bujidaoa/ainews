@@ -12,8 +12,8 @@
   },
   "verification": {
     "status": "unverified",
-    "checkedAt": null,
-    "note": "2026-12-05 调研：官网无 API、无 RSS（leaderboard 403，rss/feed 302 到首页）；官方数据在 HF 数据集 lmarena-ai/leaderboard-dataset，只有 parquet（需 pyarrow，纯标准库解析不了），Rows API 404；第三方镜像当日已空。只能快照监测，暂无条目型入口。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。"
+    "checkedAt": "2026-12-05T12:00:00Z",
+    "note": "2026-12-05 调研：官网无 API、无 RSS（leaderboard 403，rss/feed 302 到首页）；官方数据在 HF 数据集 lmarena-ai/leaderboard-dataset，只有 parquet（需 pyarrow，纯标准库解析不了），Rows API 404；第三方镜像当日已空。只能快照监测，暂无条目型入口。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。 Batch 3 (2026-12-05): Snapshot design verified 2026-12-05, not yet implemented: HF datasets-server Rows API, dataset lmarena-ai/leaderboard-dataset (the lmarena-ai/leaderboard name does not exist), config text, split latest; rows endpoint returns JSON, 11,320 rows, top Gemini 4 Carbon (High) rating 1538.87, leaderboard_publish_date 2026-11-22. Direct parquet read needs pyarrow (stdlib cannot). A future adapter would snapshot one row per model per publish date. Kept closed."
   },
   "publication": {
     "status": "unknown",

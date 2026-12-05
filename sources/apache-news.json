@@ -12,8 +12,8 @@
   },
   "verification": {
     "status": "unverified",
-    "checkedAt": null,
-    "note": "2026-12-05 调研：官方 RSS，10 条，最新 2026-12-03；curl 可取但 urllib 曾三次 IncompleteRead，需用采集器实跑复核。2026-12-05 collector --verify 多次失败（NETWORK_ERROR，可重试）：本沙箱 urllib 请求被出口代理截断（IncompleteRead，约 455 字节后断开），curl 同一地址 200/107KB 正常，属沙箱网络环境问题；采集器已加网络错误 3 次重试与 HTTPException 归类。需在 Altare 上复核后再启用。"
+    "checkedAt": "2026-12-05T12:00:00Z",
+    "note": "2026-12-05 调研：官方 RSS，10 条，最新 2026-12-03；curl 可取但 urllib 曾三次 IncompleteRead，需用采集器实跑复核。2026-12-05 collector --verify 多次失败（NETWORK_ERROR，可重试）：本沙箱 urllib 请求被出口代理截断（IncompleteRead，约 455 字节后断开），curl 同一地址 200/107KB 正常，属沙箱网络环境问题；采集器已加网络错误 3 次重试与 HTTPException 归类。需在 Altare 上复核后再启用。 Batch 3 (2026-12-05): Rechecked 2026-12-05: 4/4 pass in this sandbox (200, 10 items, latest 2026-12-03); earlier IncompleteRead not reproduced, likely transient proxy jitter. Still kept closed pending Altare recheck before enabling."
   },
   "publication": {
     "status": "unknown",

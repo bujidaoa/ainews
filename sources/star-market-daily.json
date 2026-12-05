@@ -12,8 +12,8 @@
   },
   "verification": {
     "status": "unverified",
-    "checkedAt": null,
-    "note": "2026-12-05 调研：/rss、/feed、猜测的 /api/news/list 全部 404。下一步分析首页 JS 调用的真实列表接口（站内脚本引用 cdnjs.cls.cn，与财联社同体系）。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。"
+    "checkedAt": "2026-12-05T12:00:00Z",
+    "note": "2026-12-05 调研：/rss、/feed、猜测的 /api/news/list 全部 404。下一步分析首页 JS 调用的真实列表接口（站内脚本引用 cdnjs.cls.cn，与财联社同体系）。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。 Batch 3 (2026-12-05): Rechecked 2026-12-05: kcb.com is dead (307 to a GoDaddy parking page); current site is chinastarmarket.cn, same signed API works, but it returns the same telegraph stream as 财联社 (first item id 2553903 in both). Not enabled separately to avoid duplicates; 财联社 covers this stream."
   },
   "publication": {
     "status": "unknown",

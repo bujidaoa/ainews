@@ -12,8 +12,8 @@
   },
   "verification": {
     "status": "unverified",
-    "checkedAt": null,
-    "note": "2026-12-05 调研：/feed 与 /api/search-column/mainsite、/api/newsflash 均返回同一份 HTML 验证页（JS 反爬挑战），无 RSS、无 JSON。下一步浏览器环境或 RSSHub 路由。保持关闭。2026-12-05 collector --verify 失败（PARSE_ERROR）：与调研结论一致，保持关闭。"
+    "checkedAt": "2026-12-05T12:00:00Z",
+    "note": "2026-12-05 调研：/feed 与 /api/search-column/mainsite、/api/newsflash 均返回同一份 HTML 验证页（JS 反爬挑战），无 RSS、无 JSON。下一步浏览器环境或 RSSHub 路由。保持关闭。2026-12-05 collector --verify 失败（PARSE_ERROR）：与调研结论一致，保持关闭。 Batch 3 (2026-12-05): Rechecked 2026-12-05: same 25,361-byte verification page everywhere; RSSHub route also needs the WAF challenge. Kept closed."
   },
   "publication": {
     "status": "unknown",

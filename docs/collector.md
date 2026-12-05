@@ -98,16 +98,20 @@ NewsItem 是下一阶段将定义的统一资讯类型；此处仅建立类型�
 
 适配器返回的是本次观察到的资讯集合，不承诺覆盖来源全部历史内容。对于分页、榜单或更新窗口，适配器只负责在自身允许的获取范围内完成一次采集；不要求第一版实现全历史回溯或游标持久化。
 
-Adapter Registry 使用稳定的 adapter ID 查找实现，例如：
+Adapter Registry 使用稳定的 adapter ID 查找实现（2026-12-05 第三批后已注册的适配器）：
 
-| 适配器标识（示意） | 适用范围 |
+| 适配器标识 | 适用范围 |
 | --- | --- |
-| rss | RSS 与 Atom 订阅源 |
-| json-api | 具备共同响应映射能力的 JSON 接口 |
-| x-tech-trending | 需要专用解析的 X 科技热点来源 |
+| rss | RSS 与 Atom 订阅源；options.excludeTitlePattern 可按标题正则排除条目（如自动化发布的 release-publish/<hash>） |
+| json-api | 具备共同响应映射能力的 JSON 接口；options.dateFormat（strptime）+ dateTimezone（固定偏移，如 +08:00）可解析非 ISO 的发布时间字符串 |
 | x-watch | X 指定账号监控（免费路径三级 fallback：FxTwitter 时间线 → 公开主页解析 → Syndication 时间线；只取原创，回复/转发/置顶不发出；每账号已见 ID 存 `<state-dir>/x-seen/`，首次只取 24h 内帖子） |
+| html-list | HTML 列表页解析，options.profile 选站内解析器：github-trending、uber-engineering、terminal-bench、artificial-analysis、semafor、pingwest；解析不到任何条目报 PARSE_ERROR，不静默为空 |
+| html-embedded-json | HTML 内嵌 `<script id="...">` JSON（options.scriptId / flattenField / mapping / titleTemplate / urlTemplate），如 SWE-bench leaderboard-data |
+| npm-package | 跟踪单个 npm 包的 dist-tags.latest（options.package）；prerelease 的 latest 跳过；缩略（corgi）文档无时间时 publishedAt 为空 |
+| cls-telegraph | 财联社电报签名接口（options.name，默认 telegraph）；签名算法：参数排序→SHA1→MD5 |
+| livebench | LiveBench 发布快照：首页取 JS bundle，从中提取 v1/v2 发布列表，每发布一条快照项 |
 
-上述标识仅为建议，不代表实际适配器已经实现或任何第三方接口已经验证。
+通用请求支持 options.userAgent（覆盖默认 UA）与 options.accept（覆盖默认 Accept，如 npm 缩略文档）；响应上限 8 MB。
 
 通用 JSON 适配器只用于能够通过其已支持参数解释的响应。不能兼容的接口使用独立适配器，不把所有平台的特殊逻辑堆进 Collector。
 

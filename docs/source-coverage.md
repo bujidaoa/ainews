@@ -267,11 +267,63 @@ HF 三个 API 响应无 URL 字段，采集器新增 `urlTemplate` 选项拼链�
 
 ## 下一批清单（剩余 P0）
 
-- **开源生态收尾**：GitHub Trending（需 HTML 抓取适配器）、npm（两步方案或重点单包）、Docker Hub 单镜像标签（需逐镜像注册）、重点项目 Releases（按需逐个加）
-- **互联网公司博客收尾**：Uber Engineering（解析首页 HTML 或 RSSHub）、Chrome Developers（feed 滞后，研究替代入口）、Chromium Blog（低频复查是否恢复更新）
-- **科技新闻媒体收尾**：VentureBeat（换 IP/延时重测）、Semafor（Sanity 后端/API 或 RSSHub）、Reuters（浏览器环境或 Google News 替代）、机器之心/36氪/虎嗅/品玩/财联社/科创板日报（分析首页 JS 真实接口或 RSSHub 路由）
-- **模型评测收尾**：HTML 列表适配器（Terminal-Bench /news、Artificial Analysis /articles）、HTML 内嵌 JSON 适配器（SWE-bench）、Artificial Analysis 与 OpenRouter Rankings 的 key（需用户提供）、LMArena/LiveBench 快照监测方案（parquet 解析、数据路径定位）
+- **开源生态收尾**：GitHub Trending、npm 重点单包（openai、@anthropic-ai/sdk、langchain、ai、@modelcontextprotocol/sdk）、OpenClaw Releases 已于 Batch 3 接通；Docker Hub 单镜像标签（需逐镜像注册）仍待做
+- **互联网公司博客收尾**：Uber Engineering 已于 Batch 3 接通；Chrome Developers、Chromium Blog 仍无更好入口（见 Batch 3 未启用表）
+- **科技新闻媒体收尾**：Semafor、机器之心、虎嗅、品玩、财联社已于 Batch 3 接通；VentureBeat、36氪、Reuters、科创板日报仍未通（见 Batch 3 未启用表）
+- **模型评测收尾**：Terminal-Bench、Artificial Analysis、LiveBench 已于 Batch 3 接通；SWE-bench 适配器已通但榜单停更、保持关闭；LMArena 快照适配器待建（Rows API 已核实）；Artificial Analysis 与 OpenRouter Rankings 的 key（需用户提供）
 - **社交媒体 X 重点账号**：免费监控已实现并启用 11 个账号（见上节）；后续按地图继续加账号（每加一个都要实测验证）；MetaAI 待 Altare 复核；官方 API（xwatch / Activity API）作为以后重要账号补偿，待 @musex 账号与 Bearer Token 就绪
-- **AI 公司子入口继续拆**：OpenAI Research、Anthropic 子入口等暂无 feed 的，定期复查官方是否新增 RSS；中国公司继续按地图研究微信公众号、官方 X、开放平台
-- **待复查**：第三方生成源（anthropic、cohere、minimax、deepseek）的可用性；microsoft-ai 的 wp-json 入口；baidu-ai 的 pubTime 时区（publishedAt 目前为 null）；aider、roocode 若长期停更可考虑停用；apache-news、github-search-new-repos 在 Altare 上复核
+- **AI 公司子入口继续拆**：OpenAI Research、Anthropic 子入口等暂无 feed 的，定期复查官方是否新增 RSS；中国公司继续按地图研究微信公众号、官方 X、开放平台；Microsoft Research 已于 Batch 3 接通
+- **待复查**：第三方生成源（anthropic、cohere、minimax、deepseek）已于 Batch 3 复查通过、均存活；microsoft-ai 的 feed 仍为空、已由 microsoft-research 替代；baidu-ai 的 pubTime 时区（publishedAt 目前为 null）；aider、roocode 若长期停更可考虑停用；apache-news、github-search-new-repos 在 Altare 上复核
 - **P1 方向**：云计算与基础设施、编程语言与框架、AI 应用、技术社区、学术研究、科技商业、网络与 AI 安全、政策与监管（见地图）
+
+## 第三批接入（Batch 3，2026-12-05）
+
+质量指标：注册 146 个来源（139 + 7 新建），启用 107 个（90 + 17），未启用 39 个。本批实测验证 18 个来源全部成功（17 个启用，SWE-bench 验证通过但因停更保持关闭）；测试 42 项全过（含 19 项新增）。
+
+### 本批启用（17 个）
+
+| 来源 | 适配器 | 实测条数 | 最新时间（UTC） | 备注 |
+| --- | --- | --- | --- | --- |
+| GitHub Trending | html-list | 14 | —（无发布时间） | 标题含当日新增星数；externalId=仓库@UTC日期 |
+| Uber Engineering | html-list | 30 | 2026-11-11 | 首页 30 张 blog-card，data-date 仅到日；精选快照、非完整归档 |
+| Terminal-Bench | html-list | 20 | 2026-11-09 | /news 列表页 |
+| Artificial Analysis | html-list | 12 | 2026-12-02 | 仅首页前 12 篇 |
+| Semafor | html-list | 18 | 2026-12-04 | 标题按最近前置 headline 配对（页内另有 2 个非文章标题） |
+| 机器之心 | json-api | 20 | 2026-12-04 15:47 | 真实列表接口；page=2 与 page=1 相同，分页损坏只取第一页；北京时间走 dateFormat+dateTimezone |
+| 虎嗅 | json-api | 24 | 2026-12-05 10:54 | 仅 GET 可通（POST 挂起）；dateline 为 unix 秒字符串 |
+| 品玩 | html-list | 31 | 2026-12-05 04:04 | data.list 内 HTML 片段 |
+| 财联社 | cls-telegraph | 20 | 2026-12-05 11:53 | 签名算法已按 RSSHub 源码核实（排序→SHA1→MD5）；brief 作标题 |
+| Microsoft Research | rss | 10 | 2026-11-30 | 新入口，/research/rss 301 到 /research/feed/；博客 6 + 播客 4 |
+| OpenClaw Releases | rss | 4 | 2026-12-05 11:13 | Atom 10 条，release-publish/<hash> 自动化标题已过滤 |
+| npm: openai | npm-package | 1 | 2026-12-05 04:31 | 7.71.0 |
+| npm: @anthropic-ai/sdk | npm-package | 1 | 2026-12-03 18:40 | 1.17.0 |
+| npm: langchain | npm-package | 1 | —（corgi 文档无时间） | 1.6.10；完整文档 13.2 MB 超 8 MB 上限，走缩略（corgi）文档 |
+| npm: ai | npm-package | 1 | 2026-12-04 22:06 | 7.1.1 |
+| npm: @modelcontextprotocol/sdk | npm-package | 1 | 2026-10-23 18:11 | 1.32.2 |
+| LiveBench | livebench | 14 | 2026-11-06 | v1 11 个发布 + v2 3 个发布，每发布一条快照项 |
+
+### 本批未启用
+
+| 来源 | 原因 |
+| --- | --- |
+| SWE-bench | 适配器已验证通过（323 行），但榜单最新行 2026-02-26（约 9 个月未更新），无单行链接；保持关闭 |
+| Chrome Developers | 复查 2026-12-05：feed 仍最新 2026-10-07；llms.txt 无日期、单篇 .md.txt 需约 1,400 次抓取、sitemap 全 500；无更好入口 |
+| Chromium Blog | 复查 2026-12-05：Atom 仍最新 2026-03-31（约 8 个月停更） |
+| VentureBeat | 换延时重测仍 429（Vercel Security Checkpoint，无 Retry-After）；FeedBurner 404 |
+| 36氪 | 全站同一张 25,361 字节验证页；RSSHub 路由同样要过 WAF 挑战 |
+| Reuters | 直接 feed 仍 401 DataDome；Google News RSS 替代入口可用（100 条、最新 2026-12-01）但未启用：滞后 4 天且为 Google 跳转链接、非路透原文 |
+| 科创板日报 | kcb.com 已死（307 跳 GoDaddy 停放页）；现站 chinastarmarket.cn 的同款签名接口返回与财联社同一条电报流（首条 id 2553903 相同），不重复启用 |
+| apache-news | 本沙箱 4/4 通过（200、10 条、最新 2026-12-03），早先 IncompleteRead 未复现、疑似代理抖动；仍待 Altare 复核后启用 |
+| github-search-new-repos | 本沙箱 4/4 失败（curl 空回复、urllib RemoteDisconnected；api.github.com 根正常，仅 /search/repositories 被截断）；待 Altare 复核；查询还有过期固定日期 created:>2026-12-01 |
+| OpenAI Research / Anthropic 子入口 / DeepMind Research | 复查 2026-12-05：仍无 feed（/research/rss.xml 等全 404，页面无 RSS 声明） |
+| Artificial Analysis 模型 API、OpenRouter Rankings | 需用户提供 API key，未接通 |
+
+### 本批复查通过
+
+- 第三方生成源 anthropic（278 条，最新 2026-12-02）、cohere（317 条，2026-12-04）、minimax（19 条，2026-12-04）、deepseek（25 条，2026-11-13）均存活，feed 于 2026-12-05 08:13–08:14 UTC 重生成；deepseek 偏旧是上游 22 天未发文，不是生成器坏了。
+- microsoft-ai 的 feed 仍 200 但 0 条，已由新建的 microsoft-research 替代。
+
+### 新增适配器与缺口
+
+- 新增 `html-list`（6 个 profile：github-trending、uber-engineering、terminal-bench、artificial-analysis、semafor、pingwest）、`html-embedded-json`（SWE-bench）、`npm-package`、`cls-telegraph`、`livebench`；RSS 加 `excludeTitlePattern`，JSONAPI 加 `dateFormat`/`dateTimezone`，`request()` 加 `accept` 选项，`model.timestamp` 接受 unix 秒数字字符串。
+- 缺口：LMArena 快照适配器未建——Rows API 已核实（数据集 `lmarena-ai/leaderboard-dataset`，config=text，split=latest，11,320 行，发布日期 2026-11-22），直接读 parquet 需 pyarrow（标准库做不了）；Artificial Analysis 与 OpenRouter Rankings 等用户给 key 后再接。

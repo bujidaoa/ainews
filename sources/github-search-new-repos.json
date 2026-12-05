@@ -20,8 +20,8 @@
   },
   "verification": {
     "status": "unverified",
-    "checkedAt": null,
-    "note": "2026-12-05 调研：GitHub Search API（Trending 的替代，无官方 RSS/JSON）；查询窗口 created:>2026-12-01 为固定日期，需定期刷新；未认证限流 60 次/小时，按日拉取足够；首轮一次请求曾连接失败后重试成功，API 有波动。2026-12-05 collector --verify 多次失败（NETWORK_ERROR）：api.github.com 本身可达（curl 返回搜索限流余量），但本沙箱 urllib 连接被重置，加 token 验证也无效；需在 Altare 上复核后再启用。"
+    "checkedAt": "2026-12-05T12:00:00Z",
+    "note": "2026-12-05 调研：GitHub Search API（Trending 的替代，无官方 RSS/JSON）；查询窗口 created:>2026-12-01 为固定日期，需定期刷新；未认证限流 60 次/小时，按日拉取足够；首轮一次请求曾连接失败后重试成功，API 有波动。2026-12-05 collector --verify 多次失败（NETWORK_ERROR）：api.github.com 本身可达（curl 返回搜索限流余量），但本沙箱 urllib 连接被重置，加 token 验证也无效；需在 Altare 上复核后再启用。 Batch 3 (2026-12-05): Rechecked 2026-12-05: 4/4 fail in this sandbox (curl empty reply, urllib RemoteDisconnected; api.github.com root is fine, only /search/repositories is cut). Kept closed, pending Altare recheck. Also the query has a stale fixed date created:>2026-12-01."
   },
   "publication": {
     "status": "unknown",

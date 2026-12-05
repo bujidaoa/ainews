@@ -12,8 +12,8 @@
   },
   "verification": {
     "status": "unverified",
-    "checkedAt": null,
-    "note": "2026-12-05 调研：RSS 端点与科技首页均 401，返回 DataDome 拦截页。下一步需浏览器环境或研究 Reuters Agency / Google News RSS 替代。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。"
+    "checkedAt": "2026-12-05T12:00:00Z",
+    "note": "2026-12-05 调研：RSS 端点与科技首页均 401，返回 DataDome 拦截页。下一步需浏览器环境或研究 Reuters Agency / Google News RSS 替代。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。 Batch 3 (2026-12-05): Rechecked 2026-12-05: direct feed still 401 DataDome. Google News RSS alternative works (news.google.com/rss/search?q=Reuters+technology, 100 items, latest 2026-12-01) but was NOT enabled: 4-day lag and Google redirect links, not Reuters originals. Kept closed."
   },
   "publication": {
     "status": "unknown",

@@ -12,8 +12,8 @@
   },
   "verification": {
     "status": "unverified",
-    "checkedAt": null,
-    "note": "2026-12-05 调研：无可用更新流。npmjs.com/rss 403，blog.npmjs.org/rss 404；replicate.npmjs.com/_changes 只有包名+seq、无标题/时间，需两步方案（发现包名→逐包查 registry）或只注册重点单包。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。"
+    "checkedAt": "2026-12-05T12:00:00Z",
+    "note": "2026-12-05 调研：无可用更新流。npmjs.com/rss 403，blog.npmjs.org/rss 404；replicate.npmjs.com/_changes 只有包名+seq、无标题/时间，需两步方案（发现包名→逐包查 registry）或只注册重点单包。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。 Batch 3 (2026-12-05): Global npm update stream is infeasible: replicate _changes has seq+name only, ~1.5-4 changes/sec, 100k-300k/day, no version/time. Replaced by 5 per-package sources (npm-openai, npm-anthropic-ai-sdk, npm-langchain, npm-ai, npm-modelcontextprotocol-sdk). Kept closed."
   },
   "publication": {
     "status": "unknown",

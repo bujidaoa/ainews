@@ -12,8 +12,8 @@
   },
   "verification": {
     "status": "unverified",
-    "checkedAt": null,
-    "note": "2026-12-05 调研：官方 feed 通，10 条，但最新停在 2026-10-07，而博客实际已有 2026-11-10～12-02 的新文章，feed 滞后约 2 个月。暂不启用，需研究替代入口（博客页内嵌数据或搜索索引）。2026-12-05 collector --verify 技术上成功：10 条，最新 2026-10-07T07:00:00Z。但 feed 滞后约 2 个月（博客实际已有 11-12 月新文章），暂不启用，需研究替代入口。"
+    "checkedAt": "2026-12-05T12:00:00Z",
+    "note": "2026-12-05 调研：官方 feed 通，10 条，但最新停在 2026-10-07，而博客实际已有 2026-11-10～12-02 的新文章，feed 滞后约 2 个月。暂不启用，需研究替代入口（博客页内嵌数据或搜索索引）。2026-12-05 collector --verify 技术上成功：10 条，最新 2026-10-07T07:00:00Z。但 feed 滞后约 2 个月（博客实际已有 11-12 月新文章），暂不启用，需研究替代入口。 Batch 3 (2026-12-05): Rechecked 2026-12-05: feed still latest 2026-10-07 (~2 months stale); blog page HTML has no article data; llms.txt has titles+URLs but no dates; per-article .md.txt has Published but needs ~1,400 fetches; sitemap shards all HTTP 500. No better entry; kept closed."
   },
   "publication": {
     "status": "unknown",
