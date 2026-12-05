@@ -17,6 +17,7 @@ def request(source):
     ref=opts.get("credentialRef")
     if ref is not None:
         if not isinstance(ref,str) or not re.fullmatch(r"[A-Z][A-Z0-9_]*",ref) or not os.environ.get(ref): raise CollectionError("INVALID_CONFIG","credential unavailable")
+        if not a["endpoint"].startswith("https://"): raise CollectionError("INVALID_CONFIG","credentials require HTTPS")
         headers["Authorization"]="Bearer "+os.environ[ref]
     # Do not forward authentication to a redirected host.
     from urllib.request import build_opener,HTTPRedirectHandler
@@ -24,7 +25,7 @@ def request(source):
     class Redirect(HTTPRedirectHandler):
         def redirect_request(self,req,fp,code,msg,headers,newurl):
             if not is_url(newurl): raise CollectionError("HTTP_ERROR","invalid redirect")
-            if ref and urlsplit(req.full_url).netloc!=urlsplit(newurl).netloc: raise CollectionError("HTTP_ERROR","authenticated cross-host redirect blocked")
+            if ref and (urlsplit(req.full_url).netloc!=urlsplit(newurl).netloc or urlsplit(newurl).scheme!="https"): raise CollectionError("HTTP_ERROR","authenticated cross-host redirect blocked")
             return super().redirect_request(req,fp,code,msg,headers,newurl)
     deadline=time.monotonic()+25
     try:

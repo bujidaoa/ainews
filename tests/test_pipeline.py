@@ -70,3 +70,10 @@ class TestPipeline(unittest.TestCase):
         (root/"data/feed.json").write_text('{"schemaVersion":1,"sources":[],"items":[]}')
         build(root)
         self.assertTrue((root/"dist/data/feed.json").exists())
+
+    def test_stale_source_snapshot(self):
+        sources=Sources(self.root)
+        self.s["publication"]["status"]="restricted"
+        (self.root/"test-feed.json").write_text(json.dumps(self.s))
+        with self.assertRaises(ValueError):
+            export(sources,self.db,self.root/"feed.json")

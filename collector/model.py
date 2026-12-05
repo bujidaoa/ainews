@@ -29,4 +29,5 @@ def news(source_id,title,url,external_id=None,published=None,observed=None):
     url=normalize_url(url)
     ext=str(external_id).strip() if external_id is not None else ""
     ext=ext or url
+    if observed is not None and timestamp(observed)!=observed: raise ValueError("invalid observedAt")
     return {"id":hashlib.sha256((source_id+"\n"+ext).encode()).hexdigest(),"sourceId":source_id,"externalId":ext,"title":re.sub(r"\s+"," ",title).strip(),"url":url,"publishedAt":timestamp(published),"observedAt":observed or now()}

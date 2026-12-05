@@ -14,7 +14,7 @@ def atomic_json(path,data):
     finally: tmp.unlink(missing_ok=True)
 
 def export(sources,storage,path):
-    if sources.errors: raise ValueError("invalid source catalog; publication stopped")
+    sources.assert_unchanged()
     enabled=sources.list_enabled()
     if not enabled: return False
     public=[];items=[]
@@ -35,29 +35,29 @@ def git(repo,*args):
     if p.returncode: raise RuntimeError("git "+args[0]+" failed")
     return p.stdout.strip()
 
-def sync(repo,source_dir,snapshot):
+def sync(repo,sources,snapshot):
     repo=Path(repo); snapshot=Path(snapshot)
     if git(repo,"branch","--show-current")!="main": raise RuntimeError("publication requires main")
     if git(repo,"status","--porcelain"): raise RuntimeError("publication worktree must be clean")
     git(repo,"fetch","origin","main")
     git(repo,"merge","--ff-only","origin/main")
-    def manifest(folder):
-        return {f.name:f.read_bytes() for f in Path(folder).glob("*.json")}
-    if manifest(source_dir)!=manifest(repo/"sources"): raise RuntimeError("source configuration changed; reload collector")
-    # Never use an old snapshot after all sources have been disabled.
     from .sources import Sources
-    from .publisher import atomic_json
-    s=Sources(source_dir)
-    if s.errors or not s.list_enabled(): return
+    sources.assert_unchanged()
+    remote=Sources(repo/"sources")
+    if remote.errors or remote.list()!=sources.list(): raise RuntimeError("source configuration changed; reload collector")
+    if not sources.list_enabled(): return
     data=json.loads(snapshot.read_text(encoding="utf-8"))
-    if {x["id"] for x in data["sources"]}!={x["id"] for x in s.list_enabled()}: raise RuntimeError("stale source snapshot")
+    expected=[{k:s[k] for k in ("id","name","category","homepage")} for s in sorted(sources.list_enabled(),key=lambda x:x["id"])]
+    if data["sources"]!=expected: raise RuntimeError("stale source snapshot")
     dest=repo/"data/feed.json"
     if dest.exists():
         previous=json.loads(dest.read_text(encoding="utf-8"))
         if all(previous.get(k)==data.get(k) for k in ("schemaVersion","sources","items")):
+            sources.assert_unchanged()
             git(repo,"push","origin","main"); return
         if previous.get("items") and not data["items"]: raise RuntimeError("refusing empty replacement; review manually")
     atomic_json(dest,data)
     git(repo,"add","--","data/feed.json")
     git(repo,"commit","-m","data: refresh technology feeds","--","data/feed.json")
+    sources.assert_unchanged()
     git(repo,"push","origin","main")

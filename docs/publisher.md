@@ -2,7 +2,7 @@
 
 依赖：[Storage](storage.md)、[Sources](sources.md)、[总体架构](architecture.md)。版本 v0.1。
 
-Publisher 只读取已获准公开的来源和标准化数据，不采集、不改资讯。第一版生成单个 data/feed.json（schemaVersion=1，sources[]，items[]，generatedAt）。sources 仅含 id、name、category、homepage；items 仅含 id、sourceId、title、url、publishedAt、observedAt。按稳定顺序输出，内容未变化时不更新 generatedAt；仅来源明确停用或许可变化才主动排除该来源，配置加载异常时暂停发布以保护旧数据。
+Publisher 只读取已获准公开的来源和标准化数据，不采集、不改资讯。第一版生成单个 data/feed.json（schemaVersion=1，sources[]，items[]，generatedAt）。sources 仅含 id、name、category、homepage；items 仅含 id、sourceId、title、url、publishedAt、observedAt（公开字段取本地首次观察时间，以避免重复采集导致无意义发布）。按稳定顺序输出，内容未变化时不更新 generatedAt；仅来源明确停用或许可变化才主动排除该来源，配置加载异常时暂停发布以保护旧数据。
 
 GitHub 仓库中的 data/feed.json 为交付契约。Altare 运行目录独立于 Git 工作树，发布使用专用干净工作树。先 fetch/fast-forward，同步最新代码和配置；生成文件采用原子替换，只暂存 data/feed.json；提交后普通 push，不 force。若配置版本已变化则等待重新加载，不能用旧许可发布。失败时保留数据库及待发布提交；冲突人工处理，禁止自动覆盖远端代码。写权限限定目标仓库，凭据不入库。
 

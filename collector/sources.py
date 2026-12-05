@@ -54,6 +54,10 @@ class Sources:
             if f.stem!=key:
                 self.errors.append("filename mismatch: "+f.name); continue
             self._entries[key]=s
+    def assert_unchanged(self):
+        current=Sources(self.path)
+        if current.errors or self.errors or current.list()!=self.list():
+            raise ValueError("source configuration changed; restart collector")
     def list(self):
         import copy
         return copy.deepcopy(list(self._entries.values()))

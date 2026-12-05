@@ -1,4 +1,4 @@
-import time,logging
+import time,logging,subprocess
 from datetime import datetime,timezone,timedelta
 from .model import now
 from .publisher import export,sync
@@ -25,9 +25,9 @@ class Scheduler:
             try:
                 if not self.sources.list_enabled(): log.warning("no eligible sources; publication skipped"); return
                 export(self.sources,self.storage,self.snapshot)
-                if self.publish_repo: sync(self.publish_repo,self.sources.path,self.snapshot)
+                if self.publish_repo: sync(self.publish_repo,self.sources,self.snapshot)
                 self.last_publish=time.monotonic()
-            except (OSError,ValueError,RuntimeError,TimeoutError) as e:
+            except (OSError,ValueError,RuntimeError,TimeoutError,subprocess.TimeoutExpired) as e:
                 log.error("publication failed: %s",type(e).__name__)
     def run_loop(self):
         while True:
