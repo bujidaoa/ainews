@@ -1,0 +1,22 @@
+{
+  "id": "metr",
+  "name": "METR",
+  "category": "model-eval",
+  "homepage": "https://metr.org/",
+  "enabled": true,
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://metr.org/feed.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:11:43Z",
+    "note": "2026-12-05 调研：官方 RSS 2.0，107 条，最新 2026-12-01；feed 约 4.8MB，采集器响应上限已为此调到 8MB。2026-12-05 collector --verify 成功：107 条，最新原始发布时间 2026-12-01T08:00:00Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

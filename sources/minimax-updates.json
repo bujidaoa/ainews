@@ -1,0 +1,22 @@
+{
+  "id": "minimax-updates",
+  "name": "MiniMax Updates（第三方生成源）",
+  "category": "ai-company",
+  "homepage": "https://www.minimax.io/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://raw.githubusercontent.com/tedzards509/ai-blogs-rss/main/feeds/feed_minimax.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:11:53Z",
+    "note": "2026-12-05 调研：官网无 RSS（/rss.xml 307 回首页，/blog/rss.xml 404）；第三方抓取生成的公开 RSS，19 条，最新 2026-12-04（MiniMax M4），新鲜；与已启用的 anthropic/cohere 同一生成库，需定期复查停更。2026-12-05 collector --verify 成功：19 条，最新原始发布时间 2026-12-04T12:00:00Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "openrouter-models",
+  "name": "OpenRouter Models（新模型上架）",
+  "category": "model-eval",
+  "homepage": "https://openrouter.ai/models",
+  "enabled": true,
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "json-api",
+    "endpoint": "https://openrouter.ai/api/v1/models",
+    "options": {
+      "itemsPath": "data",
+      "mapping": {
+        "title": "name",
+        "externalId": "id",
+        "publishedAt": "created"
+      },
+      "urlTemplate": "https://openrouter.ai/{id}"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:11:44Z",
+    "note": "2026-12-05 调研：公开 API 无需 key，472 个模型全带 created（unix 秒）；详情页链接格式已核实为 openrouter.ai/<id>；价格变化需快照 diff，不在本源内。2026-12-05 collector --verify 成功：472 条，最新原始发布时间 2026-12-04T02:40:12Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

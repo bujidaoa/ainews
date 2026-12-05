@@ -1,0 +1,22 @@
+{
+  "id": "artificial-analysis",
+  "name": "Artificial Analysis",
+  "category": "model-eval",
+  "homepage": "https://artificialanalysis.ai/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://artificialanalysis.ai/articles",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 调研：无 RSS（/rss.xml、/feed.xml、/blog/rss.xml 均 404）；现行 API /api/v2/language/models/free 需注册 key（无 key 401），旧端点 /api/v2/data/llms/models 已 410 退役；文章列表页 /articles 有 150 篇（sitemap 含 lastmod 但无标题），需 HTML 列表适配器。保持关闭。2026-12-05 collector --verify 失败（PARSE_ERROR）：与调研结论一致，保持关闭。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "arc-prize",
+  "name": "ARC Prize",
+  "category": "model-eval",
+  "homepage": "https://arcprize.org/",
+  "enabled": true,
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://arcprize.org/feed.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:11:41Z",
+    "note": "2026-12-05 调研：官方 Atom，39 条，最新 2026-12-04；这是博客/公告 feed，排行榜本身需快照监测。2026-12-05 collector --verify 成功：39 条，最新原始发布时间 2026-12-04T00:00:00Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

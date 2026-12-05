@@ -1,0 +1,22 @@
+{
+  "id": "epoch-ai",
+  "name": "Epoch AI",
+  "category": "model-eval",
+  "homepage": "https://epoch.ai/",
+  "enabled": true,
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://epoch.ai/atom.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:11:42Z",
+    "note": "2026-12-05 调研：官方 Atom（/latest 页 link 标注），50 条，最新 2026-12-03；rss.xml、feed.xml 均 404，只有 /atom.xml 是对的。2026-12-05 collector --verify 成功：50 条，最新原始发布时间 2026-12-03T00:00:00Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

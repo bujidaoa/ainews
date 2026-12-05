@@ -1,0 +1,22 @@
+{
+  "id": "openrouter-rankings",
+  "name": "OpenRouter Rankings",
+  "category": "model-eval",
+  "homepage": "https://openrouter.ai/rankings",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://openrouter.ai/api/v1/datasets/rankings-daily",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 调研：官方 Data API 存在但必须带 key（任意有效 OpenRouter API key，无 key 401）；即使接通也是按日快照型，不产生新闻条目。保持关闭，待用户提供 key 后再接。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

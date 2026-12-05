@@ -1,0 +1,22 @@
+{
+  "id": "deepseek-updates",
+  "name": "DeepSeek Updates（第三方生成源）",
+  "category": "ai-company",
+  "homepage": "https://api-docs.deepseek.com/news",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://raw.githubusercontent.com/tedzards509/ai-blogs-rss/main/feeds/feed_deepseek_updates.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:11:54Z",
+    "note": "2026-12-05 调研：官网文档站新闻页无 RSS（多个路径 404）；第三方抓取生成的公开 RSS，25 条，最新 2026-11-13（约 3 周前）；与已启用的 anthropic/cohere 同一生成库，需定期复查停更。2026-12-05 collector --verify 成功：25 条，最新原始发布时间 2026-11-13T00:00:00Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

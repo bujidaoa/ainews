@@ -1,0 +1,22 @@
+{
+  "id": "swe-bench",
+  "name": "SWE-bench",
+  "category": "model-eval",
+  "homepage": "https://www.swebench.com/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.swebench.com/",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 调研：无 RSS/API；榜单 JSON 嵌在首页 <script id=\"leaderboard-data\"> 内，行自带 date（Verified 最新 2026-02-26），需新增“HTML 内嵌 JSON”适配器。保持关闭。2026-12-05 collector --verify 失败（PARSE_ERROR）：与调研结论一致，保持关闭。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

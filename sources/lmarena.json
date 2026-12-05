@@ -1,0 +1,22 @@
+{
+  "id": "lmarena",
+  "name": "LMArena",
+  "category": "model-eval",
+  "homepage": "https://lmarena.ai/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://lmarena.ai/leaderboard",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 调研：官网无 API、无 RSS（leaderboard 403，rss/feed 302 到首页）；官方数据在 HF 数据集 lmarena-ai/leaderboard-dataset，只有 parquet（需 pyarrow，纯标准库解析不了），Rows API 404；第三方镜像当日已空。只能快照监测，暂无条目型入口。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}
