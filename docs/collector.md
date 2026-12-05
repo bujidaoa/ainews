@@ -105,6 +105,7 @@ Adapter Registry 使用稳定的 adapter ID 查找实现，例如：
 | rss | RSS 与 Atom 订阅源 |
 | json-api | 具备共同响应映射能力的 JSON 接口 |
 | x-tech-trending | 需要专用解析的 X 科技热点来源 |
+| x-watch | X 指定账号监控（免费路径三级 fallback：FxTwitter 时间线 → 公开主页解析 → Syndication 时间线；只取原创，回复/转发/置顶不发出；每账号已见 ID 存 `<state-dir>/x-seen/`，首次只取 24h 内帖子） |
 
 上述标识仅为建议，不代表实际适配器已经实现或任何第三方接口已经验证。
 

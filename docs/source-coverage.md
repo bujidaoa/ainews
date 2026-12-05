@@ -190,9 +190,9 @@ HF 三个 API 响应无 URL 字段，采集器新增 `urlTemplate` 选项拼链�
 | lmarena | 官网无 API/RSS；官方数据只有 parquet | — | — | 未启用：只能快照监测（需解决 parquet 解析） |
 | livebench | 数据文件路径未定位 | — | — | 未启用：需从 JS 提取 releases 数组定位 ./data/&lt;release&gt;/ 路径 |
 
-### X 重点账号（本批 0 启用，研究结论）
+### X 重点账号（本批 0 启用，研究结论，已被 2026-12-05 的免费监控实现取代）
 
-不依赖用户个人凭据、不付费，目前没有可用的单账号时间线方式：TechTwitter 公开接口无单账号端点（`/api/tweets/user` 等路径 403，`llms-full.txt` 写明其他路径 401/404）；RSSHub 路由存在但公开实例不可用（302/Cloudflare 403），且需自托管 + 用户 X 登录 token；X 官方 API 自 2026 年 2 月起新用户按量付费（约 $0.005/读，200 账号/天约 $300/月）；Nitter 已死、xcancel 451、fxtwitter 无时间线端点。现有 X 覆盖仍为 TechTwitter 热点流。下一步三选一：接受现状；用户提供 X 小号 auth_token 自托管 RSSHub；付费走官方按量 API。需用户决策。
+当时结论：不依赖用户个人凭据、不付费，没有可用的单账号时间线方式（TechTwitter 无单账号端点、RSSHub 公开实例不可用、官方 API 按量付费、Nitter 已死、xcancel 451）。2026-12-05 用户明确需求为持续监控指定账号、1–5 分钟发现新帖后，重新核实了 Peeper（FxTwitter 时间线 + Syndication 备用）与 FreshRSS X Profiles（解析公开主页）两条免费路径并实测通过，随即实现并启用 11 个账号，见下文“X 账号监控”一节。
 
 ### AI 公司子入口拆分（3/3 启用）
 
@@ -218,13 +218,60 @@ HF 三个 API 响应无 URL 字段，采集器新增 `urlTemplate` 选项拼链�
 
 79 个已启用来源中 78 成功，仅 baidu-ai 一次 NETWORK_ERROR（百度侧偶发，下轮重试）。快照 1296 条；新来源快照数示例：axios 50、ithome 50、oschina 50、pypi-updates 50、the-register 50、wired 50、openrouter-models 50、cnbc-tech 30、geekpark 30、google-blog 20、hf-datasets 20、hf-spaces 20、techcrunch 20、google-ai-developers 16、xinzhiyuan 15、apple-newsroom 14、android-developers 12、arc-prize 1（30 天窗口内仅 1 条）、deepseek-updates 1、aider 0、roocode-releases 0（两源长期停更，快照为 0 属正常）。
 
+## X 账号监控（2026-12-05，免费路径，11/13 启用）
+
+用户需求：持续监控指定 X 账号，新帖发布后 1–5 分钟内发现，交给 ainews 私人采集。实现：`collector/xwatch.py`，新适配器 `x-watch`（Python 标准库），来源配置 `sources/x-*.json`，轮询间隔 300 秒。
+
+### 三级 fallback（按顺序，任一成功即停）
+
+1. **FxTwitter 时间线**：`https://api.fxtwitter.com/2/profile/{handle}/statuses?count=20`，返回 14–21 条，含全文（长推文 `text` 即全文）、`created_timestamp`、媒体、回复/转发标记。
+2. **公开主页解析**：`https://x.com/{handle}`，取页面嵌入的时间线数据（FreshRSS X Profiles 的做法）：约 5 条最新原创 + 置顶帖；时间用 `created_at_ms`，长推文取 `note_tweet` 全文；置顶帖单独识别，永不作为新帖发出。
+3. **Syndication 时间线**：`https://syndication.twitter.com/srv/timeline-profile/screen-name/{handle}`，现返回 Next.js 页面，推文在 `__NEXT_DATA__` 的 `timeline.entries` 里（20 条）。
+
+只取原创：回复、转发一律过滤（FxTwitter 按 `replying_to`/`reposted_by`/作者判断，Syndication 按 `in_reply_to_status_id_str`/`retweeted`/`retweeted_status`/作者判断；公开主页嵌入数据本身只含原创）。标题去掉 t.co 短链；纯媒体帖标题记 `[图片]`/`[视频]`。
+
+### 去重与时间窗
+
+每账号已见推文 ID 持久化在 `<state-dir>/x-seen/<source-id>.json`（最新在前，上限 1000 个；verify 模式不写状态）。首次运行只输出 24 小时内的帖子（旧帖只记 ID 不输出），之后只输出未见过的新帖。连续失败靠 `states` 表的 failureCount 和调度日志看出来；任一级别返回 200 但解析出 0 条可用推文都算失败、继续走下一级，三级全失败则本次采集失败，绝不静默变空。
+
+### 首批账号与状态（2026-12-05 实测，`collector --verify` 全部通过）
+
+| 账号 | 实际生效的级别 | 最新帖（UTC） | 首次采集 24h 内 |
+| --- | --- | --- | --- |
+| OpenAI | FxTwitter（当日早些时候多次 404，时通时断）/ 公开主页 | 2026-12-03 20:00 | 0 条（正常，最新帖已超 24h） |
+| OpenAIDevs | 公开主页（FxTwitter 404） | 2026-12-04 23:36 | 1 条 |
+| OpenAINewsroom | 公开主页（FxTwitter 404） | 2026-11-16 | 0 条（发帖稀疏，正常） |
+| ChatGPT | FxTwitter / 公开主页 | 2026-12-04 18:30 | 1 条 |
+| AnthropicAI | FxTwitter / 公开主页 | 2026-12-04 19:21 | 1 条 |
+| deepseek_ai | FxTwitter / 公开主页 | 2026-11-13 | 0 条（近三周未发帖，正常） |
+| GoogleDeepMind | FxTwitter / 公开主页 | 2026-12-04 20:27 | 1 条 |
+| xAI | 公开主页（FxTwitter 500） | 2026-12-04 18:06 | 1 条 |
+| MistralAI | FxTwitter / 公开主页 | 2026-12-04 16:00 | 1 条 |
+| perplexity_ai | FxTwitter / 公开主页 | 2026-12-04 18:40 | 0 条（24h 内新帖均为转发，已按规则过滤，正常） |
+| Cohere | FxTwitter / 公开主页 | 2026-12-04 23:04 | 1 条 |
+
+未启用：
+
+- **ChatGPTapp**：FxTwitter 404、公开主页 HTTP 404（User Profile Not Found）、Syndication 429；账号已不存在（独立来源证实 @ChatGPTapp returns "user not found"），ChatGPT 官方账号现为 @ChatGPT（已启用 x-chatgpt）。
+- **DeepSeek**：该 handle 不存在；实测有效 handle 为 deepseek_ai（已启用 x-deepseek）。
+- **MetaAI（@metaai）**：账号存在（AI at Meta），但三级均无可用时间线数据（FxTwitter 200 但结果为空，公开主页 0 条目，Syndication 429）；两次复测一致，待 Altare 复核。
+
+### 已知限制
+
+- **公开主页每刷约 5 条**：高频账号突发连发会漏；轮询间隔 300 秒、窗口 5 条，日均 1–3 条的账号基本安全。
+- **FxTwitter 对部分账号 404/500，且同一账号时通时断**（OpenAI 当日多次 404 后又通，perplexity_ai 也出现过一次 404）：靠主备切换兜底，失败即切公开主页；需逐账号监控成功率。
+- **限流风险**：Syndication 在本沙箱出口 IP 上持续 429（限额 30 次/窗口）；50–200 账号规模下必须错峰、退避；当前 11 个账号、300 秒间隔、顺序调度自然错峰。
+- **格式漂移**：X 约 6 周内改过两次公开主页嵌入格式；解析失败会报 PARSE_ERROR 而不是静默变空，但格式一变就需要跟进修解析器。
+- **Peeper 无开源协议**：只参考了它的接口形态与去重语义，未搬运代码；适配器为 Python 标准库重写。
+- **官方 API 未接**：xwatch（MIT，Bearer Token + since_id）已核实可用，Activity API `post.create` 也已核实可用；当前免费路径够用，官方 API 只作为以后重要账号补偿或免费路径挂掉时的兜底，需要用户提供可用 X 账号 + 开发者 App Bearer Token + 绑卡（@musex 仍卡注册 403）。
+
 ## 下一批清单（剩余 P0）
 
 - **开源生态收尾**：GitHub Trending（需 HTML 抓取适配器）、npm（两步方案或重点单包）、Docker Hub 单镜像标签（需逐镜像注册）、重点项目 Releases（按需逐个加）
 - **互联网公司博客收尾**：Uber Engineering（解析首页 HTML 或 RSSHub）、Chrome Developers（feed 滞后，研究替代入口）、Chromium Blog（低频复查是否恢复更新）
 - **科技新闻媒体收尾**：VentureBeat（换 IP/延时重测）、Semafor（Sanity 后端/API 或 RSSHub）、Reuters（浏览器环境或 Google News 替代）、机器之心/36氪/虎嗅/品玩/财联社/科创板日报（分析首页 JS 真实接口或 RSSHub 路由）
 - **模型评测收尾**：HTML 列表适配器（Terminal-Bench /news、Artificial Analysis /articles）、HTML 内嵌 JSON 适配器（SWE-bench）、Artificial Analysis 与 OpenRouter Rankings 的 key（需用户提供）、LMArena/LiveBench 快照监测方案（parquet 解析、数据路径定位）
-- **社交媒体 X 重点账号**：三选一待用户决策（接受现状 / 提供 X 小号 auth_token 自托管 RSSHub / 付费官方按量 API）
+- **社交媒体 X 重点账号**：免费监控已实现并启用 11 个账号（见上节）；后续按地图继续加账号（每加一个都要实测验证）；MetaAI 待 Altare 复核；官方 API（xwatch / Activity API）作为以后重要账号补偿，待 @musex 账号与 Bearer Token 就绪
 - **AI 公司子入口继续拆**：OpenAI Research、Anthropic 子入口等暂无 feed 的，定期复查官方是否新增 RSS；中国公司继续按地图研究微信公众号、官方 X、开放平台
 - **待复查**：第三方生成源（anthropic、cohere、minimax、deepseek）的可用性；microsoft-ai 的 wp-json 入口；baidu-ai 的 pubTime 时区（publishedAt 目前为 null）；aider、roocode 若长期停更可考虑停用；apache-news、github-search-new-repos 在 Altare 上复核
 - **P1 方向**：云计算与基础设施、编程语言与框架、AI 应用、技术社区、学术研究、科技商业、网络与 AI 安全、政策与监管（见地图）
