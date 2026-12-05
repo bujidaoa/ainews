@@ -84,6 +84,25 @@ class TestPipeline(unittest.TestCase):
         finally:
             server.shutdown()
             server.server_close()
+    def test_json_url_template_and_unix_time(self):
+        from collector.adapters import JSONAPI, CollectionError
+        self.s["acquisition"].update(adapter="json-api",options={"itemsPath":"","mapping":{"title":"modelId","externalId":"id","publishedAt":"created"},"urlTemplate":"https://example.com/models/{id}"})
+        r=Collector(lambda s:b'[{"modelId":"Qwen/Qwen4","id":"qwen/qwen4","created":1796428800}]').collect(self.s)
+        self.assertEqual(r["status"],"success")
+        self.assertEqual(r["items"][0]["url"],"https://example.com/models/qwen/qwen4")
+        self.assertEqual(r["items"][0]["publishedAt"],"2026-12-05T00:00:00Z")
+        # A row whose template field is missing is skipped with a warning.
+        r=Collector(lambda s:b'[{"modelId":"Qwen/Qwen4","id":"qwen/qwen4","created":1796428800},{"modelId":"NoId","created":1796428800}]').collect(self.s)
+        self.assertEqual(r["status"],"success")
+        self.assertEqual(len(r["items"]),1)
+        self.assertTrue(r["warnings"])
+        self.s["acquisition"]["options"]["urlTemplate"]="ftp://example.com/{id}"
+        with self.assertRaises(CollectionError):
+            JSONAPI().validate_options(self.s)
+        self.s["acquisition"]["options"].pop("urlTemplate")
+        self.s["acquisition"]["options"]["mapping"].pop("url",None)
+        with self.assertRaises(CollectionError):
+            JSONAPI().validate_options(self.s)
     def test_invalid_and_due(self):
         (self.source_dir/"bad.json").write_text("{")
         sources=Sources(self.source_dir)

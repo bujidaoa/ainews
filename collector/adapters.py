@@ -6,6 +6,8 @@ from xml.etree import ElementTree as ET
 from .model import news,now
 from .sources import is_url
 
+MAX_RESPONSE_BYTES=8*1024*1024
+
 class CollectionError(Exception):
     def __init__(self,code,message,retryable=False,retry_after=None):
         super().__init__(message)
@@ -37,13 +39,13 @@ def request(source):
                 part=r.read(65536)
                 if not part: break
                 size+=len(part)
-                if size>4*1024*1024: raise CollectionError("INVALID_DATA","response exceeds limit")
+                if size>MAX_RESPONSE_BYTES: raise CollectionError("INVALID_DATA","response exceeds limit")
                 chunks.append(part)
             raw=b"".join(chunks)
             if "gzip" in encoding:
                 try: raw=gzip.decompress(raw)
                 except (OSError,EOFError,ValueError): raise CollectionError("PARSE_ERROR","invalid gzip response") from None
-                if len(raw)>4*1024*1024: raise CollectionError("INVALID_DATA","response exceeds limit")
+                if len(raw)>MAX_RESPONSE_BYTES: raise CollectionError("INVALID_DATA","response exceeds limit")
             return raw
     except HTTPError as e:
         if e.code==429:
@@ -108,17 +110,33 @@ def field(obj,path):
         obj=obj.get(part)
     return obj
 
+def render_url(template,entry):
+    missing=False
+    def repl(match):
+        nonlocal missing
+        v=field(entry,match.group(1))
+        if v is None or (isinstance(v,str) and not v.strip()): missing=True; return ""
+        return str(v).strip()
+    url=re.sub(r"\{([A-Za-z0-9_.]+)\}",repl,template)
+    return url if not missing else None
+
 class JSONAPI:
     id="json-api"
     def validate_options(self,source):
         o=source["acquisition"].get("options",{})
         m=o.get("mapping",{})
-        if not isinstance(m,dict) or not all(isinstance(m.get(k),str) and m[k] for k in ("title","url")) or not isinstance(o.get("itemsPath",""),str) or any(k in m and not isinstance(m[k],str) for k in ("externalId","publishedAt")): raise CollectionError("INVALID_CONFIG","invalid JSON mapping")
+        t=o.get("urlTemplate")
+        if t is not None and (not isinstance(t,str) or not t.startswith("https://") or "{" not in t): raise CollectionError("INVALID_CONFIG","invalid urlTemplate")
+        if not isinstance(m,dict) or not isinstance(m.get("title"),str) or not m["title"] or (t is None and (not isinstance(m.get("url"),str) or not m["url"])) or not isinstance(o.get("itemsPath",""),str) or any(k in m and not isinstance(m[k],str) for k in ("url","externalId","publishedAt")): raise CollectionError("INVALID_CONFIG","invalid JSON mapping")
     def fetch(self,source,fetch):
         o=source["acquisition"].get("options",{}); m=o["mapping"]
+        template=o.get("urlTemplate")
         try: data=json.loads(fetch(source))
         except (ValueError,UnicodeError): raise CollectionError("PARSE_ERROR","invalid JSON") from None
         entries=field(data,o.get("itemsPath",""))
         if not isinstance(entries,list): raise CollectionError("PARSE_ERROR","JSON items not a list")
-        rows=[tuple(field(e,m[k]) if k in m else None for k in ("title","url","externalId","publishedAt")) for e in entries]
+        rows=[]
+        for e in entries:
+            url=render_url(template,e) if template else (field(e,m["url"]) if "url" in m else None)
+            rows.append((field(e,m["title"]) if "title" in m else None,url,field(e,m["externalId"]) if "externalId" in m else None,field(e,m["publishedAt"]) if "publishedAt" in m else None))
         return make_items(source,rows)

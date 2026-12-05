@@ -7,6 +7,11 @@ from .sources import is_url
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
 def timestamp(value):
+    if isinstance(value,bool): return None
+    if isinstance(value,(int,float)):
+        try: d=datetime.fromtimestamp(value,tz=timezone.utc)
+        except (ValueError,OverflowError,OSError): return None
+        return d.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
     if not isinstance(value,str) or not value.strip(): return None
     try:
         try: d=datetime.fromisoformat(value.replace("Z","+00:00"))
