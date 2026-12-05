@@ -27,6 +27,7 @@ X 热点配置依据 [Tech Twitter 公开接口文档](https://www.techtwitter.c
 - **openai-news**：`--verify` 成功，1446 条，最新 2026-12-04T16:00:00Z；临时 `--once` 入库验证通过（1446 条采集，30 天保留期后留存 84 条，快照每来源上限 50 条）。许可：`unknown`。OpenAI Terms of Use（https://openai.com/policies/terms-of-use/，2026-01-01 生效）未给出公开聚合授权，且禁止“Automatically or programmatically extract data”，无 RSS 转载例外。保持 `enabled=false`。
 - **github-blog**：`--verify` 成功，10 条，最新 2026-12-02T18:30:34Z；临时 `--once` 入库验证通过（10 条全部入库并进入快照）。许可：`unknown`。GitHub Terms of Service（https://docs.github.com/en/site-policy/github-terms/github-terms-of-service，2026-04-27 生效）中 D.4–D.8 的许可是用户就自己上传的内容授予 GitHub 及其他用户的，官方博客内容不属于用户内容，未找到第三方公开聚合授权。保持 `enabled=false`。
 - **cloudflare-blog**：`--verify` 成功，20 条，最新 2026-12-03T12:13:29Z；临时 `--once` 入库验证通过（20 条采集，30 天保留期后留存 19 条）。许可：`restricted`。Cloudflare Terms of Use（https://www.cloudflare.com/website-terms/，2025-08-01 生效）§6：“Except as expressly authorized by Cloudflare you may not make use of the Materials”，未授予的权利全部保留；未找到公开聚合的明示授权。保持 `enabled=false`。
+- **huggingface-blog**：`--verify` 成功，928 条，最新 2026-12-04T15:30:06Z；临时 `--once` 入库验证通过（928 条采集，30 天保留期后留存 32 条）。许可：`restricted`。Hugging Face Terms of Service（https://huggingface.co/terms-of-service，2022-09-15 生效）明确禁止未经书面许可转载其专有内容：“You may not alter, reproduce, republish, license any of our proprietary materials, unless we expressly give you a written permission to do so.”保持 `enabled=false`。
 
 ## 下一次验收
 

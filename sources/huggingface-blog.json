@@ -12,11 +12,12 @@
   },
   "verification": {
     "status": "verified",
-    "checkedAt": "2026-12-05T06:33:31Z",
-    "note": "GitHub Actions Source Probe #47489529657 实际获取并解析 928 条，最近原始发布时间 2026-12-04T15:30:06Z。响应及更新时效满足初步接入验证。尚未在 Altare 复测。"
+    "checkedAt": "2026-12-05T06:55:00Z",
+    "note": "GitHub Actions Source Probe #47489529657 实际获取并解析 928 条，最近原始发布时间 2026-12-04T15:30:06Z。响应及更新时效满足初步接入验证。2026-12-05 本地复测成功（928 条，最新 2026-12-04T15:30:06Z）。尚未在 Altare 复测。"
   },
   "publication": {
-    "status": "unknown",
-    "evidence": null
+    "status": "restricted",
+    "evidence": "https://huggingface.co/terms-of-service",
+    "note": "2026-12-05 核查 Hugging Face Terms of Service（2022-09-15 生效）：“You may not alter, reproduce, republish, license any of our proprietary materials, unless we expressly give you a written permission to do so.”博客属其专有内容，无书面许可。保持 enabled=false。"
   }
 }
