@@ -1,4 +1,4 @@
-import gzip, json, os, re, socket, time
+import gzip, http.client, json, os, re, socket, time
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError,URLError
 from urllib.parse import urljoin
@@ -14,6 +14,16 @@ class CollectionError(Exception):
         self.code=code;self.retryable=retryable;self.retry_after=retry_after
 
 def request(source):
+    last=None
+    for attempt in range(3):
+        try: return _request_once(source)
+        except CollectionError as e:
+            if e.code in ("NETWORK_ERROR","TIMEOUT") and attempt<2:
+                last=e; time.sleep(1+attempt); continue
+            raise
+    raise last
+
+def _request_once(source):
     a=source["acquisition"]; opts=a.get("options",{})
     headers={"User-Agent":"AINews/0.1 (public technology feed aggregator)","Accept":"application/rss+xml, application/atom+xml, application/json, text/xml, */*","Accept-Encoding":"gzip"}
     ref=opts.get("credentialRef")
@@ -60,6 +70,8 @@ def request(source):
         raise CollectionError("TIMEOUT","network timeout",True) from None
     except URLError:
         raise CollectionError("NETWORK_ERROR","network request failed",True) from None
+    except http.client.HTTPException:
+        raise CollectionError("NETWORK_ERROR","network request failed",True) from None
 
 def tag(e): return e.tag.rsplit("}",1)[-1]
 def children(e,name): return [x for x in e if tag(x)==name]
@@ -88,7 +100,9 @@ class RSS:
         raw=fetch(source)
         if re.search(br"<!\s*(DOCTYPE|ENTITY)",raw,re.I): raise CollectionError("PARSE_ERROR","XML declarations disallowed")
         try: root=ET.fromstring(raw)
-        except ET.ParseError: raise CollectionError("PARSE_ERROR","invalid XML") from None
+        except ET.ParseError:
+            try: root=ET.fromstring(raw.decode("utf-8",errors="replace"))
+            except ET.ParseError: raise CollectionError("PARSE_ERROR","invalid XML") from None
         if tag(root)=="rss":
             channels=children(root,"channel")
             if len(channels)!=1: raise CollectionError("PARSE_ERROR","missing RSS channel")

@@ -103,6 +103,13 @@ class TestPipeline(unittest.TestCase):
         self.s["acquisition"]["options"]["mapping"].pop("url",None)
         with self.assertRaises(CollectionError):
             JSONAPI().validate_options(self.s)
+    def test_rss_lossy_utf8(self):
+        # A feed with a corrupt UTF-8 byte still parses; the bad byte is replaced.
+        broken = b"""<rss version="2.0"><channel><title>Test</title><item><guid>one</guid><title>Example</title><link>https://example.com/news</link><description>ok\xe6\xe2\x80\xa6tail</description><pubDate>Sat, 05 Dec 2026 01:00:00 GMT</pubDate></item></channel></rss>"""
+        r = Collector(lambda s: broken).collect(self.s)
+        self.assertEqual(r["status"], "success")
+        self.assertEqual(len(r["items"]), 1)
+        self.assertEqual(r["items"][0]["title"], "Example")
     def test_invalid_and_due(self):
         (self.source_dir/"bad.json").write_text("{")
         sources=Sources(self.source_dir)
