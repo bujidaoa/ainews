@@ -19,13 +19,13 @@
     }
   },
   "verification": {
-    "status": "unverified",
-    "checkedAt": null,
-    "note": "按公开接口文档 https://www.techtwitter.com/llms-full.txt 配置字段；未实测接口响应。"
+    "status": "verified",
+    "checkedAt": "2026-12-05T06:55:04Z",
+    "note": "2026-12-05 首次本地实测成功：接口返回 20 条真实推文，最新发布时间 2026-12-05T05:57:10Z，headline/x_url/x_post_id/posted_at 映射与配置一致。仅验证本次获取与解析成功，不代表公开许可。"
   },
   "publication": {
-    "status": "unknown",
-    "evidence": null,
-    "note": "公开文档明确限制批量导出；持续聚合与公开再发布需要确认许可，当前禁止常规采集。"
+    "status": "restricted",
+    "evidence": "https://www.techtwitter.com/llms-full.txt",
+    "note": "2026-12-05 核查公开接口文档：明确写明“Not for AI training or bulk export”，且返回的是 Tech Twitter 的衍生字段、非推文原文，原文须按 X 条款获取；定时拉取并在公开站点持续展示属于批量导出/再发布，不满足公开条件。保持 enabled=false。"
   }
 }
