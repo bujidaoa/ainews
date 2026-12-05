@@ -1,0 +1,22 @@
+{
+  "id": "semafor",
+  "name": "Semafor",
+  "category": "tech-media",
+  "homepage": "https://www.semafor.com/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.semafor.com/rss",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 调研：/rss、/feed、/feed.xml、/tech/rss、/tech/feed 全部 404；首页内无 RSS 声明。下一步研究其 Sanity 后端/API 或 RSSHub 路由。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

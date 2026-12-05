@@ -1,0 +1,22 @@
+{
+  "id": "venturebeat",
+  "name": "VentureBeat",
+  "category": "tech-media",
+  "homepage": "https://venturebeat.com/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://venturebeat.com/feed/",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 调研：主 feed 两次均 429（疑似限流/反爬）；分类 feed /category/ai/feed/ 200 但条目最新停在 2026-08-27，与 lastBuildDate 2026-12-05 矛盾，疑似停更/缓存异常。下一步换 IP/延时重测主 feed，或核查站内 AI 列表页。保持关闭。2026-12-05 collector --verify 失败（RATE_LIMITED）：与调研结论一致，保持关闭。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "xinzhiyuan",
+  "name": "新智元",
+  "category": "tech-media",
+  "homepage": "https://www.aiera.com.cn/",
+  "enabled": true,
+  "intervalSeconds": 900,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://aiera.com.cn/feed/",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:16:33Z",
+    "note": "2026-12-05 调研：官方 RSS（/rss 跳到 /feed/），15 条，最新 2026-12-05；域名是 aiera.com.cn；摘要式。2026-12-05 collector --verify 成功：15 条，最新原始发布时间 2026-12-05T00:03:55Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

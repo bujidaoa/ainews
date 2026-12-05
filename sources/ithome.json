@@ -1,0 +1,22 @@
+{
+  "id": "ithome",
+  "name": "IT之家",
+  "category": "tech-media",
+  "homepage": "https://www.ithome.com/",
+  "enabled": true,
+  "intervalSeconds": 900,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.ithome.com/rss/",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:10:44Z",
+    "note": "2026-12-05 调研：官方 RSS，60 条，最新 2026-12-05。2026-12-05 collector --verify 成功：60 条，最新原始发布时间 2026-12-05T07:49:17Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

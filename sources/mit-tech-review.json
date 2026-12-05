@@ -1,0 +1,22 @@
+{
+  "id": "mit-tech-review",
+  "name": "MIT Technology Review",
+  "category": "tech-media",
+  "homepage": "https://www.technologyreview.com/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.technologyreview.com/feed/",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:10:16Z",
+    "note": "2026-12-05 调研：官方 RSS，10 条，最新 2026-12-04。2026-12-05 collector --verify 成功：10 条，最新原始发布时间 2026-12-04T13:10:00Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

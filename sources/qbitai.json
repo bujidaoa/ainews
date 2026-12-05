@@ -1,0 +1,22 @@
+{
+  "id": "qbitai",
+  "name": "量子位",
+  "category": "tech-media",
+  "homepage": "https://www.qbitai.com/",
+  "enabled": true,
+  "intervalSeconds": 900,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.qbitai.com/feed",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:10:32Z",
+    "note": "2026-12-05 调研：官方 RSS（/rss 跳到 /feed），10 条，最新 2026-12-04；摘要式，无 content:encoded。2026-12-05 collector --verify 成功：10 条，最新原始发布时间 2026-12-04T06:37:47Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

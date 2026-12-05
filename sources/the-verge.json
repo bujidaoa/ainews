@@ -1,0 +1,22 @@
+{
+  "id": "the-verge",
+  "name": "The Verge",
+  "category": "tech-media",
+  "homepage": "https://www.theverge.com/",
+  "enabled": true,
+  "intervalSeconds": 900,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.theverge.com/rss/index.xml",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:10:13Z",
+    "note": "2026-12-05 调研：官方 Atom，10 条，最新 2026-12-05。2026-12-05 collector --verify 成功：10 条，最新原始发布时间 2026-12-04T23:32:35Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

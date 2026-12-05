@@ -1,0 +1,22 @@
+{
+  "id": "cls",
+  "name": "财联社",
+  "category": "tech-media",
+  "homepage": "https://www.cls.cn/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.cls.cn/rss",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 调研：/rss 404；猜测的电报接口与 /api/article/list 均 404。下一步分析首页 Next.js 数据/真实接口（与科创板日报同属 cls.cn 体系，可一起研究）。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

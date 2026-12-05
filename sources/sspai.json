@@ -1,0 +1,22 @@
+{
+  "id": "sspai",
+  "name": "少数派",
+  "category": "tech-media",
+  "homepage": "https://sspai.com/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://sspai.com/feed",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:11:03Z",
+    "note": "2026-12-05 调研：官方 RSS，10 条，最新 2026-12-04；摘要式。2026-12-05 collector --verify 成功：10 条，最新原始发布时间 2026-12-04T10:39:05Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

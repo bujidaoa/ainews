@@ -1,0 +1,22 @@
+{
+  "id": "jiqizhixin",
+  "name": "机器之心",
+  "category": "tech-media",
+  "homepage": "https://www.jiqizhixin.com/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.jiqizhixin.com/rss",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 调研：/rss 返回 200 但为 HTML 并跳到 /data-service；/feed 404；/api/v1/articles 仅 5 条占位数据（title-xxx 非真实文章）。下一步分析首页 JS 调用的真实文章列表接口。保持关闭。2026-12-05 collector --verify 失败（PARSE_ERROR）：与调研结论一致，保持关闭。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "axios",
+  "name": "Axios",
+  "category": "tech-media",
+  "homepage": "https://www.axios.com/",
+  "enabled": true,
+  "intervalSeconds": 900,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.axios.com/feeds/feed.rss",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:10:23Z",
+    "note": "2026-12-05 调研：官方 RSS（跳到 api.axios.com/feed/），100 条，最新 2026-12-05；注意这是 Axios 全站 feed，非科技专属。2026-12-05 collector --verify 成功：100 条，最新原始发布时间 2026-12-05T05:08:35Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

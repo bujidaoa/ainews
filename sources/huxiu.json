@@ -1,0 +1,22 @@
+{
+  "id": "huxiu",
+  "name": "虎嗅",
+  "category": "tech-media",
+  "homepage": "https://www.huxiu.com/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.huxiu.com/rss",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 调研：/rss、/feed、/rss/article 均 404；feed.huxiu.com 直接 403；猜测的 /api/article/list 404。下一步分析首页 JS 的真实列表接口或 RSSHub 路由。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

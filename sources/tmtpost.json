@@ -1,0 +1,22 @@
+{
+  "id": "tmtpost",
+  "name": "钛媒体",
+  "category": "tech-media",
+  "homepage": "https://www.tmtpost.com/",
+  "enabled": true,
+  "intervalSeconds": 900,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.tmtpost.com/rss",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:10:48Z",
+    "note": "2026-12-05 调研：官方 RSS，18 条，最新 2026-12-05；全文式，均有 content:encoded。2026-12-05 collector --verify 成功：18 条，最新原始发布时间 2026-12-05T07:28:11Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

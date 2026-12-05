@@ -1,0 +1,22 @@
+{
+  "id": "36kr",
+  "name": "36氪",
+  "category": "tech-media",
+  "homepage": "https://36kr.com/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://36kr.com/feed",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 调研：/feed 与 /api/search-column/mainsite、/api/newsflash 均返回同一份 HTML 验证页（JS 反爬挑战），无 RSS、无 JSON。下一步浏览器环境或 RSSHub 路由。保持关闭。2026-12-05 collector --verify 失败（PARSE_ERROR）：与调研结论一致，保持关闭。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

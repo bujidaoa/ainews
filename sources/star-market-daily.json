@@ -1,0 +1,22 @@
+{
+  "id": "star-market-daily",
+  "name": "科创板日报",
+  "category": "tech-media",
+  "homepage": "https://www.chinastarmarket.cn/",
+  "enabled": false,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.chinastarmarket.cn/rss",
+    "options": {}
+  },
+  "verification": {
+    "status": "unverified",
+    "checkedAt": null,
+    "note": "2026-12-05 调研：/rss、/feed、猜测的 /api/news/list 全部 404。下一步分析首页 JS 调用的真实列表接口（站内脚本引用 cdnjs.cls.cn，与财联社同体系）。保持关闭。2026-12-05 collector --verify 失败（HTTP_ERROR）：与调研结论一致，保持关闭。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

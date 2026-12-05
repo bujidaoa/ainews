@@ -1,0 +1,22 @@
+{
+  "id": "ifanr",
+  "name": "爱范儿",
+  "category": "tech-media",
+  "homepage": "https://www.ifanr.com/",
+  "enabled": true,
+  "intervalSeconds": 900,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.ifanr.com/feed",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:11:01Z",
+    "note": "2026-12-05 调研：官方 RSS，20 条，最新 2026-12-05；全文式，均有 content:encoded。2026-12-05 collector --verify 成功：20 条，最新原始发布时间 2026-12-05T04:00:48Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

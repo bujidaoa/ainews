@@ -1,0 +1,22 @@
+{
+  "id": "the-register",
+  "name": "The Register",
+  "category": "tech-media",
+  "homepage": "https://www.theregister.com/",
+  "enabled": true,
+  "intervalSeconds": 900,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.theregister.com/headlines.atom",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:10:18Z",
+    "note": "2026-12-05 调研：官方 Atom（301 到官方 API 端点），50 条，最新 2026-12-04。2026-12-05 collector --verify 成功：50 条，最新原始发布时间 2026-12-04T21:50:23Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "leiphone",
+  "name": "雷锋网",
+  "category": "tech-media",
+  "homepage": "https://www.leiphone.com/",
+  "enabled": true,
+  "intervalSeconds": 900,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.leiphone.com/feed",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:10:40Z",
+    "note": "2026-12-05 调研：官方 RSS，20 条，最新 2026-12-05；与 AI 科技评论同一入口，不重复注册。2026-12-05 collector --verify 成功：20 条，最新原始发布时间 2026-12-04T15:08:00Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

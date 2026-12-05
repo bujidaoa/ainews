@@ -1,0 +1,22 @@
+{
+  "id": "oschina",
+  "name": "开源中国",
+  "category": "tech-media",
+  "homepage": "https://www.oschina.net/",
+  "enabled": true,
+  "intervalSeconds": 900,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.oschina.net/news/rss",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:11:11Z",
+    "note": "2026-12-05 调研：官方 RSS（注意 /rss 404，只能用 /news/rss），50 条，最新 2026-12-04；摘要式。2026-12-05 collector --verify 成功：50 条，最新原始发布时间 2026-12-04T11:38:41Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

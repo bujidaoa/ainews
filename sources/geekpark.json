@@ -1,0 +1,22 @@
+{
+  "id": "geekpark",
+  "name": "极客公园",
+  "category": "tech-media",
+  "homepage": "https://www.geekpark.net/",
+  "enabled": true,
+  "intervalSeconds": 900,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.geekpark.net/rss",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:10:58Z",
+    "note": "2026-12-05 调研：官方 RSS，30 条，最新 2026-12-05；description 较长近全文。2026-12-05 collector --verify 成功：30 条，最新原始发布时间 2026-12-05T00:10:10Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

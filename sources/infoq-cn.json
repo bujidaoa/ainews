@@ -1,0 +1,22 @@
+{
+  "id": "infoq-cn",
+  "name": "InfoQ 中文",
+  "category": "tech-media",
+  "homepage": "https://www.infoq.cn/",
+  "enabled": true,
+  "intervalSeconds": 900,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.infoq.cn/feed",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:10:42Z",
+    "note": "2026-12-05 调研：官方 RSS，20 条，最新 2026-12-05；pubDate 时区标注疑似有误（实为北京时间），摘要式。2026-12-05 collector --verify 成功：20 条，最新原始发布时间 2026-12-05T11:09:13Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

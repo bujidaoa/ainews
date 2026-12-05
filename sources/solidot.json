@@ -1,0 +1,22 @@
+{
+  "id": "solidot",
+  "name": "Solidot",
+  "category": "tech-media",
+  "homepage": "https://www.solidot.org/",
+  "enabled": true,
+  "intervalSeconds": 900,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.solidot.org/index.rss",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:11:06Z",
+    "note": "2026-12-05 调研：官方 RSS，20 条，最新 2026-12-05；摘要式。2026-12-05 collector --verify 成功：20 条，最新原始发布时间 2026-12-04T17:06:06Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

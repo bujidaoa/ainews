@@ -1,0 +1,22 @@
+{
+  "id": "cnbc-tech",
+  "name": "CNBC Tech",
+  "category": "tech-media",
+  "homepage": "https://www.cnbc.com/technology/",
+  "enabled": true,
+  "intervalSeconds": 900,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-05T08:10:25Z",
+    "note": "2026-12-05 调研：官方科技频道 RSS，30 条，最新 2026-12-05；注意不要用 id/10000115，那是房产频道。2026-12-05 collector --verify 成功：30 条，最新原始发布时间 2026-12-05T06:00:01Z。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}
