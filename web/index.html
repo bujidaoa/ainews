@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AINews 全球科技信息聚合：官方博客、技术社区与科技热点。">
+<title>AINews · 科技信息聚合</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header><div class="header-inner"><div><p class="eyebrow">GLOBAL TECH FEEDS</p><h1>AINews<span> / 科技信息聚合</span></h1><p>来自科技公司与技术社区的最新动态。</p></div><a class="repo" href="https://github.com/itkdm/ainews">GitHub ↗</a></div></header>
+<main>
+<section class="status" aria-live="polite"><div><strong id="count">—</strong><span> 条资讯</span></div><div><strong id="sources-count">—</strong><span> 个已发布来源</span></div><p id="updated">正在加载数据…</p></section>
+<section class="filters" aria-label="筛选资讯">
+<label>搜索标题<input type="search" id="search" placeholder="搜索科技动态"></label>
+<label>分类<select id="category"><option value="">全部分类</option></select></label>
+<label>来源<select id="source"><option value="">全部来源</option></select></label>
+</section>
+<div class="section-head"><h2>最新动态</h2><span id="matches"></span></div>
+<p id="notice" role="status"></p>
+<div id="feeds" class="feeds"></div>
+</main>
+<footer>AINews · 只聚合必要信息，阅读完整内容请访问原文。</footer>
+</body></html>
