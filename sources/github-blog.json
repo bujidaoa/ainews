@@ -12,11 +12,12 @@
   },
   "verification": {
     "status": "verified",
-    "checkedAt": "2026-12-05T06:33:31Z",
-    "note": "GitHub Actions Source Probe #47489529657 实际获取并解析 10 条，最近原始发布时间 2026-12-02T18:30:34Z。响应及更新时效满足初步接入验证。尚未在 Altare 复测。"
+    "checkedAt": "2026-12-05T06:55:02Z",
+    "note": "GitHub Actions Source Probe #47489529657 实际获取并解析 10 条，最近原始发布时间 2026-12-02T18:30:34Z。响应及更新时效满足初步接入验证。2026-12-05 本地复测成功（10 条，最新 2026-12-02T18:30:34Z）。尚未在 Altare 复测。"
   },
   "publication": {
     "status": "unknown",
-    "evidence": null
+    "evidence": null,
+    "note": "2026-12-05 核查 GitHub Terms of Service（https://docs.github.com/en/site-policy/github-terms/github-terms-of-service，2026-04-27 生效）：D.4–D.8 的许可是用户就自己上传的内容授予 GitHub 及其他用户的，GitHub 官方博客内容不属于用户内容，未找到允许第三方公开聚合转载的授权。按保守策略保持 unknown、不启用。"
   }
 }

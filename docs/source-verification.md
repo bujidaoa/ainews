@@ -25,6 +25,7 @@ X 热点配置依据 [Tech Twitter 公开接口文档](https://www.techtwitter.c
 说明：上文链接的 Actions 运行记录在 `itkdm/ainews`（同一批提交的原始仓库）；本仓库为 `bujidaoa/ainews`。以下核查在本地执行，每条结论以来源官网条款或公开文档为准，只聚合标题+链接、不转载全文；查不到明确许可的保持 `unknown`、不启用。
 
 - **openai-news**：`--verify` 成功，1446 条，最新 2026-12-04T16:00:00Z；临时 `--once` 入库验证通过（1446 条采集，30 天保留期后留存 84 条，快照每来源上限 50 条）。许可：`unknown`。OpenAI Terms of Use（https://openai.com/policies/terms-of-use/，2026-01-01 生效）未给出公开聚合授权，且禁止“Automatically or programmatically extract data”，无 RSS 转载例外。保持 `enabled=false`。
+- **github-blog**：`--verify` 成功，10 条，最新 2026-12-02T18:30:34Z；临时 `--once` 入库验证通过（10 条全部入库并进入快照）。许可：`unknown`。GitHub Terms of Service（https://docs.github.com/en/site-policy/github-terms/github-terms-of-service，2026-04-27 生效）中 D.4–D.8 的许可是用户就自己上传的内容授予 GitHub 及其他用户的，官方博客内容不属于用户内容，未找到第三方公开聚合授权。保持 `enabled=false`。
 
 ## 下一次验收
 
