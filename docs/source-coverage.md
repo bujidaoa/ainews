@@ -270,8 +270,8 @@ HF 三个 API 响应无 URL 字段，采集器新增 `urlTemplate` 选项拼链�
 - **开源生态收尾**：GitHub Trending、npm 重点单包（openai、@anthropic-ai/sdk、langchain、ai、@modelcontextprotocol/sdk）、OpenClaw Releases 已于 Batch 3 接通；Docker Hub 单镜像标签（需逐镜像注册）仍待做
 - **互联网公司博客收尾**：Uber Engineering 已于 Batch 3 接通；Chrome Developers、Chromium Blog 仍无更好入口（见 Batch 3 未启用表）
 - **科技新闻媒体收尾**：Semafor、机器之心、虎嗅、品玩、财联社已于 Batch 3 接通；VentureBeat、36氪、Reuters、科创板日报仍未通（见 Batch 3 未启用表）
-- **模型评测收尾**：Terminal-Bench、Artificial Analysis、LiveBench 已于 Batch 3 接通；SWE-bench 适配器已通但榜单停更、保持关闭；LMArena 快照适配器待建（Rows API 已核实）；Artificial Analysis 与 OpenRouter Rankings 的 key（需用户提供）
-- **社交媒体 X 重点账号**：免费监控已实现并启用 11 个账号（见上节）；后续按地图继续加账号（每加一个都要实测验证）；MetaAI 待 Altare 复核；官方 API（xwatch / Activity API）作为以后重要账号补偿，待 @musex 账号与 Bearer Token 就绪
+- **模型评测收尾**：Terminal-Bench、Artificial Analysis、LiveBench 已于 Batch 3 接通，LMSYS 博客、Andon Labs 评测页已于 Batch 4 接通；SWE-bench 适配器已通但榜单停更、保持关闭；LMArena 快照适配器待建（Rows API 已核实）；Artificial Analysis 与 OpenRouter Rankings 的 key（需用户提供）
+- **社交媒体 X 重点账号**：免费监控已实现，Batch 4 后共 15 个账号（11 个公司官号 + Varun Mohan、Ryan Lee、MiniMax 官方、Andon Labs）；后续按地图继续加账号（每加一个都要实测验证）；MetaAI 待 Altare 复核；官方 API（xwatch / Activity API）作为以后重要账号补偿，待 @musex 账号与 Bearer Token 就绪
 - **AI 公司子入口继续拆**：OpenAI Research、Anthropic 子入口等暂无 feed 的，定期复查官方是否新增 RSS；中国公司继续按地图研究微信公众号、官方 X、开放平台；Microsoft Research 已于 Batch 3 接通
 - **待复查**：第三方生成源（anthropic、cohere、minimax、deepseek）已于 Batch 3 复查通过、均存活；microsoft-ai 的 feed 仍为空、已由 microsoft-research 替代；baidu-ai 的 pubTime 时区（publishedAt 目前为 null）；aider、roocode 若长期停更可考虑停用；apache-news、github-search-new-repos 在 Altare 上复核
 - **P1 方向**：云计算与基础设施、编程语言与框架、AI 应用、技术社区、学术研究、科技商业、网络与 AI 安全、政策与监管（见地图）
@@ -327,3 +327,37 @@ HF 三个 API 响应无 URL 字段，采集器新增 `urlTemplate` 选项拼链�
 
 - 新增 `html-list`（6 个 profile：github-trending、uber-engineering、terminal-bench、artificial-analysis、semafor、pingwest）、`html-embedded-json`（SWE-bench）、`npm-package`、`cls-telegraph`、`livebench`；RSS 加 `excludeTitlePattern`，JSONAPI 加 `dateFormat`/`dateTimezone`，`request()` 加 `accept` 选项，`model.timestamp` 接受 unix 秒数字字符串。
 - 缺口：LMArena 快照适配器未建——Rows API 已核实（数据集 `lmarena-ai/leaderboard-dataset`，config=text，split=latest，11,320 行，发布日期 2026-11-22），直接读 parquet 需 pyarrow（标准库做不了）；Artificial Analysis 与 OpenRouter Rankings 等用户给 key 后再接。
+
+## 第四批接入（Batch 4，2026-12-06）
+
+起因：2026-12-06 早报覆盖审计——已发 10 条里 7 条在快照内，MMM-Bench 在快照内（HN 链接）但筛选时没认出来，真正没采到的 3 条是 Antigravity 500 万（首发 Varun Mohan @_mohansolo 的 X 帖 12-06 06:05）、MiniMax M4.1（Ryan Lee 在 X 上披露）、SGLang 1.0.0（LMSYS 博客 + GitHub Release）。本批补的就是这三个缺口 + MMM-Bench 首发方 Andon Labs。
+
+质量指标：注册 154 个来源（146 + 8 新建），启用 115 个（107 + 8），未启用 39 个。本批 8 个候选全部验证通过、全部启用；测试 46 项全过（含 4 项新增）。
+
+### 本批启用（8 个）
+
+| 来源 | 适配器 | 实测条数 | 最新时间（UTC） | 备注 |
+| --- | --- | --- | --- | --- |
+| x-mohansolo | x-watch | 20 拉取，24h 内 1 条 | 2026-12-05 22:05 | 正是 Antigravity 500 万周活帖子（id 2129336314948681895） |
+| x-minimax | x-watch | 19 拉取，24h 内 0 条 | — | MiniMax 官方账号，真实 handle 是 MiniMax_AI（带下划线）；MiniMaxAI 404。24h 内无原创帖正常；FxTwitter 曾短暂 404，已知间歇性问题 |
+| x-minimax-ryanlee | x-watch | 17 拉取，24h 内 1 条 | 2026-12-05 12:14 | M4 发布感想帖；M4.1 在研由该账号在 X 上披露（12-05 搜索交叉核实）。一次 verify 曾因 FxTwitter 瞬时失败返回空，重试即成功 |
+| x-andonlabs | x-watch | 12 拉取，24h 内 0 条 | — | 时间线里含 MMM-Bench 发布帖（12 月 4 日，已超 24h） |
+| sglang-releases | rss | 10 | 2026-12-04 23:33 | v1.0.0 |
+| vllm-releases | rss | 10 | 2026-12-04 17:25 | v0.35.0rc1 |
+| lmsys-blog | html-list | 156 | 2026-12-04 | 无 RSS（/feed.xml 等全 404）；博客首页为 SvelteKit 内嵌 posts JSON，新增 profile lmsys；首采 156 条含完整归档，快照每来源 50 条上限 + 30 天保留期会截断 |
+| andonlabs-evals | html-list | 7 | —（无日期） | /evals 本身 404，首页 Evals 栏目即列表；新增 profile andonlabs；7 个评测均无日期（同 github-trending，新评测以新链接形式出现） |
+
+### 本批未启用
+
+无。8 个候选全部启用。
+
+### 新增适配器与缺口
+
+- html-list 新增 2 个 profile：lmsys（SvelteKit 内嵌 posts JSON）、andonlabs（首页 eval 卡片 + 导航菜单）。
+- 修掉的 2 个问题：① lmsys 首页 payload 是双重转义的 JSON（\\"slug\\"），解析前先把双反斜杠 collapse 再解转义引号；② andonlabs 的旧解析用未锚定的 `.*?` 配对链接与标题，把导航链接和页面后方的无关 `<h4>`（"Andon Market"）配到了一起，改为只在同一个 `<a>...</a>` 内找标题。
+- 缺口不变：LMArena 快照适配器未建（需 pyarrow）；Artificial Analysis 与 OpenRouter Rankings 等用户给 key 后再接。
+
+### 筛选教训（2026-12-06 早报审计）
+
+- **HN、Techmeme 这类标题信息量低的源，筛新闻时要点开看，不能只凭标题定级。**今早两例：MMM-Bench 的 HN 标题 "Make Me a Million-Bench: a benchmark where AIs build companies in the..." 看不出“15 家全亏”这个结果，筛选员没认出来；黄仁勋笔录 Techmeme 连发 8 条 transcript，筛选员只取了“不记得 138 次”那条，漏了 50%→25% 的许可费谈判细节（后由中文信源调研从原文里抠出来）。以后遇到 HN、Techmeme、X 科技热点这类聚合/转载标题，先点开原文再定级。
+- **X 监控只盯公司官号会漏产品负责人个人账号的首发。**Antigravity 500 万周活首发在负责人 Varun Mohan 的个人 X 帖，MiniMax M4.1 首发在 DevRel 负责人 Ryan Lee 的个人 X 帖，公司官号都没发。本批补了 4 个账号（负责人个人账号 + 评测机构官号）；以后加公司时，负责人/DevRel 的个人账号和公司官号一起评估。
