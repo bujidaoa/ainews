@@ -21,9 +21,13 @@ LMSYS = b"""<html><body><script>{\"posts\":[
 {\"slug\":\"2026-12-04-sglang-v1\",\"title\":\"Announcing SGLang v1.0\",\"author\":\"SGLang Team\",\"authorHtml\":\"SGLang Team\",\"date\":\"December 4, 2026\",\"previewImg\":\"/images/blog/sglang-v1/cover.png\"}
 ]}</script></body></html>"""
 
+# Live lmsys.org double-escapes the payload: \\"slug\\":\\"2026-...\\"
+LMSYS_ESCAPED = b"""<html><body><script>{\\"posts\\":[{\\"slug\\":\\"2026-12-04-sglang-v1\\",\\"title\\":\\"Announcing SGLang v1.0\\",\\"author\\":\\"SGLang Team\\",\\"date\\":\\"December 4, 2026\\"}]}</script></body></html>"""
+
 ANDONLABS = b"""<html><body>
 <nav><ul><li><a href=\"/evals/mmm-bench\" class=\"group inline-flex items-center gap-2\"><span class=\"transition-opacity\">MMM-Bench</span></a></li>
 <li><a href=\"/evals/drone-bench\" class=\"group inline-flex items-center gap-2\"><span class=\"transition-opacity\">Drone-Bench</span></a></li></ul></nav>
+<section><h4 class=\"type-title\">Andon Market</h4><p>Not an eval; a title leak trap for the parser.</p></section>
 <section><h3>Evals</h3><div class=\"grid\">
 <a href=\"/evals/mmm-bench\" class=\"flex items-center gap-5\"><img src=\"/images/evals/mmm-bench/card.webp\" alt=\"MMM-Bench\"/><div><h4 class=\"type-title\">MMM-Bench</h4><p>Can AI agents build profitable businesses?</p></div></a>
 <a href=\"/evals/vending-bench-2\" class=\"flex items-center gap-5\"><img src=\"/images/evals/vending-bench-2/bg.webp\" alt=\"Vending-Bench\"/><div><h4 class=\"type-title\">Vending-Bench</h4><p>Can AI agents run vending machine businesses?</p></div></a>
@@ -40,6 +44,15 @@ class TestBatch4Profiles(unittest.TestCase):
         self.assertEqual(items[0]["publishedAt"], "2026-12-04T00:00:00Z")
         self.assertEqual(items[1]["title"], "Chatbot Arena 2026 Report")
         self.assertEqual(items[1]["publishedAt"], "2026-12-02T00:00:00Z")
+
+    def test_lmsys_double_escaped_live_payload(self):
+        items, _ = HtmlList().fetch(
+            source("html-list", "https://www.lmsys.org/blog/", {"profile": "lmsys"}),
+            fetch_fixture(LMSYS_ESCAPED))
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["title"], "Announcing SGLang v1.0")
+        self.assertEqual(items[0]["url"], "https://www.lmsys.org/blog/2026-12-04-sglang-v1")
+        self.assertEqual(items[0]["publishedAt"], "2026-12-04T00:00:00Z")
 
     def test_andonlabs_eval_cards_and_menu(self):
         items, _ = HtmlList().fetch(

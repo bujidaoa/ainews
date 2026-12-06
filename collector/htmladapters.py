@@ -94,10 +94,13 @@ def _profile_lmsys(text, base):
     # {"slug":"2026-12-04-sglang-v1","title":"Announcing SGLang v1.0",
     #  "author":"SGLang Team","date":"December 4, 2026",...}.
     # No RSS exists (all /feed.xml, /blog/rss.xml etc. 404 as of 2026-12-06).
+    # The live page double-escapes the payload (\\"slug\\":...), so unescape
+    # backslashes then quotes before matching.
+    un = text.replace("\\\\", "\\").replace('\\"', '"')
     rows = []
     seen = set()
     for slug, title, date in re.findall(
-            r'"slug":"([^"]+)","title":"((?:[^"\\]|\\.)*)".{0,600}?"date":"([^"]+)"', text):
+            r'"slug":"([^"]+)","title":"((?:[^"\\]|\\.)*)".{0,600}?"date":"([^"]+)"', un):
         if slug in seen:
             continue
         seen.add(slug)
@@ -114,20 +117,22 @@ def _profile_andonlabs(text, base):
     # /evals itself 404s (2026-12-06); the homepage is the effective list.
     # No dates anywhere on the page, so publishedAt is None (as with
     # github-trending): a new eval shows up as a new link.
+    # Title is searched only inside the same <a>...</a> element: an
+    # unanchored .*? once paired the nav link with an unrelated <h4>
+    # ("Andon Market") further down the page.
     rows = []
     seen = set()
-    for slug, title in re.findall(
-            r'<a[^>]*href="(/evals/[^"]+)"[^>]*>.*?<h4[^>]*>([^<]+)</h4>', text, re.S):
+    for m in re.finditer(r'<a[^>]*href="(/evals/[^"]+)"[^>]*>(.*?)</a>', text, re.S):
+        slug, body = m.group(1), m.group(2)
         if slug in seen:
             continue
-        seen.add(slug)
-        rows.append((_clean(title), urljoin(base, slug), slug, None))
-    for slug, title in re.findall(
-            r'<a[^>]*href="(/evals/[^"]+)"[^>]*>\s*<span[^>]*>([^<]+)</span>', text, re.S):
-        if slug in seen:
+        t = re.search(r'<h4[^>]*>([^<]+)</h4>', body)
+        if not t:
+            t = re.search(r'<span[^>]*>([^<]+)</span>', body)
+        if not t:
             continue
         seen.add(slug)
-        rows.append((_clean(title), urljoin(base, slug), slug, None))
+        rows.append((_clean(t.group(1)), urljoin(base, slug), slug, None))
     return rows
 
 def _profile_pingwest(raw, base):
