@@ -1,0 +1,22 @@
+{
+  "id": "sglang-releases",
+  "name": "SGLang Releases",
+  "category": "open-source",
+  "homepage": "https://github.com/sgl-project/sglang/releases",
+  "enabled": true,
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://github.com/sgl-project/sglang/releases.atom",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-06T04:46:00Z",
+    "note": "Batch 4 (2026-12-06): collector --verify 成功，10 条，最新 v1.0.0（2026-12-04T23:33:38Z）。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

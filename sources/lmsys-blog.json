@@ -1,0 +1,24 @@
+{
+  "id": "lmsys-blog",
+  "name": "LMSYS Blog",
+  "category": "model-eval",
+  "homepage": "https://www.lmsys.org/blog/",
+  "enabled": true,
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "html-list",
+    "endpoint": "https://www.lmsys.org/blog/",
+    "options": {
+      "profile": "lmsys"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-06T04:46:00Z",
+    "note": "Batch 4 (2026-12-06): 无 RSS（/feed.xml、/blog/rss.xml、/blog/feed.xml、/blog/atom.xml 全部 404）。博客首页为 SvelteKit 内嵌 posts JSON，新增 html-list profile lmsys 解析；collector --verify 成功，156 条，最新 Announcing SGLang v1.0（2026-12-04）。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

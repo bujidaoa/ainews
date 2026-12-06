@@ -1,0 +1,24 @@
+{
+  "id": "x-mohansolo",
+  "name": "Varun Mohan on X",
+  "category": "social",
+  "homepage": "https://x.com/_mohansolo",
+  "enabled": true,
+  "intervalSeconds": 300,
+  "acquisition": {
+    "adapter": "x-watch",
+    "endpoint": "https://x.com/_mohansolo",
+    "options": {
+      "handle": "_mohansolo"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-06T04:46:00Z",
+    "note": "Batch 4 (2026-12-06): collector --verify 成功（FxTwitter，20 条）。首次运行 24h 内 1 条，正是 2026-12-05T22:05:13Z 的 Antigravity 500 万周活帖子（id 2129336314948681895）。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

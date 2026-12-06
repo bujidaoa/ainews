@@ -1,0 +1,24 @@
+{
+  "id": "x-andonlabs",
+  "name": "Andon Labs on X",
+  "category": "social",
+  "homepage": "https://x.com/AndonLabs",
+  "enabled": true,
+  "intervalSeconds": 300,
+  "acquisition": {
+    "adapter": "x-watch",
+    "endpoint": "https://x.com/AndonLabs",
+    "options": {
+      "handle": "AndonLabs"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-06T04:46:00Z",
+    "note": "Batch 4 (2026-12-06): collector --verify 成功（FxTwitter，12 条）。首次运行 24h 内 0 条（MMM-Bench 发布帖为 12 月 4 日，已超 24h，正常）；时间线里含 MMM-Bench 发布帖。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

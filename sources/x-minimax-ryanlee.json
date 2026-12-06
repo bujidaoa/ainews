@@ -1,0 +1,24 @@
+{
+  "id": "x-minimax-ryanlee",
+  "name": "Ryan Lee (MiniMax) on X",
+  "category": "social",
+  "homepage": "https://x.com/RyanLeeMiniMax",
+  "enabled": true,
+  "intervalSeconds": 300,
+  "acquisition": {
+    "adapter": "x-watch",
+    "endpoint": "https://x.com/RyanLeeMiniMax",
+    "options": {
+      "handle": "RyanLeeMiniMax"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-06T04:46:00Z",
+    "note": "Batch 4 (2026-12-06): collector --verify 成功（FxTwitter，17 条）。首次运行 24h 内 1 条：M4 发布感想帖 2026-12-05T12:14:50Z；M4.1 在研的消息由该账号在 X 上披露（12-05 搜索交叉核实，Threads 截图为证）。一次 verify 曾因 FxTwitter 瞬时失败返回空，重试即成功。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "vllm-releases",
+  "name": "vLLM Releases",
+  "category": "open-source",
+  "homepage": "https://github.com/vllm-project/vllm/releases",
+  "enabled": true,
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://github.com/vllm-project/vllm/releases.atom",
+    "options": {}
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-06T04:46:00Z",
+    "note": "Batch 4 (2026-12-06): collector --verify 成功，10 条，最新 v0.35.0rc1（2026-12-04T17:25:36Z）。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "x-minimax",
+  "name": "MiniMax on X",
+  "category": "social",
+  "homepage": "https://x.com/MiniMax_AI",
+  "enabled": true,
+  "intervalSeconds": 300,
+  "acquisition": {
+    "adapter": "x-watch",
+    "endpoint": "https://x.com/MiniMax_AI",
+    "options": {
+      "handle": "MiniMax_AI"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-06T04:46:00Z",
+    "note": "Batch 4 (2026-12-06): collector --verify 成功（FxTwitter，19 条）。首次运行 24h 内 0 条（M4 发布后 24h 内无原创帖，正常）；注意 FxTwitter 对该账号曾短暂 404（已知间歇性问题，适配器 fallback 兜底）。真实 handle 是 MiniMax_AI（带下划线），MiniMaxAI 404。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "andonlabs-evals",
+  "name": "Andon Labs Evals",
+  "category": "model-eval",
+  "homepage": "https://andonlabs.com/",
+  "enabled": true,
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "html-list",
+    "endpoint": "https://andonlabs.com/",
+    "options": {
+      "profile": "andonlabs"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-06T04:46:00Z",
+    "note": "Batch 4 (2026-12-06): 无 RSS；/evals 本身 404，首页 Evals 栏目即列表。新增 html-list profile andonlabs 解析首页 eval 卡片；collector --verify 成功，7 条（MMM-Bench、Vending-Bench 2、Vending-Bench Arena、Vending-Bench、Drone-Bench、Butter-Bench、Blueprint-Bench 2），均无日期（同 github-trending，新评测以新链接形式出现）。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}
