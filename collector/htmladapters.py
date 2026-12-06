@@ -89,6 +89,47 @@ def _profile_semafor(text, base):
         rows.append((_clean(prev[-1].group(1)), "https://www.semafor.com" + slug, slug, date))
     return rows
 
+def _profile_lmsys(text, base):
+    # SvelteKit blog index embeds the posts list as JSON:
+    # {"slug":"2026-12-04-sglang-v1","title":"Announcing SGLang v1.0",
+    #  "author":"SGLang Team","date":"December 4, 2026",...}.
+    # No RSS exists (all /feed.xml, /blog/rss.xml etc. 404 as of 2026-12-06).
+    rows = []
+    seen = set()
+    for slug, title, date in re.findall(
+            r'"slug":"([^"]+)","title":"((?:[^"\\]|\\.)*)".{0,600}?"date":"([^"]+)"', text):
+        if slug in seen:
+            continue
+        seen.add(slug)
+        try:
+            title = json.loads('"' + title + '"')
+        except (ValueError, UnicodeError):
+            pass
+        rows.append((_clean(title), urljoin(base, "/blog/" + slug), slug, _english_date(date)))
+    return rows
+
+def _profile_andonlabs(text, base):
+    # Homepage evals section: grid cards (<a href="/evals/..."><h4>Title</h4>)
+    # and nav menu (<a href="/evals/..."><span>Title</span>).
+    # /evals itself 404s (2026-12-06); the homepage is the effective list.
+    # No dates anywhere on the page, so publishedAt is None (as with
+    # github-trending): a new eval shows up as a new link.
+    rows = []
+    seen = set()
+    for slug, title in re.findall(
+            r'<a[^>]*href="(/evals/[^"]+)"[^>]*>.*?<h4[^>]*>([^<]+)</h4>', text, re.S):
+        if slug in seen:
+            continue
+        seen.add(slug)
+        rows.append((_clean(title), urljoin(base, slug), slug, None))
+    for slug, title in re.findall(
+            r'<a[^>]*href="(/evals/[^"]+)"[^>]*>\s*<span[^>]*>([^<]+)</span>', text, re.S):
+        if slug in seen:
+            continue
+        seen.add(slug)
+        rows.append((_clean(title), urljoin(base, slug), slug, None))
+    return rows
+
 def _profile_pingwest(raw, base):
     try:
         data = json.loads(raw)
@@ -117,6 +158,8 @@ _PROFILES = {
     "artificial-analysis": _profile_aa,
     "semafor": _profile_semafor,
     "pingwest": _profile_pingwest,
+    "lmsys": _profile_lmsys,
+    "andonlabs": _profile_andonlabs,
 }
 
 class HtmlList:
