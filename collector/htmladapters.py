@@ -156,6 +156,123 @@ def _profile_pingwest(raw, base):
         rows.append((_clean(m.group(2)), m.group(1), item_id, published))
     return rows
 
+def _profile_kimi(text, base):
+    # kimi.com/blog is Next.js SSR with no public JSON API; cards are in
+    # the HTML: <a href="/en/blog/<slug>" aria-label="Title"
+    # class="absolute inset-0">, date in a following p.card-date.
+    # The hero card repeats, so dedupe by href. Older cards link out to
+    # Hugging Face/GitHub/project pages; those links are kept as-is.
+    rows = []
+    seen = set()
+    for m in re.finditer(r'<a href="([^"]+)" aria-label="([^"]+)" class="absolute inset-0', text):
+        href, title = m.group(1), m.group(2)
+        if href in seen:
+            continue
+        seen.add(href)
+        d = re.search(r'card-date[^>]*>(\d{4}-\d{2}-\d{2})<', text[m.end():m.end() + 6000])
+        rows.append((_clean(title), urljoin(base, href), href,
+                     _date_only(d.group(1)) if d else None))
+    return rows
+
+def _profile_sensetime(text, base):
+    # sensetime.com/cn/news is Next.js SSR. List cards:
+    # <a class="NewsCenter_card__<hash>" href="/cn/news/<slug>-YYYYMMDD-HHMM">
+    # with the title in strong.NewsCenter_cardTitle__<hash>; hero items use
+    # NewsCenter_heroTitle/heroLink classes. Class names carry a build
+    # hash, so match by prefix. The slug tail carries the publish minute
+    # (Beijing time).
+    rows = []
+    seen = set()
+    def add(href, title):
+        if href in seen or not title:
+            return
+        seen.add(href)
+        d = re.search(r'-(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})$', href)
+        date = (f"{d.group(1)}-{d.group(2)}-{d.group(3)}T{d.group(4)}:{d.group(5)}:00+08:00"
+                if d else None)
+        rows.append((_clean(title), urljoin(base, href), href, date))
+    for m in re.finditer(r'NewsCenter_card__\w+" href="([^"]+)"(.*?)</a>', text, re.S):
+        t = re.search(r'NewsCenter_cardTitle__\w+">([^<]+)<', m.group(2))
+        add(m.group(1), t.group(1) if t else None)
+    for m in re.finditer(r'NewsCenter_heroTitle__\w+">([^<]+)</h1>.*?NewsCenter_heroLink__\w+" href="([^"]+)"', text, re.S):
+        add(m.group(2), m.group(1))
+    return rows
+
+def _profile_siliconflow_news(text, base):
+    # siliconflow.cn/news is Next.js SSR: each <article> card carries an
+    # overlay <a href="/news/<id>" aria-label="Title">, an <h3> title and
+    # <time dateTime="ISO">. The first card is a pinned older post, so
+    # order is not trusted; dates come from the time element.
+    rows = []
+    seen = set()
+    for block in re.findall(r'<article[^>]*>(.*?)</article>', text, re.S):
+        href = re.search(r'href="(/news/[^"]+)"', block)
+        title = re.search(r'<h3[^>]*>(?:<a[^>]*>)?([^<]+)', block)
+        when = re.search(r'<time dateTime="([^"]+)"', block)
+        if not href or not title or href.group(1) in seen:
+            continue
+        seen.add(href.group(1))
+        rows.append((_clean(title.group(1)), urljoin(base, href.group(1)),
+                     href.group(1), when.group(1) if when else None))
+    return rows
+
+def _profile_siliconflow_notes(text, base):
+    # docs.siliconflow.cn release notes: one page of dated entries,
+    # <div ...>2026.12.11</div> ... <h3 id="anchor"><a>Title</a>.
+    # Entries have no own URL; the page URL plus the anchor id as
+    # externalId is the identity (normalize_url drops fragments).
+    rows = []
+    seen = set()
+    for date, anchor, title in re.findall(
+            r'>(20\d\d\.\d{2}\.\d{2})</div>.{0,400}?<h3[^>]*id="([^"]+)"[^>]*><a[^>]*>([^<]+)</a>',
+            text, re.S):
+        if anchor in seen:
+            continue
+        seen.add(anchor)
+        rows.append((_clean(title), base, anchor, _date_only(date.replace(".", "-"))))
+    return rows
+
+def _profile_huaweicloud(text, base):
+    # huaweicloud.com/news is SSR; list and card views repeat the same
+    # items, so dedupe by href. Date is in the URL file name
+    # (/news/2026/20261117153331749.html = YYYYMMDDHHmmss + sequence).
+    rows = []
+    seen = set()
+    for m in re.finditer(r'<a class="por-col-24 card-wrapper" href="([^"]+)"[^>]*>(.*?)</a>', text, re.S):
+        href, body = m.group(1), m.group(2)
+        if href in seen:
+            continue
+        title = re.search(r'<h3 class="por-text-title-t8">([^<]+)</h3>', body)
+        if not title:
+            continue
+        seen.add(href)
+        d = re.search(r'/(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})\d*\.html', href)
+        date = (f"{d.group(1)}-{d.group(2)}-{d.group(3)}T{d.group(4)}:{d.group(5)}:{d.group(6)}+08:00"
+                if d else None)
+        rows.append((_clean(title.group(1)), href, href, date))
+    return rows
+
+def _profile_stepfun(text, base):
+    # stepfun.com news items are hard-coded in the SPA JS bundle:
+    # {slug:"step-5",date:"2026-12-01",dateLabel:"...",title:"..."}.
+    # The bundle URL carries a build hash, so HtmlList.fetch first reads
+    # the homepage (the endpoint), extracts the bundle URL, fetches it,
+    # and passes the bundle text here.
+    rows = []
+    seen = set()
+    for slug, date, title in re.findall(
+            r'\{slug:"([^"]+)",date:"(20\d\d-\d\d-\d\d)",dateLabel:"[^"]*",title:"((?:[^"\\]|\\.)*)"',
+            text):
+        if slug in seen:
+            continue
+        seen.add(slug)
+        try:
+            title = json.loads('"' + title + '"')
+        except (ValueError, UnicodeError):
+            pass
+        rows.append((_clean(title), urljoin(base, "/news/" + slug), slug, _date_only(date)))
+    return rows
+
 _PROFILES = {
     "github-trending": _profile_trending,
     "uber-engineering": _profile_uber,
@@ -165,6 +282,12 @@ _PROFILES = {
     "pingwest": _profile_pingwest,
     "lmsys": _profile_lmsys,
     "andonlabs": _profile_andonlabs,
+    "kimi": _profile_kimi,
+    "sensetime": _profile_sensetime,
+    "siliconflow-news": _profile_siliconflow_news,
+    "siliconflow-notes": _profile_siliconflow_notes,
+    "huaweicloud": _profile_huaweicloud,
+    "stepfun": _profile_stepfun,
 }
 
 class HtmlList:
@@ -185,7 +308,17 @@ class HtmlList:
         profile = source["acquisition"]["options"]["profile"]
         raw = fetch(source)
         text = raw.decode("utf-8", errors="replace")
-        if profile == "pingwest":
+        if profile == "stepfun":
+            # News data lives in the SPA bundle; the endpoint is the
+            # homepage shell that names the hashed bundle file.
+            m = re.search(r'src="(https://www\.stepfun\.com/assets/index-[^"]+\.js)"', text)
+            if not m:
+                raise CollectionError("PARSE_ERROR", "stepfun bundle not found")
+            sub = dict(source)
+            sub["acquisition"] = {**source["acquisition"], "endpoint": m.group(1)}
+            text = fetch(sub).decode("utf-8", errors="replace")
+            rows = _profile_stepfun(text, source["acquisition"]["endpoint"])
+        elif profile == "pingwest":
             rows = _profile_pingwest(raw, source["acquisition"]["endpoint"])
         else:
             rows = _PROFILES[profile](text, source["acquisition"]["endpoint"])

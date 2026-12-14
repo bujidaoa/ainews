@@ -9,6 +9,10 @@ def now():
 def timestamp(value):
     if isinstance(value,bool): return None
     if isinstance(value,(int,float)):
+        # Numeric epoch: seconds normally, but some JSON APIs send int
+        # milliseconds (13 digits, e.g. ByteDance Seed PublishDate).
+        # Anything past year 2100 in seconds is read as milliseconds.
+        if value>4102444800: value=value/1000
         try: d=datetime.fromtimestamp(value,tz=timezone.utc)
         except (ValueError,OverflowError,OSError): return None
         return d.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")

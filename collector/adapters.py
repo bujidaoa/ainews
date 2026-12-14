@@ -45,9 +45,25 @@ def _request_once(source):
             if not is_url(newurl): raise CollectionError("HTTP_ERROR","invalid redirect")
             if ref and (urlsplit(req.full_url).netloc!=urlsplit(newurl).netloc or urlsplit(newurl).scheme!="https"): raise CollectionError("HTTP_ERROR","authenticated cross-host redirect blocked")
             return super().redirect_request(req,fp,code,msg,headers,newurl)
+    # Some public list APIs are POST-only (e.g. Tencent Hunyuan blog,
+    # Huawei news center): options.method="POST" with options.body as a
+    # dict (sent as JSON) or a raw string.
+    method=opts.get("method")
+    body=opts.get("body")
+    data=None
+    if method is not None and method!="GET":
+        if method!="POST": raise CollectionError("INVALID_CONFIG","unsupported method")
+        if isinstance(body,dict):
+            data=json.dumps(body).encode()
+            headers["Content-Type"]="application/json"
+        elif isinstance(body,str):
+            data=body.encode()
+        elif body is None:
+            data=b""
+        else: raise CollectionError("INVALID_CONFIG","invalid body")
     deadline=time.monotonic()+25
     try:
-        with build_opener(Redirect()).open(Request(a["endpoint"],headers=headers),timeout=15) as r:
+        with build_opener(Redirect()).open(Request(a["endpoint"],data=data,headers=headers,method=method or "GET"),timeout=15) as r:
             encoding=(r.headers.get("Content-Encoding") or "").lower()
             chunks=[];size=0
             while True:
@@ -159,6 +175,8 @@ class JSONAPI:
         if fmt is not None and not isinstance(fmt,str): raise CollectionError("INVALID_CONFIG","invalid dateFormat")
         tz=o.get("dateTimezone")
         if tz is not None and (not isinstance(tz,str) or not re.fullmatch(r"[+-]\d{2}:\d{2}",tz)): raise CollectionError("INVALID_CONFIG","invalid dateTimezone")
+        if o.get("method") not in (None,"GET","POST"): raise CollectionError("INVALID_CONFIG","unsupported method")
+        if o.get("body") is not None and not isinstance(o["body"],(dict,str)): raise CollectionError("INVALID_CONFIG","invalid body")
     @staticmethod
     def format_date(value,options):
         # String publishedAt values in a non-ISO layout, e.g. "2026/12/04 23:47":
