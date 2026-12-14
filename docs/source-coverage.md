@@ -361,3 +361,58 @@ HF 三个 API 响应无 URL 字段，采集器新增 `urlTemplate` 选项拼链�
 
 - **HN、Techmeme 这类标题信息量低的源，筛新闻时要点开看，不能只凭标题定级。**今早两例：MMM-Bench 的 HN 标题 "Make Me a Million-Bench: a benchmark where AIs build companies in the..." 看不出“15 家全亏”这个结果，筛选员没认出来；黄仁勋笔录 Techmeme 连发 8 条 transcript，筛选员只取了“不记得 138 次”那条，漏了 50%→25% 的许可费谈判细节（后由中文信源调研从原文里抠出来）。以后遇到 HN、Techmeme、X 科技热点这类聚合/转载标题，先点开原文再定级。
 - **X 监控只盯公司官号会漏产品负责人个人账号的首发。**Antigravity 500 万周活首发在负责人 Varun Mohan 的个人 X 帖，MiniMax M4.1 首发在 DevRel 负责人 Ryan Lee 的个人 X 帖，公司官号都没发。本批补了 4 个账号（负责人个人账号 + 评测机构官号）；以后加公司时，负责人/DevRel 的个人账号和公司官号一起评估。
+
+## 第五批接入（Batch 5，2026-12-14）：国内 AI 公司官方一手源
+
+起因：2026-12-14 早报复盘——国内新闻只能靠媒体转载、经常晚一天被 36 小时窗口挡掉。第一批中国 AI 公司只试了 RSS、18 家只启用 2 家（qwen、baidu-ai）；本批逐家深挖官网 JSON 接口、官方 X、Hugging Face 组织、更新日志。微信公众号 12 家均无公开可采集渠道，如实记录、不绕过。
+
+质量指标：注册 170 个来源（154 + 16 新建），启用 139 个（115 + 24），未启用 31 个。本批 12 家公司全部接上至少一个一手渠道，共启用 24 个源（8 个已有 id 改走官方主渠道 + 16 个新建子入口）；测试 55 项全过（含 9 项新增）。
+
+### 本批启用（24 个）
+
+| 来源 | 适配器 | 实测条数 | 最新时间（UTC） | 备注 |
+| --- | --- | ---: | --- | --- |
+| kimi | html-list（新 profile kimi） | 20 | 2026-10-24 | 官网研究博客 SSR 卡片；更新慢，靠 X/HF 补时效 |
+| x-kimi | x-watch | 首跑 24h 内 0 | 2026-11-27（最新帖） | @Kimi_Moonshot 官方号 |
+| hf-moonshotai | json-api | 20 | 2026-11-02 | Kimi-K3.1-Pro |
+| zhipu | json-api | 20 | 2026-11-22 | 智谱官网 Payload CMS 公开接口，只取 blog 类；最新 GLM-5.4 |
+| x-zai | x-watch | 首跑 24h 内 0 | 2026-12-02（最新帖） | @Zai_org，发帖稀疏 |
+| bytedance-ai | json-api | 13 | 2026-11-29 | ByteDance Seed 博客接口；PublishDate 为 int 毫秒 epoch |
+| x-bytedance-seed | x-watch | 首跑 24h 内 0 | 2026-11-30（最新帖） | @ByteDanceSeed_，发帖极稀疏 |
+| tencent-hunyuan | json-api（POST） | 14 | 2026-12-02 | 混元博客公开 POST 接口，只有英文；沙箱代理对该站 chunked 响应频繁截断，待 Altare 复核成功率 |
+| x-tencent-hunyuan | x-watch | 首跑 24h 内 0 | 2026-12-12（最新帖） | @TencentHunyuan，更新活跃 |
+| stepfun | html-list（新 profile stepfun） | 19 | 2026-12-01 | 新闻硬编码在 SPA bundle，两步抓取；最新 Step 5 |
+| x-stepfun | x-watch | 首跑 24h 内 0 | — | @StepFun_ai |
+| x-01ai | x-watch | 首跑 24h 内 0 | — | @01AI_Yi；官网新闻页无日期、正文跳微信公众号，保持关闭 |
+| x-baichuan | x-watch | 首跑 24h 内 0 | 2026-02-09（最新帖） | @BaichuanAI，账号约 10 个月未发帖；官网无新闻栏目 |
+| sensetime | html-list（新 profile sensetime） | 15 | 2026-12-11 | 商汤新闻中心 SSR，更新频繁 |
+| x-sensetime | x-watch | 首跑 24h 内 0 | — | @SenseTime_AI |
+| hf-sensenova | json-api | 20 | 2026-12-11 | 商汤新模型在 sensenova 组织（SenseTime 组织已弃用） |
+| hf-xhtoken | json-api | 20 | 2026-12-04 | 讯飞星火 HF 组织 XHToken/SparkLLM，身份为强推断（组织页未明示 iFLYTEK）；官网英文新闻停在 2026-03-10 |
+| huawei-ai | json-api（POST） | 12 | 2026-12-08 | 华为新闻中心公开 POST 接口，全公司新闻 |
+| huaweicloud-news | html-list（新 profile huaweicloud） | 9 | 2026-11-24 | 华为云新闻中心，AI 相关性高于总站 |
+| x-openbmb | x-watch | 首跑 24h 内 0 | 2026-12-11（最新帖） | 面壁智能开源社区官方号，面壁本体无独立 X 号 |
+| hf-openbmb | json-api | 20 | 2026-11-26 | MiniCPM 系列，GGUF 变体噪音较多 |
+| siliconflow | html-list（新 profile siliconflow-news） | 10 | 2026-12-10 | 官网 /news 栏目（此前误判无新闻链接） |
+| siliconflow-notes | html-list（新 profile siliconflow-notes） | 57 | 2026-12-11 | 文档站更新公告，模型上下线/价格公告密度高；条目无独立 URL |
+| x-siliconflow | x-watch | 首跑 24h 内 0 | 2026-12-09（最新帖） | @SiliconFlowAI |
+
+### 本批未启用 / 保持关闭
+
+| 来源 | 原因 |
+| --- | --- |
+| 01-ai（官网新闻页） | 79 条卡片无任何日期、正文全跳微信公众号；HF 停在 2024-11。改走 x-01ai |
+| baichuan（官网） | 无新闻栏目；HF baichuan-inc 停在 2026-02。改走 x-baichuan |
+| iflytek（官网新闻） | 英文新闻最新 2026-03-10、超 9 个月；@iflytek 非官方号。改走 hf-xhtoken |
+| modelbest（官网） | 首页内嵌新闻最新 2026-10-20、devalue 格式难解析、链接跳微信公众号。改走 x-openbmb + hf-openbmb |
+| 火山引擎发布中心 | 接口找到了但 Total 仅 9 条、停在 2025-10，栏目已停更 |
+| 各家 GitHub 模型仓 Releases | 12 家复测仍基本 0 条或旧版（kimi-code 每日 canary、OpenBMB/PilotDeck 单产品除外），不走这条路 |
+
+### 新增适配器能力
+
+- `json-api` 支持 `options.method="POST"` + `options.body`（dict 发 JSON）：腾讯混元博客、华为新闻中心两个公开 POST 接口靠它接通；`request()` 同步支持。
+- `model.timestamp` 支持 int 毫秒 epoch（>2100 年秒数按毫秒读）：ByteDance Seed 的 PublishDate。
+- `html-list` 新增 6 个 profile：kimi、sensetime、siliconflow-news、siliconflow-notes、huaweicloud、stepfun（两步抓取 SPA bundle）。
+- 缺口/待复核：tencent-hunyuan 在沙箱代理下成功率约 1/3（chunked 响应截断），待 Altare 直连复核；hf-xhtoken 组织身份为强推断，建议后续找官网明示链接确认；X 新增 10 个账号后共 25 个账号 300 秒轮询，FxTwitter 当日对全部账号 500、靠 x.com fallback，限流风险需观察。
+
+全量私人实采（2026-12-14 03:20–03:25 UTC，临时状态目录，未动正式快照）：139 个已启用来源 138 成功，仅 geekpark 一次 TIMEOUT（既有源偶发）；快照 1,532 条。新源快照内条数（30 天窗口）：sensetime 15、hf-sensenova 14、huawei-ai 12、hf-openbmb 12、siliconflow-notes 7、siliconflow 6、huaweicloud-news 3、tencent-hunyuan 3、bytedance-ai 2、zhipu 1、stepfun 1、hf-xhtoken 1；kimi、hf-moonshotai 最新条目超 30 天窗口快照为 0（源本身 verify 成功）；10 个新 X 账号首跑 24h 内均无新帖、快照 0，属正常。

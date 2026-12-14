@@ -103,9 +103,9 @@ Adapter Registry 使用稳定的 adapter ID 查找实现（2026-12-05 第三批�
 | 适配器标识 | 适用范围 |
 | --- | --- |
 | rss | RSS 与 Atom 订阅源；options.excludeTitlePattern 可按标题正则排除条目（如自动化发布的 release-publish/<hash>） |
-| json-api | 具备共同响应映射能力的 JSON 接口；options.dateFormat（strptime）+ dateTimezone（固定偏移，如 +08:00）可解析非 ISO 的发布时间字符串 |
+| json-api | 具备共同响应映射能力的 JSON 接口；options.dateFormat（strptime）+ dateTimezone（固定偏移，如 +08:00）可解析非 ISO 的发布时间字符串；options.method="POST" + options.body（dict 发 JSON）支持公开 POST 列表接口（如腾讯混元博客、华为新闻中心） |
 | x-watch | X 指定账号监控（免费路径三级 fallback：FxTwitter 时间线 → 公开主页解析 → Syndication 时间线；只取原创，回复/转发/置顶不发出；每账号已见 ID 存 `<state-dir>/x-seen/`，首次只取 24h 内帖子） |
-| html-list | HTML 列表页解析，options.profile 选站内解析器：github-trending、uber-engineering、terminal-bench、artificial-analysis、semafor、pingwest；解析不到任何条目报 PARSE_ERROR，不静默为空 |
+| html-list | HTML 列表页解析，options.profile 选站内解析器：github-trending、uber-engineering、terminal-bench、artificial-analysis、semafor、pingwest、lmsys、andonlabs、kimi、sensetime、siliconflow-news、siliconflow-notes、huaweicloud、stepfun（两步抓取 SPA bundle）；解析不到任何条目报 PARSE_ERROR，不静默为空 |
 | html-embedded-json | HTML 内嵌 `<script id="...">` JSON（options.scriptId / flattenField / mapping / titleTemplate / urlTemplate），如 SWE-bench leaderboard-data |
 | npm-package | 跟踪单个 npm 包的 dist-tags.latest（options.package）；prerelease 的 latest 跳过；缩略（corgi）文档无时间时 publishedAt 为空 |
 | cls-telegraph | 财联社电报签名接口（options.name，默认 telegraph）；签名算法：参数排序→SHA1→MD5 |
