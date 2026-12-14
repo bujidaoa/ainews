@@ -1,0 +1,24 @@
+{
+  "id": "x-01ai",
+  "name": "01.AI on X",
+  "category": "social",
+  "homepage": "https://x.com/01AI_Yi",
+  "enabled": true,
+  "intervalSeconds": 300,
+  "acquisition": {
+    "adapter": "x-watch",
+    "endpoint": "https://x.com/01AI_Yi",
+    "options": {
+      "handle": "01AI_Yi"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:17:40Z",
+    "note": "Batch 5 (2026-12-14): 官方号确认（Yi-01.AI）。verify 成功，首跑 24h 内 0 条。零一万物官网新闻页无日期、正文全跳微信公众号，X 是唯一带时间戳的一手渠道。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

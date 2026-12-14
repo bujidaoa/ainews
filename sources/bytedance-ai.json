@@ -1,1 +1,30 @@
-{"acquisition":{"adapter":"rss","endpoint":"https://www.volcengine.com/rss.xml","options":{}},"category":"ai-company","enabled":false,"homepage":"https://www.volcengine.com/","id":"bytedance-ai","intervalSeconds":1800,"name":"火山引擎发布中心（豆包/Seed）","publication":{"evidence":null,"status":"unknown"},"verification":{"checkedAt":null,"note":"2026-12-05 实测：/rss.xml 200 但返回的是火山引擎首页 HTML（SPA 万能路由，非 Feed），首页与 /news 页 HTML 内均无 RSS/Atom 链接；/news 是真实的“发布中心”页（含豆包/大模型内容），但内容由前端 JS 加载、未发现公开 JSON 接口。下一步：研究发布中心页背后的 JSON 接口，或跟官方微信公众号/X 账号。","status":"unverified"}}
+{
+  "id": "bytedance-ai",
+  "name": "ByteDance Seed 博客（豆包/Seed）",
+  "category": "ai-company",
+  "homepage": "https://seed.bytedance.com/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "json-api",
+    "endpoint": "https://seed.bytedance.com/api/get_article_list_v2?article_type=2&count=20",
+    "options": {
+      "itemsPath": "sub_article_list",
+      "mapping": {
+        "title": "ArticleSubContentZh.Title",
+        "externalId": "ArticleMeta.ArticleID",
+        "publishedAt": "ArticleMeta.PublishDate"
+      },
+      "urlTemplate": "https://seed.bytedance.com/zh/blog/{ArticleSubContentZh.TitleKey}"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:16:56Z",
+    "note": "Batch 5 (2026-12-14): ByteDance Seed 博客公开 JSON 接口（article_type=2）。verify 成功 13 条，最新 Seed Audio 1.5（2026-11-30 北京时间）。PublishDate 为 int 毫秒 epoch，本批给 model.timestamp 加了毫秒处理。火山引擎发布中心接口 Total 仅 9 条且停在 2025-10，未启用；豆包消费端无更好一手源。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

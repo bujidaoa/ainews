@@ -1,0 +1,30 @@
+{
+  "id": "hf-moonshotai",
+  "name": "Moonshot AI on Hugging Face（月之暗面）",
+  "category": "ai-company",
+  "homepage": "https://huggingface.co/moonshotai",
+  "enabled": true,
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "json-api",
+    "endpoint": "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=20",
+    "options": {
+      "itemsPath": "",
+      "mapping": {
+        "title": "id",
+        "externalId": "id",
+        "publishedAt": "createdAt"
+      },
+      "urlTemplate": "https://huggingface.co/{id}"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:17:54Z",
+    "note": "Batch 5 (2026-12-14): HF 组织 moonshotai 新模型（json-api）。verify 成功 20 条，最新 Kimi-K3.1-Pro（2026-11-02）。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

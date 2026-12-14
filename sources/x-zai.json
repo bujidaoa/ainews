@@ -1,0 +1,24 @@
+{
+  "id": "x-zai",
+  "name": "Z.ai (智谱) on X",
+  "category": "social",
+  "homepage": "https://x.com/Zai_org",
+  "enabled": true,
+  "intervalSeconds": 300,
+  "acquisition": {
+    "adapter": "x-watch",
+    "endpoint": "https://x.com/Zai_org",
+    "options": {
+      "handle": "Zai_org"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:17:27Z",
+    "note": "Batch 5 (2026-12-14): 官方号确认（The AI Lab behind GLM models，17.6 万粉丝）。verify 成功，首跑 24h 内 0 条（最新帖 2026-12-02，发帖稀疏）。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

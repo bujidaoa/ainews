@@ -1,1 +1,24 @@
-{"acquisition":{"adapter":"rss","endpoint":"https://www.siliconflow.cn/rss.xml","options":{}},"category":"ai-company","enabled":false,"homepage":"https://www.siliconflow.cn/","id":"siliconflow","intervalSeconds":1800,"name":"硅基流动 SiliconFlow","publication":{"evidence":null,"status":"unknown"},"verification":{"checkedAt":null,"note":"2026-12-05 实测：/rss.xml 与 /blog/rss.xml 均 307 跳到 Next.js 错误页 HTML、非 Feed；/blog 与 /zh/blog 均 307；首页 200 但 HTML 内无 RSS/Atom 链接、无新闻/博客链接。下一步：确认官网博客/更新日志栏目位置与背后接口，或跟官方微信公众号/X 账号、GitHub 组织 Releases。","status":"unverified"}}
+{
+  "id": "siliconflow",
+  "name": "硅基流动新闻 SiliconFlow",
+  "category": "ai-company",
+  "homepage": "https://www.siliconflow.cn/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "html-list",
+    "endpoint": "https://www.siliconflow.cn/news",
+    "options": {
+      "profile": "siliconflow-news"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:17:17Z",
+    "note": "Batch 5 (2026-12-14): 官网 /news 栏目 Next.js SSR，html-list 新 profile siliconflow-news。verify 成功 10 条，最新 2026-12-10；首卡是置顶旧文，日期以 time 元素为准。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

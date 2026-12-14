@@ -1,1 +1,34 @@
-{"acquisition":{"adapter":"rss","endpoint":"https://hunyuan.tencent.com/rss.xml","options":{}},"category":"ai-company","enabled":false,"homepage":"https://hunyuan.tencent.com/","id":"tencent-hunyuan","intervalSeconds":1800,"name":"腾讯混元 Hunyuan","publication":{"evidence":null,"status":"unknown"},"verification":{"checkedAt":null,"note":"2026-12-05 实测：首页 200 但仅 6318 字节 SPA 空壳，/rss.xml、/news、/blog 均返回同一份空壳（SPA 万能路由），首页 HTML 内无 RSS/Atom 链接、无新闻链接。下一步：研究 SPA 背后的内容接口，或跟腾讯云开发者社区/官方微信公众号/X 账号。","status":"unverified"}}
+{
+  "id": "tencent-hunyuan",
+  "name": "腾讯混元博客 Hunyuan",
+  "category": "ai-company",
+  "homepage": "https://hunyuan.tencent.com/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "json-api",
+    "endpoint": "https://api.hunyuan.tencent.com/api/blog/publicList",
+    "options": {
+      "method": "POST",
+      "body": {
+        "pageSize": 5
+      },
+      "itemsPath": "data.list",
+      "mapping": {
+        "title": "title",
+        "externalId": "id",
+        "publishedAt": "displayPublishTime"
+      },
+      "urlTemplate": "https://hunyuan.tencent.com/blog/{id}"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:17:05Z",
+    "note": "Batch 5 (2026-12-14): 混元博客公开 POST 接口（api.hunyuan.tencent.com/api/blog/publicList，pageSize=5），本批给 json-api 加了 method/body 支持。接口只有英文。verify 曾成功 14 条（pageSize=20 时，最新 2026-12-02），但沙箱代理对该站 chunked 响应频繁截断（IncompleteRead，约 2/3 尝试失败，采集器 3 次重试兜底）；直连出口环境预计正常，待 Altare 复核成功率。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

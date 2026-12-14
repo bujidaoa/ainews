@@ -1,1 +1,22 @@
-{"acquisition":{"adapter":"rss","endpoint":"https://www.baichuan-ai.com/rss.xml","options":{}},"category":"ai-company","enabled":false,"homepage":"https://www.baichuan-ai.com/","id":"baichuan","intervalSeconds":1800,"name":"百川智能 Baichuan","publication":{"evidence":null,"status":"unknown"},"verification":{"checkedAt":null,"note":"2026-12-05 实测：首页 200，/rss.xml、/news、/blog 均 404，首页 HTML 内无 RSS/Atom 链接、无新闻/博客链接。下一步：确认官网新闻栏目位置与背后接口，或跟官方微信公众号/X 账号、GitHub Baichuan-AI 组织 Releases。","status":"unverified"}}
+{
+  "acquisition": {
+    "adapter": "rss",
+    "endpoint": "https://www.baichuan-ai.com/rss.xml",
+    "options": {}
+  },
+  "category": "ai-company",
+  "enabled": false,
+  "homepage": "https://www.baichuan-ai.com/",
+  "id": "baichuan",
+  "intervalSeconds": 1800,
+  "name": "百川智能 Baichuan",
+  "publication": {
+    "evidence": null,
+    "status": "unknown"
+  },
+  "verification": {
+    "checkedAt": null,
+    "note": "Batch 5 (2026-12-14) 复核：官网为 Next.js 产品站，全站无新闻栏目/路由；HF baichuan-inc 最新模型 2026-02-09 已超 10 个月；开发者文档无更新日志栏目。保持关闭，一手渠道改走 x-baichuan（账号本身也已约 10 个月未发帖）。",
+    "status": "unverified"
+  }
+}

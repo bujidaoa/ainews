@@ -1,0 +1,24 @@
+{
+  "id": "x-baichuan",
+  "name": "Baichuan AI on X",
+  "category": "social",
+  "homepage": "https://x.com/BaichuanAI",
+  "enabled": true,
+  "intervalSeconds": 300,
+  "acquisition": {
+    "adapter": "x-watch",
+    "endpoint": "https://x.com/BaichuanAI",
+    "options": {
+      "handle": "BaichuanAI"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:17:43Z",
+    "note": "Batch 5 (2026-12-14): 官方号确认（Baichuan AI）。verify 成功，首跑 24h 内 0 条；最新帖停在 2026-02-09，账号已约 10 个月未发帖。百川官网无新闻栏目、HF baichuan-inc 停在 2026-02，这是唯一可监控的一手渠道。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

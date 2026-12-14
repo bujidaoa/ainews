@@ -1,0 +1,24 @@
+{
+  "id": "x-sensetime",
+  "name": "SenseTime on X",
+  "category": "social",
+  "homepage": "https://x.com/SenseTime_AI",
+  "enabled": true,
+  "intervalSeconds": 300,
+  "acquisition": {
+    "adapter": "x-watch",
+    "endpoint": "https://x.com/SenseTime_AI",
+    "options": {
+      "handle": "SenseTime_AI"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:17:46Z",
+    "note": "Batch 5 (2026-12-14): 官方号确认（SenseTime）。verify 成功，首跑 24h 内 0 条。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

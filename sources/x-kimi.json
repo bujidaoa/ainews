@@ -1,0 +1,24 @@
+{
+  "id": "x-kimi",
+  "name": "Kimi (Moonshot AI) on X",
+  "category": "social",
+  "homepage": "https://x.com/Kimi_Moonshot",
+  "enabled": true,
+  "intervalSeconds": 300,
+  "acquisition": {
+    "adapter": "x-watch",
+    "endpoint": "https://x.com/Kimi_Moonshot",
+    "options": {
+      "handle": "Kimi_Moonshot"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:17:24Z",
+    "note": "Batch 5 (2026-12-14): 官方号确认（Moonshot AI，39.8 万粉丝）。verify 成功，首跑 24h 内 0 条（最新帖 2026-11-27）。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

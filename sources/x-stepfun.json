@@ -1,0 +1,24 @@
+{
+  "id": "x-stepfun",
+  "name": "StepFun on X",
+  "category": "social",
+  "homepage": "https://x.com/StepFun_ai",
+  "enabled": true,
+  "intervalSeconds": 300,
+  "acquisition": {
+    "adapter": "x-watch",
+    "endpoint": "https://x.com/StepFun_ai",
+    "options": {
+      "handle": "StepFun_ai"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:17:37Z",
+    "note": "Batch 5 (2026-12-14): 官方号确认（bio 含 API Platform/HF/Discord 链接）。verify 成功，首跑 24h 内 0 条。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

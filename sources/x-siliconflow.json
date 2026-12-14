@@ -1,0 +1,24 @@
+{
+  "id": "x-siliconflow",
+  "name": "SiliconFlow on X",
+  "category": "social",
+  "homepage": "https://x.com/SiliconFlowAI",
+  "enabled": true,
+  "intervalSeconds": 300,
+  "acquisition": {
+    "adapter": "x-watch",
+    "endpoint": "https://x.com/SiliconFlowAI",
+    "options": {
+      "handle": "SiliconFlowAI"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:17:53Z",
+    "note": "Batch 5 (2026-12-14): 官方号确认（docs.siliconflow.com 页脚直链该 handle）。verify 成功，首跑 24h 内 0 条（最新帖 2026-12-09）。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

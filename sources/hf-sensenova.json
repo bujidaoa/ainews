@@ -1,0 +1,30 @@
+{
+  "id": "hf-sensenova",
+  "name": "SenseNova on Hugging Face（商汤）",
+  "category": "ai-company",
+  "homepage": "https://huggingface.co/sensenova",
+  "enabled": true,
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "json-api",
+    "endpoint": "https://huggingface.co/api/models?author=sensenova&sort=createdAt&direction=-1&limit=20",
+    "options": {
+      "itemsPath": "",
+      "mapping": {
+        "title": "id",
+        "externalId": "id",
+        "publishedAt": "createdAt"
+      },
+      "urlTemplate": "https://huggingface.co/{id}"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:17:55Z",
+    "note": "Batch 5 (2026-12-14): HF 组织 sensenova 新模型（商汤新模型在此组织，SenseTime 组织已弃用停在 2024-05）。verify 成功 20 条，最新 MT-Forcing（2026-12-11）。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

@@ -1,1 +1,43 @@
-{"acquisition":{"adapter":"rss","endpoint":"https://www.huawei.com/rss.xml","options":{}},"category":"ai-company","enabled":false,"homepage":"https://www.huawei.com/","id":"huawei-ai","intervalSeconds":1800,"name":"华为新闻中心（盘古大模型）","publication":{"evidence":null,"status":"unknown"},"verification":{"checkedAt":null,"note":"2026-12-05 实测：/rss.xml 404；新闻中心 https://www.huawei.com/cn/news 真实存在（200，标题“新闻中心 - 华为”），但页面内无 RSS/Atom 链接。下一步：研究新闻中心页背后的 JSON 接口，或跟华为云/盘古官方微信公众号。","status":"unverified"}}
+{
+  "id": "huawei-ai",
+  "name": "华为新闻中心（昇腾/盘古）",
+  "category": "ai-company",
+  "homepage": "https://www.huawei.com/cn/news",
+  "enabled": true,
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "json-api",
+    "endpoint": "https://www.huawei.com/service/portalapplication/v1/dynamic/news",
+    "options": {
+      "method": "POST",
+      "body": {
+        "contentId": "40a1ff14a22e4a90bdc9738dc8300f5f",
+        "keyword": "",
+        "pageNum": 1,
+        "pageSize": 12,
+        "catalogLabelList": [],
+        "filterLabelList": [],
+        "month": "",
+        "year": ""
+      },
+      "itemsPath": "data.results",
+      "mapping": {
+        "title": "title",
+        "externalId": "id",
+        "publishedAt": "releaseTime"
+      },
+      "urlTemplate": "https://{pageUrl}",
+      "dateFormat": "%Y-%m-%d %H:%M:%S",
+      "dateTimezone": "+08:00"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:17:14Z",
+    "note": "Batch 5 (2026-12-14): 华为新闻中心背后公开 POST JSON 接口（无需登录/签名），json-api method/body。verify 成功 12 条，最新 2026-12-08。全公司新闻，AI 密度中等；华为云新闻另见 huaweicloud-news。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

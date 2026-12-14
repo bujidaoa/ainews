@@ -1,0 +1,24 @@
+{
+  "id": "x-openbmb",
+  "name": "OpenBMB (面壁智能) on X",
+  "category": "social",
+  "homepage": "https://x.com/OpenBMB",
+  "enabled": true,
+  "intervalSeconds": 300,
+  "acquisition": {
+    "adapter": "x-watch",
+    "endpoint": "https://x.com/OpenBMB",
+    "options": {
+      "handle": "OpenBMB"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:17:49Z",
+    "note": "Batch 5 (2026-12-14): 面壁智能开源社区官方号（modelbest.cn 页脚直链 OpenBMB GitHub 与 openbmb.cn；面壁本体无独立 X 号）。verify 成功，首跑 24h 内 0 条（最新帖 2026-12-11）。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

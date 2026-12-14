@@ -1,0 +1,30 @@
+{
+  "id": "hf-openbmb",
+  "name": "OpenBMB on Hugging Face（面壁智能）",
+  "category": "ai-company",
+  "homepage": "https://huggingface.co/openbmb",
+  "enabled": true,
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "json-api",
+    "endpoint": "https://huggingface.co/api/models?author=openbmb&sort=createdAt&direction=-1&limit=20",
+    "options": {
+      "itemsPath": "",
+      "mapping": {
+        "title": "id",
+        "externalId": "id",
+        "publishedAt": "createdAt"
+      },
+      "urlTemplate": "https://huggingface.co/{id}"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:17:56Z",
+    "note": "Batch 5 (2026-12-14): HF 组织 openbmb 新模型（面壁智能开源社区）。verify 成功 20 条，最新 MiniCPM5 GGUF 变体（2026-11-26）；变体噪音较多。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

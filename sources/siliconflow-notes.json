@@ -1,0 +1,24 @@
+{
+  "id": "siliconflow-notes",
+  "name": "硅基流动更新公告",
+  "category": "ai-company",
+  "homepage": "https://docs.siliconflow.cn/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "html-list",
+    "endpoint": "https://docs.siliconflow.cn/docs/release-notes/overview",
+    "options": {
+      "profile": "siliconflow-notes"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:17:21Z",
+    "note": "Batch 5 (2026-12-14): 硅基流动文档站更新公告单页，html-list 新 profile siliconflow-notes。verify 成功 57 条，最新 2026-12-11。条目无独立 URL，以锚点 id 作 externalId、链接指向公告页。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

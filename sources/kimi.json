@@ -1,1 +1,24 @@
-{"acquisition":{"adapter":"rss","endpoint":"https://www.kimi.com/blog/rss.xml","options":{}},"category":"ai-company","enabled":false,"homepage":"https://www.kimi.com/","id":"kimi","intervalSeconds":1800,"name":"Kimi Blog（月之暗面）","publication":{"evidence":null,"status":"unknown"},"verification":{"checkedAt":null,"note":"2026-12-05 实测：博客页 https://www.kimi.com/blog/ 与 /en/blog/ 均 200 且有文章列表（Kimi K2/K3 等），但页面 HTML 内无 RSS/Atom 链接；/blog/rss.xml 302 到 /en/blog/rss.xml，后者返回 Next.js 错误页 HTML、非 Feed；GitHub moonshotai/Kimi-K2 releases.atom 200 但 0 条、组织 Atom 也是 0 条。下一步：研究博客页背后的 JSON 接口，或跟官方微信公众号/X 账号。","status":"unverified"}}
+{
+  "id": "kimi",
+  "name": "Kimi Blog（月之暗面）",
+  "category": "ai-company",
+  "homepage": "https://www.kimi.com/",
+  "enabled": true,
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "html-list",
+    "endpoint": "https://www.kimi.com/blog/",
+    "options": {
+      "profile": "kimi"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:16:37Z",
+    "note": "Batch 5 (2026-12-14): 官网研究博客无 RSS/JSON 接口，Next.js SSR 卡片用 html-list 新 profile kimi 解析。verify 成功 20 条，最新 Kimi K3.1 Pro（2026-10-24），博客更新节奏慢（约 7 周未更新），时效靠 x-kimi 与 hf-moonshotai 补。较旧卡片链接指向 HF/GitHub 项目页。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

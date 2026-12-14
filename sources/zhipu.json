@@ -1,1 +1,30 @@
-{"acquisition":{"adapter":"rss","endpoint":"https://z.ai/blog/rss.xml","options":{}},"category":"ai-company","enabled":false,"homepage":"https://z.ai/blog","id":"zhipu","intervalSeconds":1800,"name":"Z.ai Blog（智谱）","publication":{"evidence":null,"status":"unknown"},"verification":{"checkedAt":null,"note":"2026-12-05 实测：博客首页 https://z.ai/blog 与 /blog/ 均 404，/blog/rss.xml、/feed.xml、/rss 均 404；单篇文章 https://z.ai/blog/glm-5.4 可打开（200，SPA 空壳），文章页 HTML 内无 RSS 链接；/sitemap.xml 200 但不含任何 blog 链接。下一步：研究博客 SPA 背后的 JSON 接口，或跟官方微信公众号/X @Zai_org。","status":"unverified"}}
+{
+  "id": "zhipu",
+  "name": "智谱 AI 官网博客（Z.ai）",
+  "category": "ai-company",
+  "homepage": "https://www.zhipuai.cn/",
+  "enabled": true,
+  "intervalSeconds": 1800,
+  "acquisition": {
+    "adapter": "json-api",
+    "endpoint": "https://www.zhipuai.cn/api/articles?limit=20&sort=-createAt&depth=0&where[category][equals]=blog&select[id]=true&select[title_zh]=true&select[createAt]=true&select[category]=true",
+    "options": {
+      "itemsPath": "docs",
+      "mapping": {
+        "title": "title_zh",
+        "externalId": "id",
+        "publishedAt": "createAt"
+      },
+      "urlTemplate": "https://www.zhipuai.cn/zh/research/{id}"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:16:55Z",
+    "note": "Batch 5 (2026-12-14): 智谱官网 Payload CMS 公开 REST 接口（zhipuai.cn/api/articles，只取 category=blog，news 类 URL 规则不同故排除）。verify 成功 20 条，最新 GLM-5.4（2026-11-22）。z.ai/blog 本身仍无列表页。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

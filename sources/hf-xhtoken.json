@@ -1,0 +1,30 @@
+{
+  "id": "hf-xhtoken",
+  "name": "SparkLLM on Hugging Face（科大讯飞星火）",
+  "category": "ai-company",
+  "homepage": "https://huggingface.co/XHToken",
+  "enabled": true,
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "json-api",
+    "endpoint": "https://huggingface.co/api/models?author=XHToken&sort=createdAt&direction=-1&limit=20",
+    "options": {
+      "itemsPath": "",
+      "mapping": {
+        "title": "id",
+        "externalId": "id",
+        "publishedAt": "createdAt"
+      },
+      "urlTemplate": "https://huggingface.co/{id}"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:17:57Z",
+    "note": "Batch 5 (2026-12-14): HF 组织 XHToken（fullname SparkLLM，星火模型家族）新模型。verify 成功 20 条，最新 Spark-X2.6-4B-DSpark（2026-12-04），与讯飞开放平台在售 Spark-X2.6 对应；组织页未明示 iFLYTEK，身份为强推断。讯飞官网英文新闻停在 2026-03-10、@iflytek 非官方号，HF 是目前唯一新鲜一手渠道。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}

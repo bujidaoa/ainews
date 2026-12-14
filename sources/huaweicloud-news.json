@@ -1,0 +1,24 @@
+{
+  "id": "huaweicloud-news",
+  "name": "华为云新闻中心",
+  "category": "ai-company",
+  "homepage": "https://www.huaweicloud.com/news",
+  "enabled": true,
+  "intervalSeconds": 3600,
+  "acquisition": {
+    "adapter": "html-list",
+    "endpoint": "https://www.huaweicloud.com/news",
+    "options": {
+      "profile": "huaweicloud"
+    }
+  },
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-14T03:17:19Z",
+    "note": "Batch 5 (2026-12-14): 华为云新闻中心 SSR，html-list 新 profile huaweicloud（列表/卡片双视图去重，日期取 URL 文件名）。verify 成功 9 条，最新 2026-11-24 智能体伙伴开放计划，AI 相关性高于华为总站。"
+  },
+  "publication": {
+    "status": "unknown",
+    "evidence": null
+  }
+}
